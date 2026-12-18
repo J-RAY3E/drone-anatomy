@@ -23,6 +23,12 @@ export interface Spec {
   value: string;
 }
 
+/** One stop on a part's zero-to-hero guide: 0 why, 1 how, 2 failures, 3 practice. */
+export interface GuideStep {
+  title: string;
+  text: string;
+}
+
 export interface PartText {
   name: string;
   nameFull: string;
@@ -32,6 +38,8 @@ export interface PartText {
   connections: string;
   specs: Spec[];
   note: string;
+  /** Four levels, in order: why it exists, how it works, what fails, how to choose and maintain. */
+  guide: GuideStep[];
 }
 
 export interface Part {

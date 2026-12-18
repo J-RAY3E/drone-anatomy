@@ -42,6 +42,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Трещины в карбоне появляются у моторов и стоек. Осматривайте лучи и крепёж перед каждым полётом: треснувший луч ломается в воздухе.',
+        guide: [
+          {
+            title: 'Зачем это нужно',
+            text:
+              'Рама — это шасси и страховка: она задаёт колею 220–240 мм, разносит винты, чтобы они не цепляли друг друга, и принимает удар при падении. От её компоновки зависит, поместится ли стек 30,5 мм, батарея и камера.',
+          },
+          {
+            title: 'Как это работает',
+            text:
+              'Жёсткость карбона держит геометрию: лучи 5–6 мм почти не гнутся, моторы остаются в одной плоскости, и тяга идёт строго вниз. Вибрации от винтов уходят в раму и гасятся мягким креплением FC — чем жёстче рама, тем чище сигнал гироскопа.',
+          },
+          {
+            title: 'Что ломается и ошибки',
+            text:
+              'Обычно трескаются лучи у моторов и отверстия стоек — после жёсткой посадки смотрите карбон на просвет. Ошибки сборки: перетянутые винты моторов, забытый фиксатор резьбы, батарея не по центру — дрон валится на бок и плохо держит курс.',
+          },
+          {
+            title: 'Практика: выбор и обслуживание',
+            text:
+              'Для 5″ берите раму 220–240 мм с лучами 5–6 мм и местом под стек 30,5×30,5 мм. После краша проверяйте винты, треснувший луч меняйте, а не выпрямляйте, и сажайте крепёж на синий фиксатор резьбы.',
+          },
+        ],
       },
       es: {
         name: 'Chasis',
@@ -61,6 +83,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Las grietas en el carbono aparecen junto a motores y separadores. Revisa brazos y tornillería antes de cada vuelo: un brazo agrietado se rompe en el aire.',
+        guide: [
+          {
+            title: 'Para qué sirve',
+            text:
+              'El chasis es el bastidor y el parachoques: fija la distancia entre motores (220–240 mm), separa las hélices para que no se toquen y se lleva el golpe en cada caída. De su diseño depende dónde va la batería y si cabe la cámara.',
+          },
+          {
+            title: 'Cómo funciona',
+            text:
+              'La rigidez del carbono conserva la geometría: brazos de 5–6 mm apenas flexionan, así los motores siguen en un mismo plano y el empuje va recto hacia abajo. Las vibraciones de las hélices llegan al chasis y las absorbe el montaje blando de la FC; cuanto más rígido, más limpia la señal del giróscopo.',
+          },
+          {
+            title: 'Qué falla y errores típicos',
+            text:
+              'Lo típico son grietas en los brazos junto a los motores y en los agujeros de los separadores: tras un aterrizaje duro revisa el carbono a contraluz. Errores de montaje: tornillos de motor apretados de más, falta de fijatornillos o batería descentrada, y el dron se cae a un lado.',
+          },
+          {
+            title: 'Práctica: elección y mantenimiento',
+            text:
+              'Para 5″ elige un chasis de 220–240 mm, brazos de 5–6 mm y sitio para un stack de 30,5×30,5 mm. Revisa la tornillería tras cada golpe, sustituye el brazo doblado en vez de enderezarlo y monta los tornillos con fijador azul.',
+          },
+        ],
       },
     },
   },
@@ -91,6 +135,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Перегрев мотора — обычно следствие перегрузки винтом или изношенного подшипника. Не трогайте колокол сразу после полёта: он горячий.',
+        guide: [
+          {
+            title: 'Зачем это нужно',
+            text:
+              'Четыре мотора — единственный источник тяги: на 6S каждый с винтом 5″ даёт 1,0–1,5 кг, а весь дрон весит около 650 г. Запас в 5–7 раз позволяет резко тормозить, выходить из пике и держаться в ветер.',
+          },
+          {
+            title: 'Как это работает',
+            text:
+              'ESC по очереди подаёт ток на три обмотки, и поле статора тянет колокол с магнитами. KV — это обороты на вольт без нагрузки: 1900 KV на 22,2 В дают около 42 000 об/мин. Под винтом обороты падают, а ток растёт до 30–40 А.',
+          },
+          {
+            title: 'Что ломается и ошибки',
+            text:
+              'Мотор греется и тянет хуже — износ подшипника, погнутый вал или слишком тяжёлый винт. Треск и люфт колокола — разбитый подшипник. Дёргается на газу — ослаб винт или перепутана фаза. После падения проверьте, что колокол крутится без заеданий.',
+          },
+          {
+            title: 'Практика: выбор и обслуживание',
+            text:
+              'Под 6S и 5″ берите 2207 с KV 1750–1950: ниже — для тяжёлых винтов и плавности, выше — для скорости. Меняйте подшипники при люфте, не заливайте смазку в колокол, а после песка продувайте мотор сжатым воздухом.',
+          },
+        ],
       },
       es: {
         name: 'Motor',
@@ -110,6 +176,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Un motor que se calienta suele estar sobrecargado por la hélice o tener un rodamiento gastado. No toques la campana al aterrizar: quema.',
+        guide: [
+          {
+            title: 'Para qué sirve',
+            text:
+              'Los cuatro motores son la única fuente de empuje: a 6S, cada uno con hélice de 5″ entrega 1,0–1,5 kg, y el dron pesa unos 650 g. Ese margen de 5–7 veces permite frenar en seco, salir de un picado y aguantar el viento.',
+          },
+          {
+            title: 'Cómo funciona',
+            text:
+              'El ESC alimenta por turnos las tres bobinas y el campo del estátor arrastra la campana con imanes. El KV son las vueltas por voltio sin carga: 1900 KV a 22,2 V rondan 42 000 rpm. Con hélice bajan las vueltas y la corriente sube hasta 30–40 A.',
+          },
+          {
+            title: 'Qué falla y errores típicos',
+            text:
+              'Un motor que se calienta y empuja menos suele tener rodamiento gastado, eje doblado o hélice demasiado exigente. Chasquidos y holgura en la campana delatan el rodamiento; tirones al acelerar, un tornillo flojo o una fase cambiada. Tras un golpe, gira la campana a mano.',
+          },
+          {
+            title: 'Práctica: elección y mantenimiento',
+            text:
+              'Para 6S y 5″ usa 2207 con KV 1750–1950: menos KV para hélices pesadas y suavidad, más KV para velocidad. Cambia rodamientos cuando haya holgura, no metas grasa en la campana y, tras la arena, sopla el motor con aire comprimido.',
+          },
+        ],
       },
     },
   },
@@ -140,6 +228,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Перепутанный винт — частая ошибка новичка: дрон не взлетит или опрокинется. Берегите пальцы: на рабочих оборотах лопасти опасны.',
+        guide: [
+          {
+            title: 'Зачем это нужно',
+            text:
+              'Винт превращает обороты в тягу: четыре винта 5″ держат 650 г дрона и разгоняют его до полного газа за доли секунды. Это самая дешёвая и самая расходная деталь — её меняют без жалости после каждого краша.',
+          },
+          {
+            title: 'Как это работает',
+            text:
+              'Каждая лопасть — маленькое крыло: вращаясь, она гонит воздух вниз и создаёт разрежение сверху. Шаг 3,5–4,3″ показывает, сколько воздуха винт захватывает за оборот; три лопасти дают больше тяги и отклика, но растят ток и нагрев мотора.',
+          },
+          {
+            title: 'Что ломается и ошибки',
+            text:
+              'Перепутанный винт — дрон не взлетает или сразу опрокидывается: CW и CCW стоят по диагонали, а не рядом. Симптомы повреждения — вибрация, резкий свист, увод в OSD. После каждой посадки осматривайте кромки и кончики лопастей.',
+          },
+          {
+            title: 'Практика: выбор и обслуживание',
+            text:
+              'Берите 5,1″ с шагом 3,5–4,3″ под свой KV и стиль: высокий шаг для фристайла, низкий для плавности и автономности. Затягивайте гайку рукой, держите запасные пары и не смешивайте модели — разный винт разбалансирует дрон.',
+          },
+        ],
       },
       es: {
         name: 'Hélice',
@@ -159,6 +269,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Montar una hélice invertida es un error típico: el dron no despega o vuelca. Cuidado con los dedos: a régimen de vuelo las palas cortan.',
+        guide: [
+          {
+            title: 'Para qué sirve',
+            text:
+              'La hélice convierte revoluciones en empuje: cuatro hélices de 5″ sostienen los 650 g del dron y lo aceleran a fondo en una fracción de segundo. Es la pieza más barata y la que más se rompe, así que se cambia sin drama tras cada golpe.',
+          },
+          {
+            title: 'Cómo funciona',
+            text:
+              'Cada pala es un ala: al girar acelera aire hacia abajo y genera baja presión arriba. El paso (3,5–4,3″) indica cuánto aire mueve por vuelta; las tres palas agarran más y responden antes que dos, pero consumen más corriente y cargan el motor.',
+          },
+          {
+            title: 'Qué falla y errores típicos',
+            text:
+              'Hélice invertida significa despegue imposible o vuelco instantáneo: la CW y la CCW van en diagonal, no lado a lado. Una hélice dañada se nota en vibraciones, silbido agudo y deriva en el OSD. Revisa muescas y puntas dobladas tras cada aterrizaje.',
+          },
+          {
+            title: 'Práctica: elección y mantenimiento',
+            text:
+              'Elige 5,1″ con paso 3,5–4,3″ según KV y estilo: paso alto para freestyle, bajo para autonomía y suavidad. Aprieta la tuerca con la mano, guarda pares de repuesto y no mezcles modelos: una hélice distinta desequilibra el dron.',
+          },
+        ],
       },
     },
   },
@@ -189,6 +321,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'LiPo пожароопасен: нельзя разряжать ниже ~3,3–3,5 В на ячейку, заряжать повреждённую батарею, оставлять её на солнце или хранить полностью заряженной. Зарядка — в огнестойком мешке и под присмотром. Хранить при 3,8 В на ячейку.',
+        guide: [
+          {
+            title: 'Зачем это нужно',
+            text:
+              'LiPo 6S — это топливный бак: 1300 мА·ч обычно хватает на 3–5 минут агрессивного FPV. Весит она около 200 г, почти треть дрона, поэтому сдвиг на сантиметр меняет центр тяжести и поведение в повороте.',
+          },
+          {
+            title: 'Как это работает',
+            text:
+              'Каждая банка даёт 3,7 В номинала и до 4,2 В на заряде; шесть последовательно — 22,2–25,2 В. Рейтинг 100C при 1300 мА·ч означает до 130 А, больше, чем просят четыре мотора на полном газу. В полёте напряжение проседает, и OSD предупреждает.',
+          },
+          {
+            title: 'Что ломается и ошибки',
+            text:
+              'Убивают LiPo разряд ниже 3,3–3,5 В на банку, зарядка вздутой батареи, хранение полной или на солнце. Уставшая банка проседает при газе и теряет ёмкость. Вздутую батарею снимают с эксплуатации сразу, а не проверяют ещё раз.',
+          },
+          {
+            title: 'Практика: выбор и обслуживание',
+            text:
+              'Для 6S берите 1300–1500 мА·ч с 100C+ и разъёмом XT60, близким по массе. Заряжайте током 1C в огнестойком мешке, храните при 3,8 В на банку и раз в пару месяцев сверяйте внутреннее сопротивление; банки с разбросом больше 0,1 В — в утиль.',
+          },
+        ],
       },
       es: {
         name: 'Batería',
@@ -208,6 +362,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Las LiPo son inflamables: no las descargues por debajo de ~3,3–3,5 V por celda, no cargues una batería dañada, no las dejes al sol ni guardes una carga completa. Carga siempre en bolsa ignífuga y vigilada. Guarda a 3,8 V por celda.',
+        guide: [
+          {
+            title: 'Para qué sirve',
+            text:
+              'La LiPo 6S es el depósito: 1300 mAh suelen dar 3–5 minutos de vuelo FPV agresivo. Pesa unos 200 g, casi un tercio del dron, así que moverla un centímetro cambia el centro de gravedad y el comportamiento en curva.',
+          },
+          {
+            title: 'Cómo funciona',
+            text:
+              'Cada celda entrega 3,7 V nominales y hasta 4,2 V cargada; seis en serie suman 22,2–25,2 V. El C-rating indica corriente: 100C sobre 1300 mAh son 130 A teóricos, más de lo que piden cuatro motores a fondo. Al volar, la tensión cae y el OSD avisa.',
+          },
+          {
+            title: 'Qué falla y errores típicos',
+            text:
+              'Lo que mata una LiPo: descargarla por debajo de 3,3–3,5 V por celda, cargarla hinchada, guardarla llena o al sol. Una celda cansada hunde la tensión al acelerar y recorta la autonomía. Una batería hinchada se retira de inmediato, no se prueba otra vez.',
+          },
+          {
+            title: 'Práctica: elección y mantenimiento',
+            text:
+              'Para 6S elige 1300–1500 mAh y 100C+, con XT60 y peso similar. Carga a 1C en bolsa ignífuga, guarda a 3,8 V por celda y revisa la resistencia interna cada pocos meses; las celdas que se desvían más de 0,1 V se jubilan.',
+          },
+        ],
       },
     },
   },
@@ -238,6 +414,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'ESC греется — это нормально. Дым, запах горелого или вздутый конденсатор требуют немедленной замены. Входной конденсатор гасит выбросы напряжения.',
+        guide: [
+          {
+            title: 'Зачем это нужно',
+            text:
+              'ESC 4 в 1 — это мышца между мозгом и моторами: он получает команду FC и отдаёт каждому мотору нужный ток. Без него FC могла бы только слать сигналы; с ним четыре мотора по 30–40 А отвечают за микросекунды.',
+          },
+          {
+            title: 'Как это работает',
+            text:
+              'ESC превращает постоянное напряжение батареи в три переключаемые фазы. По DShot FC шлёт цифровое значение на каждый мотор, а BLHeli_32 или AM32 рассчитывает моменты переключения. Чем выше частота, тем плавнее вращение и меньше потерь.',
+          },
+          {
+            title: 'Что ломается и ошибки',
+            text:
+              'Дым, запах горелого или вздутый конденсатор после удара — ESC мёртв, его меняют, а не ремонтируют. Ранние признаки: мотор поздно стартует, дёргается на газе или плата греется без нагрузки. Проверьте и пайку фаз — холодный контакт ведёт себя так же.',
+          },
+          {
+            title: 'Практика: выбор и обслуживание',
+            text:
+              'Под 6S и моторы на 30–40 А хватает 4 в 1 с 45–60 А на канал. Припаивайте конденсатор как можно ближе к площадкам питания, используйте качественный припой и проверяйте ориентацию платы до подключения батареи.',
+          },
+        ],
       },
       es: {
         name: 'ESC',
@@ -257,6 +455,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Que el ESC se caliente es normal. Humo, olor a quemado o un condensador hinchado exigen sustituirlo. El condensador de entrada absorbe picos de tensión.',
+        guide: [
+          {
+            title: 'Para qué sirve',
+            text:
+              'El ESC 4 en 1 es el músculo entre el cerebro y los motores: recibe la orden de la FC y entrega a cada motor la corriente que pide. Sin él la FC solo podría mandar señales; con él, cuatro motores de 30–40 A responden en microsegundos.',
+          },
+          {
+            title: 'Cómo funciona',
+            text:
+              'El ESC convierte la tensión fija de la batería en tres fases conmutadas. Con DShot la FC envía un valor digital por motor y el firmware BLHeli_32 o AM32 calcula los tiempos de conmutación. A más frecuencia, giro más suave y menores pérdidas.',
+          },
+          {
+            title: 'Qué falla y errores típicos',
+            text:
+              'Humo, olor a quemado o un condensador hinchado tras un golpe: el ESC está muerto y se sustituye, no se repara. Síntomas previos: un motor que arranca tarde, tirones al acelerar o la placa caliente sin carga. Revisa también las soldaduras de las fases: un contacto frío imita la misma avería.',
+          },
+          {
+            title: 'Práctica: elección y mantenimiento',
+            text:
+              'Para 6S con motores de 30–40 A basta un 4 en 1 de 45–60 A por canal. Suelda el condensador lo más cerca posible de los pads de alimentación, usa estaño de calidad y comprueba la orientación de la placa antes de conectar la batería.',
+          },
+        ],
       },
     },
   },
@@ -287,6 +507,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Настройки меняют только с выключенных винтов: ошибка в миксе или направлении мотора на столе опасна для рук. Плату защищают от влаги и перегрева.',
+        guide: [
+          {
+            title: 'Зачем это нужно',
+            text:
+              'FC — автопилот, который делает управляемой неустойчивую платформу: вы двигаете стики, а она сотни раз в секунду переводит это в команды четырём моторам. Ещё она ведёт OSD, failsafe, режимы полёта и телеметрию.',
+          },
+          {
+            title: 'Как это работает',
+            text:
+              'IMU измеряет угловую скорость и ускорение; FC сравнивает желаемое положение с реальным и считает PID. P исправляет ошибку, I убирает дрейф, D гасит перерегулирование. Результат распределяется по моторам и уходит на ESC по DShot с частотой 4–8 кГц.',
+          },
+          {
+            title: 'Что ломается и ошибки',
+            text:
+              'Классические ошибки: FC стоит жёстко и ловит вибрации, неверная раскладка моторов, обратное вращение винта, слишком высокий PID. Симптомы — кабрирование, самопроизвольный разворот или опрокидывание при ARM. Проверяйте вкладку моторов в Betaflight до полёта.',
+          },
+          {
+            title: 'Практика: выбор и обслуживание',
+            text:
+              'Берите F405/F7/H7 с IMU на 6 осей и нужными UART, I²C и площадками DShot. Ставьте плату на резиновые стойки, настройте failsafe и режимы, храните копию diff: перенос настроек на новую плату занимает минуту.',
+          },
+        ],
       },
       es: {
         name: 'Controladora de vuelo',
@@ -306,6 +548,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Configura siempre sin hélices: un error de mezcla o de sentido de giro en la mesa es peligroso para las manos. Protege la placa de humedad y calor.',
+        guide: [
+          {
+            title: 'Para qué sirve',
+            text:
+              'La FC es el piloto automático que vuelve manejable una plataforma inestable: mueves los sticks y ella traduce eso en órdenes a cuatro motores cientos de veces por segundo. También gestiona el OSD, el failsafe, los modos de vuelo y la telemetría.',
+          },
+          {
+            title: 'Cómo funciona',
+            text:
+              'La IMU mide velocidad angular y aceleración; la FC compara la actitud deseada con la real y calcula el PID. La P corrige el error, la I elimina la deriva y la D frena el exceso. El resultado se reparte entre los motores y sale por DShot al ESC a 4–8 kHz.',
+          },
+          {
+            title: 'Qué falla y errores típicos',
+            text:
+              'Errores clásicos: FC montada rígida y vibrando, mezcla de motores mal configurada, giro de hélice invertido o PID demasiado alto. Síntomas: el dron cabecea, gira solo o vuelca al armar. Revisa la pestaña de motores en Betaflight antes de volar.',
+          },
+          {
+            title: 'Práctica: elección y mantenimiento',
+            text:
+              'Elige F405/F7/H7 con IMU de 6 ejes y UART, I²C y pads DShot suficientes. Fija la placa con separadores de goma, configura failsafe y modos, y guarda una copia del diff: restaurar los ajustes en una placa nueva lleva un minuto.',
+          },
+        ],
       },
     },
   },
@@ -336,6 +600,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Камера не стабилизирует дрон — она только показывает мир. Для плавной съёмки нужен отдельный подвес (гимбал) или цифровая стабилизация.',
+        guide: [
+          {
+            title: 'Зачем это нужно',
+            text:
+              'FPV-камера — ваше окно в воздух: без неё вы летите вслепую. Ей нужна не кинокартинка, а минимальная задержка 10–30 мс и широкий угол, чтобы видеть препятствия и оценивать расстояние до них.',
+          },
+          {
+            title: 'Как это работает',
+            text:
+              'Матрица CMOS ловит свет, а объектив 2,1–2,5 мм раскладывает его на 150–160°. Сигнал уходит аналогом или цифрой, FC накладывает OSD с напряжением, током и временем. Каждая лишняя миллисекунда задержки заметна при облёте ветки.',
+          },
+          {
+            title: 'Что ломается и ошибки',
+            text:
+              'Тёмная картинка или полосы — грязный объектив, повреждённый сенсор или грязное питание; застывшее изображение — отошёл видеокабель или сбился VTX. После удара проверьте, не сместился ли объектив и не загнуты ли пины разъёма.',
+          },
+          {
+            title: 'Практика: выбор и обслуживание',
+            text:
+              'Для фристайла хватит CMOS ~1200 TVL с объективом 2,1 мм; для плавных полётов 2,5 мм уберёт лишний угол. Протирайте оптику микрофиброй, фиксируйте разъём каплей клея и проверяйте OSD перед взлётом.',
+          },
+        ],
       },
       es: {
         name: 'Cámara FPV',
@@ -355,6 +641,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'La cámara no estabiliza el dron: solo muestra el mundo. Para grabaciones suaves hace falta un gimbal o estabilización digital.',
+        guide: [
+          {
+            title: 'Para qué sirve',
+            text:
+              'La cámara FPV es tu ventana al aire: sin ella vuelas a ciegas. No busca imagen de cine sino una latencia mínima de 10–30 ms y un gran angular para ver los obstáculos y calcular distancias antes de que sea tarde.',
+          },
+          {
+            title: 'Cómo funciona',
+            text:
+              'El sensor CMOS capta la luz y el objetivo de 2,1–2,5 mm la reparte en 150–160°. La señal sale como vídeo analógico o digital y la FC superpone el OSD con tensión, corriente y tiempo. Cada milisegundo extra de retardo se nota al esquivar una rama.',
+          },
+          {
+            title: 'Qué falla y errores típicos',
+            text:
+              'Imagen oscura o con bandas: objetivo sucio, sensor dañado o alimentación sucia; imagen congelada: cable de vídeo flojo o VTX mal configurado. Tras un golpe comprueba que el objetivo no se haya descentrado y que ningún pin del conector esté doblado.',
+          },
+          {
+            title: 'Práctica: elección y mantenimiento',
+            text:
+              'Para freestyle basta una CMOS de ~1200 TVL con objetivo de 2,1 mm; para vuelo suave, 2,5 mm recorta el angular. Limpia la óptica con microfibra, fija el conector con una gota de pegamento y comprueba el OSD antes de despegar.',
+          },
+        ],
       },
     },
   },
@@ -385,6 +693,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Не включайте VTX без антенны: отражённая мощность быстро выводит передатчик из строя и перегревает его. Проверяйте канал и мощность до старта.',
+        guide: [
+          {
+            title: 'Зачем это нужно',
+            text:
+              'VTX — передатчик, который несёт картинку с камеры в ваши очки: без него камера бесполезна. На 5,8 ГГц со штатной антенной сигнал идёт на сотни метров, а с направленной антенной на земле — заметно дальше.',
+          },
+          {
+            title: 'Как это работает',
+            text:
+              'VTX модулирует видео на несущей 5,8 ГГц и отдаёт его антенне. Мощность 25–1000 мВт делят между дальностью, нагревом и помехами другим пилотам. Круговая поляризация RHCP или LHCP снижает отражения; антенна и приёмник должны совпадать по направлению.',
+          },
+          {
+            title: 'Что ломается и ошибки',
+            text:
+              'Никогда не включайте VTX без антенны: отражённая мощность сжигает его за секунды. Снег на малой дистанции — плохой контакт антенны или перепутанная поляризация; VTX кипит — высокая мощность без обдува. После удара проверьте разъём u.FL.',
+          },
+          {
+            title: 'Практика: выбор и обслуживание',
+            text:
+              'Новичку хватает 25–200 мВт — меньше греется и мешает; 400–800 мВт включайте в чистом поле. Ставьте антенну подальше от карбона, согласуйте канал с другими пилотами и используйте гибкий pigtail, чтобы не вырвать разъём с платы.',
+          },
+        ],
       },
       es: {
         name: 'VTX y antena',
@@ -404,6 +734,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'No enciendas el VTX sin antena: la potencia reflejada lo daña y lo sobrecalienta. Comprueba canal y potencia antes de despegar.',
+        guide: [
+          {
+            title: 'Para qué sirve',
+            text:
+              'El VTX es el emisor que lleva la imagen de la cámara a tus gafas: sin él la cámara no sirve de nada. En 5,8 GHz, con antena de serie el alcance es de cientos de metros; con antena direccional en tierra, bastante más.',
+          },
+          {
+            title: 'Cómo funciona',
+            text:
+              'El VTX modula el vídeo en una portadora de 5,8 GHz y lo entrega a la antena. La potencia (25–1000 mW) se reparte entre alcance, calor y molestias a otros pilotos. La polarización circular RHCP o LHCP reduce los reflejos; antena y receptor deben coincidir en sentido.',
+          },
+          {
+            title: 'Qué falla y errores típicos',
+            text:
+              'Nunca enciendas el VTX sin antena: la potencia reflejada lo quema en segundos. Imagen con nieve a poca distancia: antena floja o polarización cambiada; VTX ardiendo: potencia alta sin ventilación. Revisa el conector u.FL tras cada golpe.',
+          },
+          {
+            title: 'Práctica: elección y mantenimiento',
+            text:
+              'Para empezar bastan 25–200 mW: calientan menos y molestan menos; sube a 400–800 mW solo en campo abierto. Monta la antena lejos del carbono, acuerda el canal con los demás pilotos y usa un pigtail flexible para no arrancar el conector de la placa.',
+          },
+        ],
       },
     },
   },
@@ -434,6 +786,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Настройте failsafe до первого взлёта и проверьте его на земле без винтов: при пропадании сигнала дрон не должен «улетать».',
+        guide: [
+          {
+            title: 'Зачем это нужно',
+            text:
+              'Приёмник — невидимая пуповина: он несёт ваши движения на дрон и возвращает телеметрию — напряжение, RSSI, координаты. Без него дрон не знает, чего вы хотите, поэтому его радиоканал и failsafe критичны.',
+          },
+          {
+            title: 'Как это работает',
+            text:
+              'RX принимает пакеты на 2,4 ГГц или 868/915 МГц и превращает их в каналы CRSF или SBUS. ExpressLRS и Crossfire обновляются с частотой 50–1000 Гц и прыгают по частотам, обходя помехи. Если пакеты теряются, срабатывает failsafe.',
+          },
+          {
+            title: 'Что ломается и ошибки',
+            text:
+              'Низкий RSSI и провалы — антенны закрыты карбоном или батареей, либо RX стоит вплотную к VTX. Неверный failsafe: при потере сигнала дрон продолжает тянуть газ. Проверьте на земле без винтов, что при выключении пульта газ сбрасывается.',
+          },
+          {
+            title: 'Практика: выбор и обслуживание',
+            text:
+              'Выбирайте протокол под свой пульт (сейчас стандарт — ELRS), разносите антенны под прямым углом и подальше от силовых проводов, держите прошивки передатчика и приёмника одной версии. Крепите RX стяжкой или скотчем, а не россыпью на FC.',
+          },
+        ],
       },
       es: {
         name: 'Receptor',
@@ -453,6 +827,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Configura y prueba el failsafe antes del primer despegue, en el suelo y sin hélices: si se pierde la señal, el dron no debe «escaparse».',
+        guide: [
+          {
+            title: 'Para qué sirve',
+            text:
+              'El receptor es el cordón umbilical invisible: lleva tus movimientos al dron y devuelve la telemetría (tensión, RSSI, coordenadas). Sin él el dron no sabe qué quieres hacer, así que su enlace y su failsafe son críticos.',
+          },
+          {
+            title: 'Cómo funciona',
+            text:
+              'El RX recibe paquetes en 2,4 GHz o 868/915 MHz y los convierte en canales CRSF o SBUS. ExpressLRS y Crossfire se actualizan a 50–1000 Hz y saltan de frecuencia para esquivar interferencias. Si los paquetes se pierden, entra el failsafe.',
+          },
+          {
+            title: 'Qué falla y errores típicos',
+            text:
+              'RSSI bajo y cortes: antenas tapadas por el carbono o la batería, o RX pegado al VTX. Failsafe mal puesto: al perder señal el dron sigue acelerando. Comprueba en el suelo y sin hélices que, al apagar el mando, el gas se corta.',
+          },
+          {
+            title: 'Práctica: elección y mantenimiento',
+            text:
+              'Elige el protocolo de tu mando (hoy el estándar es ELRS), separa las antenas en ángulo recto y lejos de los cables de potencia, y mantén emisor y receptor en la misma versión de firmware. Fija el RX con bridas o cinta, nunca suelto sobre la FC.',
+          },
+        ],
       },
     },
   },
@@ -483,6 +879,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Спутники плохо ловятся в помещении и плотной застройке. Несколько минут «холодного старта» под открытым небом — норма, а не поломка.',
+        guide: [
+          {
+            title: 'Зачем это нужно',
+            text:
+              'GNSS не нужен для полётов в acro, но без него нет возврата домой: он запоминает точку старта и позволяет дрону вернуться, если вы потеряли ориентацию. Ещё он пишет трек и показывает скорость с высотой в OSD.',
+          },
+          {
+            title: 'Как это работает',
+            text:
+              'Модуль слушает спутники нескольких систем и вычисляет позицию с точностью 1,5–3 м, обновляясь 5–10 раз в секунду. Компас измеряет курс по магнитному полю Земли. FC совмещает GNSS, барометр и IMU, чтобы понимать, где аппарат.',
+          },
+          {
+            title: 'Что ломается и ошибки',
+            text:
+              'Нет фикса — антенна закрыта, вы в помещении или идёт холодный старт. Компас «сходит с ума» — рядом силовые провода или магниты. Ошибки: модуль стоит у VTX или антенна смотрит в карбон. Без фикса режим возврата не работает.',
+          },
+          {
+            title: 'Практика: выбор и обслуживание',
+            text:
+              'Ставьте GNSS на мачту, антенной в небо, а компас — подальше от токовых дорожек. Калибруйте компас на улице, вдали от металла, и дожидайтесь полного фикса (больше шести спутников) до ARM.',
+          },
+        ],
       },
       es: {
         name: 'Módulo GNSS',
@@ -502,6 +920,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Los satélites se captan mal en interiores y zonas densas. Unos minutos de arranque en frío a cielo abierto son normales, no una avería.',
+        guide: [
+          {
+            title: 'Para qué sirve',
+            text:
+              'El GNSS no hace falta para volar en acro, pero sin él no hay regreso a casa: guarda el punto de despegue y permite el modo rescate y la vuelta si pierdes la orientación. También registra la ruta y da velocidad y altura en el OSD.',
+          },
+          {
+            title: 'Cómo funciona',
+            text:
+              'El módulo escucha satélites de varias constelaciones y calcula la posición con 1,5–3 m de precisión, refrescando a 5–10 Hz. La brújula mide el rumbo con el campo magnético terrestre. La FC combina GNSS, barómetro e IMU para saber dónde está.',
+          },
+          {
+            title: 'Qué falla y errores típicos',
+            text:
+              'Sin fix: antena tapada, interior o arranque en frío. La brújula enloquece: cables de potencia o imanes cerca. Errores: montar el módulo junto al VTX o con la antena mirando al carbono. Sin fix, el modo rescate no funciona.',
+          },
+          {
+            title: 'Práctica: elección y mantenimiento',
+            text:
+              'Monta el GNSS en un mástil, con la antena al cielo y la brújula lejos de las pistas de corriente. Calibra la brújula al aire libre y lejos del metal, y espera al fix completo (más de seis satélites) antes de armar.',
+          },
+        ],
       },
     },
   },
@@ -532,6 +972,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Перед полётом проверьте, что нагрузка не задевает винты и не перекрывает обзор FPV-камере и антеннам GNSS.',
+        guide: [
+          {
+            title: 'Зачем это нужно',
+            text:
+              'Полезная нагрузка — то, ради чего вообще летит дрон: камера 4K для съёмки маршрута, тепловизор или груз. На 5″ FPV это обычно экшн-камера 120–160 г на верхней пластине, и от крепления зависит, будет картинка чистой или вибрированной.',
+          },
+          {
+            title: 'Как это работает',
+            text:
+              'Каждый грамм снижает запас тяги: при 650 г массы и 4,8 кг максимальной тяги камера на 150 г съедает почти четверть запаса. Масса сверху поднимает центр тяжести и делает дрон более маятниковым, а жёсткий держатель не даёт вибрациям усиливаться.',
+          },
+          {
+            title: 'Что ломается и ошибки',
+            text:
+              'Дрожание и «желе» на видео — слабый держатель или болтающаяся камера; дрон вялый и быстро садится — перегруз. Ошибки: перекрыть антенну GNSS или FPV-камеру, поставить камеру без угла и потерять горизонт при наклоне.',
+          },
+          {
+            title: 'Практика: выбор и обслуживание',
+            text:
+              'Берите лёгкую экшн-камеру 120–160 г и TPU-держатель с 3–4 стенками или винтовую клетку. Подбирайте угол под стиль (20–30° для фристайла), балансируйте дрон сдвигом батареи и проверяйте винты после каждой посадки.',
+          },
+        ],
       },
       es: {
         name: 'Carga útil',
@@ -551,6 +1013,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Antes de volar, comprueba que la carga no toque las hélices ni tape la cámara FPV o las antenas GNSS.',
+        guide: [
+          {
+            title: 'Para qué sirve',
+            text:
+              'La carga útil es aquello por lo que vuela el dron: una cámara 4K para grabar la ruta, una cámara térmica o un paquete. En un FPV de 5″ suele ser una action cam de 120–160 g sobre la placa superior, y su montaje decide si la imagen sale limpia o vibrada.',
+          },
+          {
+            title: 'Cómo funciona',
+            text:
+              'Cada gramo extra recorta margen de empuje: con 650 g de masa y 4,8 kg de empuje máximo, una cámara de 150 g se come casi un 25% del margen. La masa arriba sube el centro de gravedad y vuelve el dron más pendular; el soporte rígido evita amplificar vibraciones.',
+          },
+          {
+            title: 'Qué falla y errores típicos',
+            text:
+              'Imagen temblorosa o con «jello»: soporte flojo o cámara suelta; dron pesado y con poca autonomía: exceso de carga. Errores: tapar la antena GNSS o la cámara FPV, o montar la cámara sin ángulo y perder el horizonte al inclinarse.',
+          },
+          {
+            title: 'Práctica: elección y mantenimiento',
+            text:
+              'Elige una action cam ligera (120–160 g) y un soporte TPU con 3–4 paredes o una jaula atornillada. Ajusta el ángulo según tu estilo (20–30° en freestyle), equilibra el dron moviendo la batería y revisa los tornillos tras cada aterrizaje.',
+          },
+        ],
       },
     },
   },
@@ -581,6 +1065,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'Бузер потребляет заметный ток: не подключайте его напрямую к слабому пину без ключа. Настройте «маяк» в прошивке, чтобы найти дрон по звуку.',
+        guide: [
+          {
+            title: 'Зачем это нужно',
+            text:
+              'Бузер и LED — страховка дрона: после падения в высокую траву именно писк помогает его найти, а ночью светодиоды показывают, где аппарат и что с ним. Ещё они предупреждают о низком заряде, когда смотреть в OSD некогда.',
+          },
+          {
+            title: 'Как это работает',
+            text:
+              'FC включает бузер пином, обычно через транзистор: пьезоэлементу нужно больше тока, чем даёт пин. WS2812 — адресные светодиоды в цепочке, FC передаёт цвет и яркость по одному проводу. В Betaflight их настраивают как beeper и LED strip.',
+          },
+          {
+            title: 'Что ломается и ошибки',
+            text:
+              'Бузер пищит тихо или молчит — пробит транзистор, плохой контакт или модель на 12 В в выходе 5 В. LED не горят — цепочка перевёрнута по DIN/DOUT или нет общей земли. Бузер, подключённый напрямую к пину, может сжечь порт FC.',
+          },
+          {
+            title: 'Практика: выбор и обслуживание',
+            text:
+              'Берите бузер на 5 В и ~85 дБ, а WS2812 — на 5 В, ставя первый LED ближе к FC. Если плата без ключа, впаяйте транзистор, включите «маяк» при низком заряде и проверяйте писк перед каждым вылетом.',
+          },
+        ],
       },
       es: {
         name: 'Zumbador y LED',
@@ -600,6 +1106,28 @@ export const PARTS: Record<PartId, Part> = {
         ],
         note:
           'El zumbador consume bastante corriente: no lo conectes directo a un pin débil sin transistor. Activa el «faro sonoro» en el firmware para encontrar el dron por sonido.',
+        guide: [
+          {
+            title: 'Para qué sirve',
+            text:
+              'El zumbador y los LED son el seguro del dron: tras una caída en hierba alta, el pitido es lo que permite encontrarlo; de noche, los LED dicen dónde está y en qué estado. También avisan de batería baja sin mirar el OSD.',
+          },
+          {
+            title: 'Cómo funciona',
+            text:
+              'La FC activa el zumbador por un pin, normalmente con un transistor porque el piezo pide más corriente de la que el pin da. Los WS2812 son LED direccionables en cadena: la FC manda color y brillo por un solo cable. En Betaflight se configuran como beeper y LED strip.',
+          },
+          {
+            title: 'Qué falla y errores típicos',
+            text:
+              'El zumbador suena flojo o no suena: transistor quemado, mal contacto o un modelo de 12 V en una salida de 5 V. Los LED no encienden: cadena al revés (DIN/DOUT) o falta masa común. Un zumbador conectado directo al pin puede dañar la FC.',
+          },
+          {
+            title: 'Práctica: elección y mantenimiento',
+            text:
+              'Elige un zumbador de 5 V y ~85 dB, y LED WS2812 de 5 V con el primero cerca de la FC. Si la placa no trae transistor, suéldalo; activa el «faro» al bajar la batería y prueba el pitido antes de cada vuelo.',
+          },
+        ],
       },
     },
   },

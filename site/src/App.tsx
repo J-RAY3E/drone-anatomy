@@ -12,6 +12,7 @@ import { CHAPTERS } from './data/chapters';
 import { PART_ORDER, PARTS } from './data/parts';
 import type { FlowMode, Lang, PartId } from './data/types';
 import { UI } from './data/ui';
+import { SIM_DEFAULTS, sanitizeConfig, type SimConfig } from './sim/model';
 import { EXPLODED_POSE } from './three/DroneScene';
 
 const LS = {
@@ -20,6 +21,7 @@ const LS = {
   visited: 'da_visited',
   labels: 'da_labels',
   reduce: 'da_reduce',
+  sim: 'da_sim',
 };
 
 function read(key: string): string | null {
@@ -77,8 +79,16 @@ export default function App() {
     const list = readList(LS.visited, CHAPTER_IDS);
     return list.includes('intro') ? list : ['intro', ...list];
   });
-  const [armed, setArmed] = useState(false);
-  const [throttle, setThrottle] = useState(0);
+  const [sim, setSim] = useState<SimConfig>(() => {
+    const raw = read(LS.sim);
+    if (!raw) return { ...SIM_DEFAULTS };
+    try {
+      // Never restore an armed state: reloading the page must not fly the drone.
+      return { ...sanitizeConfig(JSON.parse(raw)), armed: false, throttle: 0 };
+    } catch {
+      return { ...SIM_DEFAULTS };
+    }
+  });
   const [drawer, setDrawer] = useState<DrawerKind>(null);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [ready, setReady] = useState(false);
@@ -106,6 +116,7 @@ export default function App() {
   useEffect(() => write(LS.visited, JSON.stringify(visited)), [visited]);
   useEffect(() => write(LS.labels, labels ? '1' : '0'), [labels]);
   useEffect(() => write(LS.reduce, reduceMotion ? '1' : '0'), [reduceMotion]);
+  useEffect(() => write(LS.sim, JSON.stringify(sim)), [sim]);
 
   useEffect(
     () => () => {
@@ -170,10 +181,7 @@ export default function App() {
   );
 
   const toggleArm = useCallback(() => {
-    setArmed((prev) => {
-      if (prev) setThrottle(0);
-      return !prev;
-    });
+    setSim((prev) => (prev.armed ? { ...prev, armed: false, throttle: 0 } : { ...prev, armed: true }));
   }, []);
 
   const focusSim = useCallback(() => {
@@ -250,8 +258,7 @@ export default function App() {
             flow={flow}
             labels={labels}
             reduceMotion={reduceMotion}
-            armed={armed}
-            throttle={throttle}
+            config={sim}
             handleRef={stageRef}
             onSelectPart={(id) => {
               setHoveredPart(null);
@@ -282,7 +289,7 @@ export default function App() {
               onOpenSources={() => setSourcesOpen(true)}
             />
             <div ref={simRef} className={`sim-wrap ${simFlash ? 'is-flash' : ''}`}>
-              <SimCard lang={lang} armed={armed} throttle={throttle} onToggleArm={toggleArm} onThrottle={setThrottle} />
+              <SimCard lang={lang} config={sim} onChange={setSim} onToggleArm={toggleArm} />
             </div>
           </aside>
         </div>

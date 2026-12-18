@@ -2,8 +2,11 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { PARTS } from '../data/parts';
 import type { Chapter, FlowMode, Lang, PartId } from '../data/types';
 import { UI } from '../data/ui';
+import type { SimConfig } from '../sim/model';
 import { DroneScene, type CameraPose, type ScreenAnchor } from '../three/DroneScene';
+import { ROUTE, clampRoutePoint, routeDistanceM, routeTimeS, type RoutePoint } from '../three/routeLayer';
 import { Icon } from './Icon';
+import '../styles/route.css';
 
 export interface StageHandle {
   setCamera(pose: CameraPose, animate?: boolean): void;
@@ -12,6 +15,30 @@ export interface StageHandle {
   zoomBy(f: number): void;
   panBy(dx: number, dz: number): void;
 }
+
+/** Route-mode API implemented by DroneScene (kept optional for graceful fallback). */
+interface RouteSceneExt {
+  setRouteMode?(on: boolean): void;
+  setRouteWaypoints?(points: RoutePoint[]): void;
+  playRoute?(): void;
+  stopRoute?(): void;
+  fitRouteView?(): void;
+  getCameraPose?(): CameraPose;
+}
+
+/** Default waypoint slots for the keyboard/click "add point" button. */
+const ROUTE_SLOTS: RoutePoint[] = [
+  { x: 1.4, z: -1.2 },
+  { x: 2.3, z: 0.3 },
+  { x: 1.5, z: 1.5 },
+  { x: -0.3, z: 1.9 },
+  { x: -1.9, z: 1.2 },
+  { x: -2.3, z: -0.5 },
+  { x: -0.9, z: -1.8 },
+  { x: 0.6, z: 0.7 },
+  { x: -0.6, z: 0.9 },
+  { x: 0.4, z: -0.5 },
+];
 
 interface Props {
   lang: Lang;
@@ -22,8 +49,7 @@ interface Props {
   flow: FlowMode;
   labels: boolean;
   reduceMotion: boolean;
-  armed: boolean;
-  throttle: number;
+  config: SimConfig;
   handleRef: RefObject<StageHandle | null>;
   onSelectPart: (id: PartId | null) => void;
   onHoverPart: (id: PartId | null) => void;
@@ -46,6 +72,23 @@ export function chapterSceneParts(chapter: Chapter): PartId[] {
 
 const clamp = (v: number, a: number, b: number) => Math.min(Math.max(v, a), Math.max(a, b));
 
+const CALLOUT_MARGIN = 10;
+const CALLOUT_GAP = 6;
+interface CalloutBox {
+  id: PartId;
+  el: HTMLButtonElement;
+  left: number;
+  top: number;
+  w: number;
+  h: number;
+}
+interface LayoutObstacle {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
 export function Stage(props: Props) {
   const {
     lang,
@@ -56,8 +99,7 @@ export function Stage(props: Props) {
     flow,
     labels,
     reduceMotion,
-    armed,
-    throttle,
+    config,
     handleRef,
     onToggleExplode,
     onCycleFlow,
@@ -72,10 +114,132 @@ export function Stage(props: Props) {
   const [failed, setFailed] = useState(false);
   const [size, setSize] = useState({ w: 0, h: 0 });
 
+  // Route mode (top-down waypoint navigation) lives entirely inside the stage.
+  const [routeMode, setRouteMode] = useState(false);
+  const [routePoints, setRoutePoints] = useState<RoutePoint[]>([]);
+  const [routePlaying, setRoutePlaying] = useState(false);
+  const routeModeRef = useRef(false);
+  routeModeRef.current = routeMode;
+  const routePlayingRef = useRef(false);
+  routePlayingRef.current = routePlaying;
+  const routePointsRef = useRef<RoutePoint[]>(routePoints);
+  routePointsRef.current = routePoints;
+  const routePrevPose = useRef<CameraPose | null>(null);
+  const routeEvents = useRef<{ onPoint: (p: RoutePoint) => void; onDone: () => void }>({
+    onPoint: () => {},
+    onDone: () => {},
+  });
+  const routeActions = useRef<{ enter: () => void; exit: (restoreCamera: boolean) => void }>({
+    enter: () => {},
+    exit: () => {},
+  });
+
   const live = useRef(props);
   live.current = props;
   const readyRef = useRef(false);
   readyRef.current = ready;
+
+  // ---------------------------------------------------------------- route mode
+  const sceneRoute = () => sceneRef.current as unknown as (DroneScene & RouteSceneExt) | null;
+
+  const handleRoutePoint = (p: RoutePoint) => {
+    if (!routeModeRef.current || routePlayingRef.current) return;
+    const pt = clampRoutePoint(p);
+    setRoutePoints((prev) => {
+      const near = prev.findIndex((q) => Math.hypot(q.x - pt.x, q.z - pt.z) < 0.2);
+      let next: RoutePoint[];
+      if (near >= 0) next = prev.filter((_, i) => i !== near);
+      else if (prev.length < ROUTE.maxPoints) next = [...prev, pt];
+      else return prev;
+      routePointsRef.current = next;
+      return next;
+    });
+  };
+
+  const handleRouteDone = () => {
+    routePlayingRef.current = false;
+    setRoutePlaying(false);
+  };
+
+  const addRouteSlot = () => {
+    if (routePlayingRef.current) return;
+    setRoutePoints((prev) => {
+      if (prev.length >= ROUTE.maxPoints) return prev;
+      const free = ROUTE_SLOTS.find((s) => !prev.some((q) => Math.hypot(q.x - s.x, q.z - s.z) < 0.35));
+      if (!free) return prev;
+      const next = [...prev, clampRoutePoint(free)];
+      routePointsRef.current = next;
+      return next;
+    });
+  };
+
+  const clearRoutePoints = () => {
+    if (routePlayingRef.current) return;
+    routePointsRef.current = [];
+    setRoutePoints([]);
+    sceneRoute()?.setRouteWaypoints?.([]);
+  };
+
+  const toggleRoutePlay = () => {
+    const sc = sceneRoute();
+    if (routePlayingRef.current) {
+      sc?.stopRoute?.();
+      routePlayingRef.current = false;
+      setRoutePlaying(false);
+      return;
+    }
+    if (routePointsRef.current.length === 0 || !sc?.playRoute) return;
+    sc.setRouteWaypoints?.(routePointsRef.current);
+    sc.playRoute();
+    routePlayingRef.current = true;
+    setRoutePlaying(true);
+  };
+
+  const enterRoute = () => {
+    if (routeModeRef.current || !readyRef.current) return;
+    const sc = sceneRoute();
+    if (!sc?.getCameraPose || !sc.setRouteMode) return;
+    routePrevPose.current = sc.getCameraPose();
+    live.current.onSelectPart(null);
+    live.current.onHoverPart(null);
+    routePlayingRef.current = false;
+    setRoutePlaying(false);
+    routeModeRef.current = true;
+    setRouteMode(true);
+    sc.setRouteWaypoints?.(routePointsRef.current);
+    sc.setRouteMode(true);
+    sc.fitRouteView?.();
+  };
+
+  const exitRoute = (restoreCamera: boolean) => {
+    if (!routeModeRef.current) return;
+    const sc = sceneRoute();
+    sc?.stopRoute?.();
+    routePlayingRef.current = false;
+    setRoutePlaying(false);
+    routeModeRef.current = false;
+    setRouteMode(false);
+    sc?.setRouteMode?.(false);
+    if (restoreCamera) {
+      const prev = routePrevPose.current;
+      if (prev) sc?.setCamera(prev, true);
+      else sc?.resetView?.(live.current.explode > 0.85);
+    }
+    routePrevPose.current = null;
+  };
+
+  routeEvents.current.onPoint = handleRoutePoint;
+  routeEvents.current.onDone = handleRouteDone;
+  routeActions.current.enter = enterRoute;
+  routeActions.current.exit = exitRoute;
+
+  const routeStats = useMemo(() => {
+    if (routePoints.length === 0) return { dist: '0', time: '0' };
+    const d = Math.round(routeDistanceM(routePoints));
+    const s = routeTimeS(routePoints);
+    const t = s < 10 ? s.toFixed(1).replace('.', lang === 'es' ? ',' : '.') : String(Math.round(s));
+    return { dist: String(d), time: t };
+  }, [routePoints, lang]);
 
   const baseParts = useMemo(() => chapterSceneParts(chapter), [chapter]);
   const baseKey = baseParts.join(',');
@@ -86,10 +250,13 @@ export function Stage(props: Props) {
     if (!host) return;
     let scene: DroneScene;
     try {
-      scene = new DroneScene(host, {
-        onSelect: (id) => live.current.onSelectPart(id),
-        onHover: (id) => live.current.onHoverPart(id),
-      });
+      const callbacks = {
+        onSelect: (id: PartId | null) => live.current.onSelectPart(id),
+        onHover: (id: PartId | null) => live.current.onHoverPart(id),
+        onRoutePoint: (p: RoutePoint) => routeEvents.current.onPoint(p),
+        onRouteDone: () => routeEvents.current.onDone(),
+      } as unknown as ConstructorParameters<typeof DroneScene>[1];
+      scene = new DroneScene(host, callbacks);
     } catch (err) {
       console.error('WebGL init failed', err);
       setFailed(true);
@@ -102,7 +269,7 @@ export function Stage(props: Props) {
     scene.setChapterParts(chapterSceneParts(cur.chapter));
     scene.setExplode(cur.explode);
     scene.setFlow(cur.flow);
-    scene.setSim(cur.armed, cur.throttle);
+    scene.setSimConfig(cur.config);
     scene.setReducedMotion(cur.reduceMotion);
     handleRef.current = {
       setCamera: (pose, animate = true) => sceneRef.current?.setCamera(pose, animate),
@@ -144,12 +311,59 @@ export function Stage(props: Props) {
   }, [flow, ready]);
 
   useEffect(() => {
-    if (ready) sceneRef.current?.setSim(armed, throttle);
-  }, [armed, throttle, ready]);
+    if (ready) sceneRef.current?.setSimConfig(config);
+  }, [config, ready]);
 
   useEffect(() => {
     if (ready) sceneRef.current?.setReducedMotion(reduceMotion);
   }, [reduceMotion, ready]);
+
+  // Route mode: keep waypoints in sync, fit the top-down view, leave on chapter change.
+  useEffect(() => {
+    if (ready) (sceneRef.current as unknown as (DroneScene & RouteSceneExt) | null)?.setRouteWaypoints?.(routePoints);
+  }, [routePoints, ready]);
+
+  useEffect(() => {
+    if (!ready || !routeMode) return;
+    (sceneRef.current as unknown as (DroneScene & RouteSceneExt) | null)?.fitRouteView?.();
+  }, [ready, routeMode, size.w, size.h]);
+
+  useEffect(() => {
+    if (routeModeRef.current) routeActions.current.exit(false);
+  }, [chapter.id]);
+
+  // ---------------------------------------------------------------- global shortcuts (route mode)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      // Modals and the drawer own their keyboard handling (Escape closes them).
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      if (e.key === 'Escape') {
+        if (routeModeRef.current) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          routeActions.current.exit(true);
+        }
+        return;
+      }
+      const k = e.key.toLowerCase();
+      if (k === 'm') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (routeModeRef.current) routeActions.current.exit(true);
+        else routeActions.current.enter();
+        return;
+      }
+      if (routeModeRef.current && k.length === 1 && 'xflrwasdqe'.includes(k)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, []);
 
   // ---------------------------------------------------------------- size tracking
   useEffect(() => {
@@ -167,7 +381,7 @@ export function Stage(props: Props) {
 
   // ---------------------------------------------------------------- which callouts are visible
   const shownIds = useMemo<PartId[]>(() => {
-    if (!labels || size.w === 0) return [];
+    if (!labels || size.w === 0 || routeMode) return [];
     if (docked) return selectedPart ? [selectedPart] : [];
     if (selectedPart) return [selectedPart];
     if (!wide) {
@@ -177,11 +391,11 @@ export function Stage(props: Props) {
     const ids = [...baseParts];
     if (hoveredPart && !ids.includes(hoveredPart) && ids.length < 4) ids.push(hoveredPart);
     return ids;
-  }, [labels, size.w, docked, wide, selectedPart, hoveredPart, baseParts]);
+  }, [labels, size.w, docked, wide, selectedPart, hoveredPart, baseParts, routeMode]);
 
   const shownKey = shownIds.join(',');
   const dotIds = useMemo<PartId[]>(() => {
-    if (!labels || size.w === 0) return [];
+    if (!labels || size.w === 0 || routeMode) return [];
     const set = new Set<PartId>();
     for (const id of shownIds) set.add(id);
     if (wide) {
@@ -189,7 +403,7 @@ export function Stage(props: Props) {
       if (selectedPart) set.add(selectedPart);
     }
     return [...set];
-  }, [labels, size.w, shownIds, baseParts, wide, selectedPart]);
+  }, [labels, size.w, shownIds, baseParts, wide, selectedPart, routeMode]);
   const dotKey = dotIds.join(',');
 
   // ---------------------------------------------------------------- refs for per-frame layout
@@ -248,28 +462,123 @@ export function Stage(props: Props) {
 
       // callouts + leader lines
       const isDock = w < DOCK_BP;
+      if (isDock) {
+        for (const id of activeShown) {
+          const el = calloutEls.current[id];
+          if (el) el.style.transform = '';
+          const line = leaderEls.current[id];
+          if (line) line.style.opacity = '0';
+        }
+        return;
+      }
+
+      // Measure fixed UI obstacles (status chips at top-left, view toolbar at bottom).
+      const overlayRect = overlay.getBoundingClientRect();
+      const obstacles: LayoutObstacle[] = [];
+      const host = overlay.parentElement;
+      if (host) {
+        for (const sel of ['.stage-status', '.viewbar'] as const) {
+          const node = host.querySelector(sel) as HTMLElement | null;
+          if (!node) continue;
+          const r = node.getBoundingClientRect();
+          if (r.width < 2 || r.height < 2) continue;
+          obstacles.push({
+            left: r.left - overlayRect.left - CALLOUT_GAP,
+            top: r.top - overlayRect.top - CALLOUT_GAP,
+            right: r.right - overlayRect.left + CALLOUT_GAP,
+            bottom: r.bottom - overlayRect.top + CALLOUT_GAP,
+          });
+        }
+      }
+
+      const minX = CALLOUT_MARGIN;
+      const maxX = w - CALLOUT_MARGIN;
+      const minY = CALLOUT_MARGIN;
+      const maxY = h - CALLOUT_MARGIN;
+      const fitBox = (b: CalloutBox) => {
+        b.left = clamp(b.left, minX, maxX - b.w);
+        b.top = clamp(b.top, minY, maxY - b.h);
+        for (const o of obstacles) {
+          const ox = Math.min(b.left + b.w, o.right) - Math.max(b.left, o.left);
+          const oy = Math.min(b.top + b.h, o.bottom) - Math.max(b.top, o.top);
+          if (ox <= 0 || oy <= 0) continue;
+          // Prefer stepping vertically out of the way; fall back to horizontal.
+          const up = b.top + b.h - o.top;
+          const down = o.bottom - b.top;
+          const canUp = b.top - up >= minY;
+          const canDown = b.top + down + b.h <= maxY;
+          let done = false;
+          if (canUp && (!canDown || up <= down)) {
+            b.top -= up;
+            done = true;
+          } else if (canDown) {
+            b.top += down;
+            done = true;
+          }
+          if (!done) {
+            const leftPush = b.left + b.w - o.left;
+            const rightPush = o.right - b.left;
+            const canLeft = b.left - leftPush >= minX;
+            const canRight = b.left + rightPush + b.w <= maxX;
+            if (canLeft && (!canRight || leftPush <= rightPush)) b.left -= leftPush;
+            else if (canRight) b.left += rightPush;
+          }
+        }
+        b.left = clamp(b.left, minX, maxX - b.w);
+        b.top = clamp(b.top, minY, maxY - b.h);
+      };
+
+      const boxes: CalloutBox[] = [];
       for (const id of activeShown) {
         const el = calloutEls.current[id];
-        const line = leaderEls.current[id];
-        const cfg = PARTS[id].callout;
-        const a = map.get(id);
         if (!el) continue;
-        if (isDock) {
-          if (line) line.style.opacity = '0';
-          continue;
-        }
-        const cw = el.offsetWidth;
-        const chh = el.offsetHeight;
+        const cfg = PARTS[id].callout;
+        const bw = el.offsetWidth;
+        const bh = el.offsetHeight;
         let left = (cfg.x / 100) * w;
         let top = (cfg.y / 100) * h;
         // Right-column cards (leader leaves to the left) hug the right edge instead of overflowing.
-        if (cfg.from === 'left') left = Math.min(left, w - cw - 12);
+        if (cfg.from === 'left') left = Math.min(left, w - bw - CALLOUT_MARGIN);
         // Left-column cards with leader leaving to the right keep a small inset.
-        if (cfg.from === 'right' && cfg.x < 6) left = Math.max(left, 10);
-        left = clamp(left, 10, w - cw - 10);
-        // Avoid covering the view toolbar at the bottom centre of the stage.
-        const maxTop = h - chh - 10;
-        top = clamp(top, 10, maxTop);
+        if (cfg.from === 'right' && cfg.x < 6) left = Math.max(left, CALLOUT_MARGIN + 2);
+        const box: CalloutBox = { id, el, left, top, w: bw, h: bh };
+        fitBox(box);
+        boxes.push(box);
+      }
+
+      // Pairwise anti-overlap: nudge cards apart along the cheaper axis and re-fit.
+      for (let pass = 0; pass < 14; pass++) {
+        let moved = false;
+        for (let i = 0; i < boxes.length; i++) {
+          for (let j = i + 1; j < boxes.length; j++) {
+            const a = boxes[i];
+            const b = boxes[j];
+            const ox = Math.min(a.left + a.w, b.left + b.w) - Math.max(a.left, b.left);
+            const oy = Math.min(a.top + a.h, b.top + b.h) - Math.max(a.top, b.top);
+            if (ox <= -CALLOUT_GAP || oy <= -CALLOUT_GAP) continue;
+            const needX = ox + CALLOUT_GAP;
+            const needY = oy + CALLOUT_GAP;
+            if (needY <= needX) {
+              const dir = a.top + a.h / 2 <= b.top + b.h / 2 ? -1 : 1;
+              a.top += (dir * needY) / 2;
+              b.top -= (dir * needY) / 2;
+            } else {
+              const dir = a.left + a.w / 2 <= b.left + b.w / 2 ? -1 : 1;
+              a.left += (dir * needX) / 2;
+              b.left -= (dir * needX) / 2;
+            }
+            moved = true;
+          }
+        }
+        for (const b of boxes) fitBox(b);
+        if (!moved) break;
+      }
+
+      for (const box of boxes) {
+        const { id, el, left, top, w: cw, h: chh } = box;
+        const cfg = PARTS[id].callout;
+        const a = map.get(id);
+        const line = leaderEls.current[id];
         el.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
 
         if (!line) continue;
@@ -326,14 +635,14 @@ export function Stage(props: Props) {
   const hoverPart = hoveredPart && hoveredPart !== selectedPart ? PARTS[hoveredPart] : null;
 
   return (
-    <section className={`stage ${docked ? 'is-narrow' : ''}`} aria-label={t.scene3d}>
-      <div className="stage-frame" aria-hidden="true">
+    <section className={`stage ${docked ? 'is-narrow' : ''} ${routeMode ? 'is-route' : ''}`} aria-label={t.scene3d}>
+      <div className={`stage-frame ${routeMode ? 'is-route' : ''}`} aria-hidden="true">
         <span className="corner tl" />
         <span className="corner tr" />
         <span className="corner bl" />
         <span className="corner br" />
       </div>
-      <div className="stage-host" ref={hostRef} role="img" aria-label={t.scene3d} />
+      <div className={`stage-host ${routeMode ? 'is-route' : ''}`} ref={hostRef} role="img" aria-label={t.scene3d} />
 
       {failed && (
         <div className="stage-fail" role="alert">
@@ -349,22 +658,24 @@ export function Stage(props: Props) {
       )}
 
       {/* status chips */}
-      <div className="stage-status">
-        {flow !== 'off' && (
-          <span className={`stage-chip flow-${flow}`}>
-            <span className="pulse-dot" aria-hidden="true" />
-            {flowLabel}
-          </span>
-        )}
-        {explode > 0.05 && (
-          <span className="stage-chip chip-explode">
-            <Icon name="explode" size={13} />
-            {t.explodeLabel}
-          </span>
-        )}
-      </div>
+      {!routeMode && (
+        <div className="stage-status">
+          {flow !== 'off' && (
+            <span className={`stage-chip flow-${flow}`}>
+              <span className="pulse-dot" aria-hidden="true" />
+              {flowLabel}
+            </span>
+          )}
+          {explode > 0.05 && (
+            <span className="stage-chip chip-explode">
+              <Icon name="explode" size={13} />
+              {t.explodeLabel}
+            </span>
+          )}
+        </div>
+      )}
 
-      {hoverPart && !selectedPart && (
+      {!routeMode && hoverPart && !selectedPart && (
         <div className="hover-chip" role="status">
           <b>{hoverPart.text[lang].name}</b>
           <span>{t.hoverHint}</span>
@@ -405,7 +716,7 @@ export function Stage(props: Props) {
           const pt = part.text[lang];
           const isSel = selectedPart === id;
           const isHover = hoveredPart === id && !isSel;
-          const cardW = docked ? undefined : wide ? part.callout.w : Math.min(164, Math.round(size.w * 0.27));
+          const cardW = docked ? undefined : Math.min(wide ? 166 : 148, part.callout.w, Math.round(size.w * 0.26));
           return (
             <button
               key={`${shownKey}-${id}`}
@@ -425,7 +736,7 @@ export function Stage(props: Props) {
             >
               <span className="callout-head">
                 <span className="callout-icon" aria-hidden="true">
-                  <Icon name={part.icon} size={17} />
+                  <Icon name={part.icon} size={14} />
                 </span>
                 <span className="callout-name">{pt.name}</span>
                 {isSel && (
@@ -441,6 +752,7 @@ export function Stage(props: Props) {
       </div>
 
       {/* view toolbar */}
+      {!routeMode && (
       <div className="viewbar" role="toolbar" aria-label={lang === 'ru' ? 'Управление видом' : 'Controles de vista'}>
         <button type="button" className="vb-btn" title={t.viewLeft} aria-label={t.viewLeft} onClick={() => sceneRef.current?.rotateBy(-Math.PI / 12)}>
           <Icon name="rotateLeft" size={17} />
@@ -498,9 +810,107 @@ export function Stage(props: Props) {
         >
           <Icon name="label" size={17} />
         </button>
+        <span className="vb-sep" aria-hidden="true" />
+        <button
+          type="button"
+          className="vb-btn vb-toggle vb-route"
+          title={t.viewRoute}
+          aria-label={t.viewRoute}
+          aria-pressed={false}
+          onClick={enterRoute}
+        >
+          <Icon name="route" size={17} />
+        </button>
       </div>
+      )}
 
-      <div className="stage-hint mono">{t.viewHint}</div>
+      {/* route mode HUD + actions */}
+      {routeMode && (
+        <div className="route-hud" role="group" aria-label={t.routeTitle}>
+          <div className="route-hud-kicker">
+            {t.routeKicker}
+            {routePlaying && <span className="route-live">{t.routeLive}</span>}
+          </div>
+          <h2 className="route-hud-title">{t.routeTitle}</h2>
+          <p className="route-hud-hint">{routePoints.length >= ROUTE.maxPoints ? t.routeFull : t.routeHint}</p>
+          <div className="route-hud-stats" aria-live="polite">
+            <div className="route-stat">
+              <span className="route-stat-label">{t.routeStatPoints}</span>
+              <span className="route-stat-val">
+                {routePoints.length}
+                <small> / {ROUTE.maxPoints}</small>
+              </span>
+            </div>
+            <div className="route-stat">
+              <span className="route-stat-label">{t.routeStatDist}</span>
+              <span className="route-stat-val">
+                {routeStats.dist}
+                <small> {t.routeUnitM}</small>
+              </span>
+            </div>
+            <div className="route-stat">
+              <span className="route-stat-label">{t.routeStatTime}</span>
+              <span className="route-stat-val">
+                {routeStats.time}
+                <small> {t.routeUnitS}</small>
+              </span>
+            </div>
+          </div>
+          <p className="route-hud-note">{t.routeNote}</p>
+        </div>
+      )}
+
+      {routeMode && (
+        <div className="route-bar" role="toolbar" aria-label={t.routeTitle}>
+          <button
+            type="button"
+            className={`route-btn is-primary ${routePlaying ? 'is-stop' : ''}`}
+            onClick={toggleRoutePlay}
+            disabled={routePoints.length === 0 && !routePlaying}
+            title={routePlaying ? t.routeStopAria : t.routePlayAria}
+            aria-label={routePlaying ? t.routeStopAria : t.routePlayAria}
+            aria-pressed={routePlaying}
+          >
+            <Icon name={routePlaying ? 'stop' : 'play'} size={14} />
+            <span className="route-btn-label">{routePlaying ? t.routeStop : t.routePlay}</span>
+          </button>
+          <button
+            type="button"
+            className="route-btn"
+            onClick={addRouteSlot}
+            disabled={routePlaying || routePoints.length >= ROUTE.maxPoints}
+            title={routePoints.length >= ROUTE.maxPoints ? t.routeFull : t.routeAddAria}
+            aria-label={t.routeAddAria}
+          >
+            <Icon name="plus" size={15} />
+            <span className="route-btn-label">{t.routeAdd}</span>
+          </button>
+          <button
+            type="button"
+            className="route-btn"
+            onClick={clearRoutePoints}
+            disabled={routePlaying || routePoints.length === 0}
+            title={t.routeClearAria}
+            aria-label={t.routeClearAria}
+          >
+            <Icon name="trash" size={14} />
+            <span className="route-btn-label">{t.routeClear}</span>
+          </button>
+          <span className="route-bar-sep" aria-hidden="true" />
+          <button
+            type="button"
+            className="route-btn is-exit"
+            onClick={() => exitRoute(true)}
+            title={t.routeExitAria}
+            aria-label={t.routeExitAria}
+          >
+            <Icon name="close" size={14} />
+            <span className="route-btn-label">{t.routeExit}</span>
+          </button>
+        </div>
+      )}
+
+      {!routeMode && <div className="stage-hint mono">{t.viewHint}</div>}
     </section>
   );
 }

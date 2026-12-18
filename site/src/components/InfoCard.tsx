@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PARTS } from '../data/parts';
 import type { Chapter, Lang, Part, PartId, Spec } from '../data/types';
 import { UI } from '../data/ui';
 import { Icon } from './Icon';
+import { PartGuide } from './PartGuide';
 
 const RELATED: Record<PartId, PartId[]> = {
   frame: ['motor', 'battery', 'payload'],
@@ -52,7 +53,17 @@ export function InfoCard(props: Props) {
   const { lang, part, chapter, chapterIdx, chapterCount, explored } = props;
   const t = UI[lang];
   const [tab, setTab] = useState('overview');
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const [fade, setFade] = useState({ top: false, bottom: false });
   const ch = chapter.text[lang];
+
+  const updateFade = useCallback(() => {
+    const el = bodyRef.current;
+    if (!el) return;
+    const top = el.scrollTop > 4;
+    const bottom = el.scrollHeight - el.scrollTop - el.clientHeight > 6;
+    setFade((prev) => (prev.top === top && prev.bottom === bottom ? prev : { top, bottom }));
+  }, []);
 
   const tabs = part
     ? [
@@ -60,6 +71,7 @@ export function InfoCard(props: Props) {
         { id: 'role', label: t.tabRole },
         { id: 'connections', label: t.tabConnections },
         { id: 'specs', label: t.tabSpecs },
+        { id: 'guide', label: t.tabGuide },
       ]
     : [
         { id: 'overview', label: t.tabOverview },
@@ -68,6 +80,35 @@ export function InfoCard(props: Props) {
       ];
 
   const activeTab = tabs.some((x) => x.id === tab) ? tab : 'overview';
+
+  // Reset the reading position when the content changes and track whether the
+  // text overflows above/below so the fade masks only appear where content continues.
+  useLayoutEffect(() => {
+    const el = bodyRef.current;
+    if (!el) return;
+    el.scrollTop = 0;
+    updateFade();
+  }, [activeTab, lang, part?.id, chapter.id, updateFade]);
+
+  useEffect(() => {
+    const el = bodyRef.current;
+    if (!el) return;
+    let alive = true;
+    const ro = new ResizeObserver(updateFade);
+    ro.observe(el);
+    const mo = new MutationObserver(updateFade);
+    mo.observe(el, { childList: true, subtree: true, characterData: true });
+    document.fonts?.ready.then(() => {
+      if (alive) updateFade();
+    });
+    return () => {
+      alive = false;
+      ro.disconnect();
+      mo.disconnect();
+    };
+  }, [updateFade]);
+
+  const bodyCls = `info-body${fade.top ? ' has-fade-top' : ''}${fade.bottom ? ' has-fade-bottom' : ''}`;
 
   const partIdx = part ? Object.values(PARTS).findIndex((p) => p.id === part.id) : -1;
   const pt = part ? part.text[lang] : null;
@@ -91,7 +132,7 @@ export function InfoCard(props: Props) {
         ))}
       </div>
 
-      <div className="info-body" role="tabpanel">
+      <div className={bodyCls} role="tabpanel" ref={bodyRef} onScroll={updateFade}>
         {part && pt ? (
           <>
             <div className="kicker-row">
@@ -154,6 +195,8 @@ export function InfoCard(props: Props) {
                 </div>
               </>
             )}
+
+            {activeTab === 'guide' && <PartGuide lang={lang} steps={pt.guide} />}
 
             {activeTab === 'specs' && (
               <>

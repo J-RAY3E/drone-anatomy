@@ -125,6 +125,10 @@ a {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #8a7349 transparent;
 }
 
 /* ==========================================================================
@@ -656,7 +660,8 @@ a {
 
 .hover-chip {
   position: absolute;
-  top: 24px;
+  top: auto;
+  bottom: 62px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 7;
@@ -770,14 +775,14 @@ a {
   pointer-events: auto;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 8px 11px 9px;
+  gap: 2px;
+  padding: 5px 8px 6px;
   text-align: left;
   color: var(--ink);
   background: rgba(254, 250, 244, 0.97);
   border: 1px solid #cfc1ab;
-  border-radius: 10px;
-  box-shadow: 0 12px 24px -16px rgba(50, 38, 20, 0.55), 0 1px 0 #fff inset;
+  border-radius: 9px;
+  box-shadow: 0 10px 20px -14px rgba(50, 38, 20, 0.55), 0 1px 0 #fff inset;
   cursor: pointer;
   will-change: transform;
   transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
@@ -800,16 +805,16 @@ a {
 .callout-head {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
 }
 
 .callout-icon {
   flex: 0 0 auto;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   display: grid;
   place-items: center;
-  border-radius: 6px;
+  border-radius: 5px;
   background: color-mix(in srgb, var(--part, var(--teal)) 14%, #fff);
   color: color-mix(in srgb, var(--part, var(--teal)) 82%, #0d1220);
 }
@@ -819,7 +824,7 @@ a {
   min-width: 0;
   font-family: var(--cond);
   font-weight: 700;
-  font-size: 14.5px;
+  font-size: 12.5px;
   line-height: 1.05;
   letter-spacing: 0.025em;
   text-transform: uppercase;
@@ -834,11 +839,14 @@ a {
 }
 
 .callout-text {
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
   font-family: var(--sans);
   font-weight: 500;
-  font-size: 10.8px;
-  line-height: 1.3;
+  font-size: 10px;
+  line-height: 1.26;
   color: var(--ink-2);
 }
 
@@ -935,7 +943,7 @@ a {
    ========================================================================== */
 .info-card {
   flex: 1 1 auto;
-  min-height: 0;
+  min-height: 300px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -2513,6 +2521,7 @@ button.chip:hover {
     flex-direction: column;
     gap: 12px;
     min-height: 0;
+    overflow: visible;
   }
 
   .info-card {
@@ -2674,5 +2683,420 @@ button.chip:hover {
   .info-foot {
     flex-wrap: wrap;
     padding: 9px 11px;
+  }
+}
+
+/* ==========================================================================
+   Polish layer — appended overrides
+   (main.tsx loads app.css before reference-ui.css, so every rule that has to
+   win against the dark workbench theme is scoped one level deeper here)
+   ========================================================================== */
+
+/* --- 1. InfoCard: graceful scroll fade, dark scrollbar, feature rows ------ */
+.info-card .info-body {
+  position: relative;
+  padding: 12px 17px 26px;
+  scroll-padding-block: 14px 28px;
+  scrollbar-width: thin;
+  scrollbar-color: #8a7349 transparent;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+.info-card .info-body::-webkit-scrollbar {
+  width: 7px;
+}
+
+.info-card .info-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.info-card .info-body::-webkit-scrollbar-thumb {
+  background: #8a7349;
+  border-radius: 99px;
+}
+
+.info-card .info-body::-webkit-scrollbar-thumb:hover {
+  background: #b2955d;
+}
+
+.info-card .info-body.has-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 24px), transparent 100%);
+}
+
+.info-card .info-body.has-fade-top {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
+}
+
+/* "Главное / Claves": compact feature rows with a numbered icon tile */
+.info-card .points-list {
+  gap: 6px;
+  margin: 2px 0 4px;
+}
+
+.info-card .points-list li {
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 7px;
+  border: 1px solid rgba(214, 189, 142, 0.14);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(68, 50, 20, 0.42), rgba(42, 30, 10, 0.34));
+  box-shadow: 0 1px 0 rgba(255, 238, 199, 0.04) inset;
+  color: #d4c6a5;
+}
+
+.info-card .points-list .pt-num {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 0;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(43, 210, 208, 0.34);
+  background: linear-gradient(180deg, rgba(27, 99, 95, 0.6), rgba(17, 56, 55, 0.68));
+  color: #8af0ea;
+  font-size: 10px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+/* --- 2. Lessons strip: rich chapter thumbnails + visited/done/active ------ */
+.lessons .lessons-strip {
+  gap: 10px;
+  padding: 2px 2px 5px;
+  scroll-padding-inline: 2px;
+}
+
+.lessons-arrows .icon-btn {
+  width: 34px;
+  height: 34px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.lessons-arrows .icon-btn:disabled,
+.lessons-arrows .icon-btn:disabled:hover {
+  opacity: 0.34;
+  cursor: default;
+  background: rgba(58, 42, 16, 0.84);
+  border-color: rgba(214, 189, 142, 0.32);
+}
+
+.lessons .lesson {
+  position: relative;
+  isolation: isolate;
+  gap: 8px;
+  padding: 8px 6px 8px 9px;
+  border-radius: 14px;
+  overflow: hidden;
+  border-color: rgba(214, 189, 142, 0.25);
+  background:
+    linear-gradient(180deg, rgba(60, 44, 17, 0.5), rgba(40, 28, 10, 0.22)),
+    rgba(47, 34, 13, 0.94);
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.lessons .lesson:hover {
+  background:
+    linear-gradient(180deg, rgba(74, 54, 20, 0.62), rgba(44, 31, 11, 0.5)),
+    rgba(56, 41, 15, 0.98);
+  border-color: rgba(226, 196, 140, 0.52);
+}
+
+.lessons .lesson.is-visited {
+  border-color: rgba(224, 167, 68, 0.4);
+  background:
+    linear-gradient(155deg, rgba(76, 52, 16, 0.68), rgba(46, 33, 13, 0.95) 82%);
+}
+
+.lessons .lesson.is-visited:hover {
+  border-color: rgba(233, 186, 102, 0.66);
+}
+
+.lessons .lesson.is-done {
+  border-color: rgba(43, 210, 208, 0.34);
+  background:
+    linear-gradient(155deg, rgba(22, 66, 62, 0.62), rgba(46, 33, 13, 0.95) 80%);
+}
+
+.lessons .lesson.is-done:hover {
+  border-color: rgba(86, 226, 220, 0.6);
+}
+
+.lessons .lesson.is-active,
+.lessons .lesson.is-active:hover {
+  border-color: #2bd2d0;
+  background:
+    linear-gradient(150deg, rgba(23, 74, 69, 0.98), rgba(24, 46, 41, 0.97) 55%, rgba(44, 34, 14, 0.97));
+  box-shadow:
+    0 0 0 1px rgba(43, 210, 208, 0.65),
+    0 0 26px -12px rgba(43, 210, 208, 0.55),
+    0 1px 0 rgba(255, 238, 199, 0.08) inset;
+}
+
+/* thumbnail plate: chapter color wash + blueprint grid + corner trace + icon */
+.lesson-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid #4a5f56;
+  border-color: color-mix(in srgb, var(--ch, #2bd2d0) 44%, #e8d8b4);
+  background:
+    linear-gradient(155deg, rgba(52, 35, 11, 0.4), rgba(31, 20, 7, 0.92)),
+    linear-gradient(155deg, var(--ch, #157f7d), #1f1407 88%);
+  box-shadow:
+    0 1px 0 rgba(255, 238, 199, 0.14) inset,
+    0 8px 14px -10px rgba(0, 0, 0, 0.95);
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.lesson-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(240, 226, 194, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240, 226, 194, 0.3) 1px, transparent 1px);
+  background-size: 9px 9px;
+  opacity: 0.28;
+  -webkit-mask-image: radial-gradient(120% 115% at 32% 28%, #000 18%, transparent 82%);
+  mask-image: radial-gradient(120% 115% at 32% 28%, #000 18%, transparent 82%);
+  pointer-events: none;
+}
+
+.lesson-thumb::after {
+  content: '';
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 10px;
+  height: 10px;
+  border-right: 1.5px solid rgba(244, 230, 200, 0.6);
+  border-bottom: 1.5px solid rgba(244, 230, 200, 0.6);
+  border-bottom-right-radius: 2px;
+  pointer-events: none;
+}
+
+.lesson-thumb-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  color: #b9f0e8;
+  color: color-mix(in srgb, var(--ch, #2bd2d0) 46%, #fff3d6);
+  transform: translateY(2px);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+
+.lesson-thumb-num {
+  position: absolute;
+  left: 5px;
+  top: 4px;
+  z-index: 1;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: rgba(244, 232, 206, 0.82);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.lesson-thumb-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #2bd2d0;
+  color: #062928;
+  box-shadow: 0 0 0 2px rgba(12, 36, 34, 0.65), 0 0 10px -1px rgba(43, 210, 208, 0.6);
+}
+
+.lesson-thumb-pip {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e0a744;
+  box-shadow: 0 0 0 2px rgba(36, 24, 8, 0.7), 0 0 8px rgba(224, 167, 68, 0.6);
+}
+
+.lessons .lesson.is-active .lesson-thumb {
+  border-color: #62f2ed;
+  box-shadow:
+    0 0 0 2px rgba(43, 210, 208, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 8px 16px -10px rgba(0, 0, 0, 0.95);
+}
+
+.lessons .lesson.is-active .lesson-thumb-icon {
+  color: #d9fffb;
+}
+
+.lessons .lesson.is-visited .lesson-thumb {
+  border-color: rgba(224, 167, 68, 0.58);
+}
+
+.lessons .lesson-kicker {
+  gap: 4px;
+  font-size: 8.8px;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: #bfa87c;
+}
+
+.lessons .lesson-state {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lessons .lesson-kicker.is-visited {
+  color: #d9b271;
+}
+
+.lessons .lesson-kicker.is-done {
+  color: #74e4dc;
+}
+
+.lessons .lesson-kicker .lesson-dot {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 auto;
+  box-shadow: 0 0 6px rgba(224, 167, 68, 0.55);
+}
+
+.lessons .lesson-title {
+  color: #e6d6b4;
+  font-size: 12.4px;
+  line-height: 1.2;
+}
+
+.lessons .lesson-go {
+  width: 20px;
+  height: 20px;
+}
+
+.lessons .lesson.is-active .lesson-kicker {
+  color: #a9ece7;
+}
+
+.lessons .lesson.is-active .lesson-title {
+  color: #f8f0dc;
+}
+
+.lessons .lesson.is-active .lesson-go {
+  color: #062928;
+  background: #2bd2d0;
+  box-shadow: 0 0 12px -2px rgba(43, 210, 208, 0.6);
+}
+
+/* --- 3. Stage: corner circuit traces + vignette (no box, no second mesh) ----
+   reference-ui.css hides .stage::before/::after/.stage-frame with !important to
+   keep the stage full-bleed, so the non-interactive decoration lives on
+   .overlay::before instead: above the canvas, below callouts/leaders/HUD. */
+.stage .overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='160' viewBox='0 0 250 160' fill='none'%3E%3Cg stroke='%23e8d8b4' stroke-opacity='.34' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M250 44h-44l-20-20h-78l-18 18H30'/%3E%3Cpath d='M250 94h-26l-18 18h-52l-14 14h-36'/%3E%3Cpath d='M132 160v-24l12-12'/%3E%3Ccircle cx='30' cy='42' r='3.2'/%3E%3Ccircle cx='104' cy='126' r='2.6'/%3E%3C/g%3E%3Cg fill='%23e8d8b4' fill-opacity='.3'%3E%3Crect x='162' y='18' width='7' height='7' rx='1'/%3E%3Crect x='188' y='106' width='7' height='7' rx='1'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='160' viewBox='0 0 260 160' fill='none'%3E%3Cg stroke='%23e8d8b4' stroke-opacity='.34' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 118h44l20-20h72l18 18h52'/%3E%3Cpath d='M0 70h26l18-18h62l16-16h54'/%3E%3Cpath d='M128 0v24l12 12'/%3E%3Ccircle cx='206' cy='116' r='3.2'/%3E%3Ccircle cx='176' cy='74' r='2.6'/%3E%3C/g%3E%3Cg fill='%23e8d8b4' fill-opacity='.3'%3E%3Crect x='72' y='134' width='7' height='7' rx='1'/%3E%3Crect x='44' y='50' width='7' height='7' rx='1'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(118% 96% at 50% 46%, transparent 52%, rgba(16, 10, 3, 0.4) 100%),
+    radial-gradient(58% 44% at 50% 42%, rgba(224, 167, 68, 0.05), transparent 72%);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position: right 10px top 8px, left 10px bottom 8px, center, center;
+  background-size: 250px 160px, 260px 160px, 100% 100%, 100% 100%;
+}
+
+.stage.is-route .overlay::before {
+  display: none;
+}
+
+/* dark hint pill: readable caption tucked beside the viewbar */
+.workspace .stage .stage-hint {
+  display: block;
+  right: 16px;
+  bottom: 16px;
+  max-width: 236px;
+  padding: 6px 11px 6px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(226, 198, 146, 0.26);
+  background: rgba(30, 21, 7, 0.88);
+  box-shadow:
+    0 12px 24px -16px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 238, 199, 0.07) inset;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  color: #d6c8a7;
+  text-align: right;
+}
+
+/* keep the hint clear of the centred viewbar at every breakpoint */
+@media (max-width: 1499px) {
+  .workspace .stage .stage-hint {
+    max-width: 164px;
+    right: 12px;
+    bottom: 14px;
+    padding: 5px 9px;
+    font-size: 9.5px;
+    line-height: 1.42;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 1269px) and (min-width: 1081px) {
+  .workspace .stage .stage-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 1080px) and (min-width: 741px) {
+  .workspace .stage .stage-hint {
+    display: block;
+  }
+}
+
+@media (max-width: 740px) {
+  .workspace .stage .stage-hint {
+    display: none;
+  }
+
+  .stage .overlay::before {
+    background-size: 170px 110px, 176px 110px, 100% 100%, 100% 100%;
+    opacity: 0.72;
+  }
+}
+
+/* stacked layout: the info body grows with content, so no scroll fade / gutter */
+@media (max-width: 1080px) {
+  .info-card .info-body {
+    padding-bottom: 14px;
+    scrollbar-gutter: auto;
+  }
+
+  .info-card .info-body.has-fade-top,
+  .info-card .info-body.has-fade-bottom {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
