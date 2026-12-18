@@ -9,7 +9,7 @@
 **Estado:** versión funcional completa (sitio + informe + presentación + fuentes)
 **Fecha:** diciembre de 2026
 
-> Documento de trabajo en español para el equipo. El sitio y la presentación final se entregan en ruso (idioma del curso); el sitio incorpora conmutador RU / ES. Todos los datos técnicos se presentan como rangos típicos de la clase 5″ y el simulador está marcado como modelo didáctico simplificado. Las fuentes y su método de verificación están en `docs/FUENTES.md`.
+> Documento de trabajo en español para el equipo. El sitio y la presentación final se entregan en ruso (idioma del curso); el sitio incorpora conmutador RU / ES. Las fichas de piezas y capítulos usan explicaciones cualitativas sin medidas ni cifras de especificación; los intervalos de referencia de la clase 5″ quedan documentados en `docs/FUENTES.md` y el simulador está marcado como modelo didáctico simplificado. Las fuentes y su método de verificación están en `docs/FUENTES.md`.
 
 ---
 
@@ -21,7 +21,7 @@ Fuente: `tb_dz_2026-2027.pdf` (Творческое задание, курс «�
 
 | Requisito del ТЗ | Cómo lo cubre el proyecto |
 |---|---|
-| Tema del track 02: «Анатомия беспилотной системы» — mostrar visualmente los componentes principales de una plataforma no tripulada y sus funciones | Escena 3D interactiva de un cuadricóptero FPV 5″ con 12 componentes seleccionables, sus funciones, conexiones y cifras típicas |
+| Tema del track 02: «Анатомия беспилотной системы» — mostrar visualmente los componentes principales de una plataforma no tripulada y sus funciones | Escena 3D interactiva de un cuadricóptero FPV 5″ con 12 componentes seleccionables, sus funciones, conexiones y claves cualitativas |
 | Formato admitido: 3D / Web / motion; resultado esperado: exploded view / 3D-сцена / анимация с пояснениями | Web app 3D (WebGL) con exploded view animado, flujos de energía y señal, animación de vuelco por centrado y simulador |
 | Equipo: 1–4 personas; cada participante con rol, zona y aporte verificable | Tabla de roles y aportes en §6; los nombres/ISU son marcadores a completar |
 | No duplicar la lección: ampliar, sistematizar, visualizar, adaptar | No reproduce una clase: convierte la anatomía en un manual interactivo con guía «de cero a la práctica», capítulos con cámara y simulación de fallos de configuración |
@@ -34,7 +34,7 @@ Fuente: `tb_dz_2026-2027.pdf` (Творческое задание, курс «�
 
 | Criterio | Decisión en el proyecto |
 |---|---|
-| Contenido y fiabilidad | Cada bloque técnico apoyado en documentación oficial (Betaflight, ArduPilot, PX4, ExpressLRS, u-blox, TI, FAA, EASA, Воздушный кодекс РФ); cifras como rangos de clase; simulador etiquetado como modelo simplificado; `docs/FUENTES.md` con control de enlaces y matices |
+| Contenido y fiabilidad | Cada bloque técnico apoyado en documentación oficial (Betaflight, ArduPilot, PX4, ExpressLRS, u-blox, TI, FAA, EASA, Воздушный кодекс РФ); explicaciones cualitativas sin medidas ni cifras de especificación; referencias de clase y umbrales documentados aparte; simulador etiquetado como modelo simplificado; `docs/FUENTES.md` con control de enlaces y matices |
 | Vínculo con la práctica del track | El recorrido responde literalmente a «¿de qué está hecho un dron y qué hace cada parte?»: 12 piezas, 2 cadenas, 8 capítulos y guía por pieza |
 | Valor educativo | Guía «от нуля до практики» en 4 niveles por pieza (para qué sirve → cómo funciona → qué falla → práctica); capítulos guiados; simulador con diagnóstico y fallos visibles; progreso 0/12 |
 | Calidad de ejecución | Modelo 3D procedural (sin GLTF externo), materiales PBR, animaciones suaves, UI responsive, sin errores de consola, build estático |
@@ -81,7 +81,7 @@ Sitio de una sola página que enseña Arduino con una placa 3D interactiva, lecc
 | Placa Arduino 3D | Cuadricóptero FPV 5″ procedural con 12 piezas |
 | Lecciones que reconfiguran la placa | 8 capítulos que reconfiguran cámara, despiece, piezas resaltadas y flujo |
 | Callouts de pines | Callouts de componentes con líneas guía y detección de solapamientos |
-| Inspector con pestañas | Обзор · Функция · Связи · Характеристики · **Путь** (guía de 4 niveles) |
+| Inspector con pestañas | Обзор · Функция · Связи · Ключевое · **Путь** (guía de 4 niveles) |
 | Tarjeta «Try it yourself» | «Проверь в действии»: ARM + gas + parámetros de configuración + diagnóstico |
 | Flujo de corriente | Conmutador de flujos: energía (ámbar) y señal (turquesa) |
 | Progreso 0/16 | Piezas exploradas 0/12 + capítulos visitados |
@@ -117,7 +117,7 @@ Cuadricóptero FPV de 5″ en configuración **X**, clase habitual de freestyle:
 - vídeo FPV, receptor 2,4 ГГц, GNSS;
 - carga útil: cámara de acción.
 
-> Nota metodológica: son rangos típicos de la clase, no especificaciones de un producto concreto. La trazabilidad está en `docs/FUENTES.md`.
+> Nota metodológica: estos valores son referencias internas de la clase 5″ (no especificaciones de un producto concreto) y no se muestran como cifras en las fichas del sitio: allí las piezas y los capítulos usan claves cualitativas. La trazabilidad está en `docs/FUENTES.md`.
 
 ### 3.2 Los 12 componentes
 
@@ -136,7 +136,7 @@ Cuadricóptero FPV de 5″ en configuración **X**, clase habitual de freestyle:
 | 11 | Полезная нагрузка | Carga útil | Cámara de acción / sensor de misión |
 | 12 | Бузер и светодиоды | Zumbador y LEDs | Avisos sonoros y estado visual |
 
-Cada pieza tiene en `site/src/data/parts.ts`: nombre y nombre completo, resumen, descripción general, función en el vuelo, conexiones, 4 cifras típicas, nota de seguridad/error común y **guía de 4 niveles** (RU y ES).
+Cada pieza tiene en `site/src/data/parts.ts`: nombre y nombre completo, resumen, descripción general, función en el vuelo (con nota de seguridad o error común), conexiones, 4 claves cualitativas sin medidas ni cifras de especificación y **guía de 4 niveles** (RU y ES).
 
 ### 3.3 Los 8 capítulos
 
@@ -151,7 +151,7 @@ Cada pieza tiene en `site/src/data/parts.ts`: nombre y nombre completo, resumen,
 | 07 | Полезная нагрузка | Carga útil | Cámara de acción, estabilización, presupuesto de energía |
 | 08 | Безопасность и предполётная проверка | Seguridad y comprobación previa | LiPo, hélices, checklist, normas y ética |
 
-Cada capítulo define cámara, grado de despiece, piezas resaltadas, flujo activo y texto bilingüe (lead, cuerpo, claves, cifras).
+Cada capítulo define cámara, grado de despiece, piezas resaltadas, flujo activo y texto bilingüe (lead, cuerpo, puntos clave y resumen cualitativo).
 
 ### 3.4 Guía «de cero a la práctica» (pestaña «Путь» / «Ruta»)
 
@@ -206,7 +206,7 @@ flowchart LR
         NAV["Sidebar<br/>Обзор · Разделы · Детали · Настройки · Источники · Язык"]
         BRAND["Marca + claim + progreso"]
         STAGE["Escena 3D<br/>dron + callouts + flujos + barra de vistas"]
-        INFO["Ficha contextual<br/>Обзор · Функция · Связи · Характеристики · Путь"]
+        INFO["Ficha contextual<br/>Обзор · Функция · Связи · Ключевое · Путь"]
         SIM["Simulador<br/>ARM · газ · parámetros · presets · telemetría · diagnóstico"]
         LESSONS["Tira de 8 capítulos"]
     end
@@ -324,7 +324,7 @@ Tema oscuro de «banco técnico inmersivo» (`site/src/styles/reference-ui.css`)
 |---|---|---|---|
 | Capitán / 3D lead | `[ФИО, ИСУ]` | Modelo 3D, materiales, despiece, cámara, animaciones, modo ruta, rendimiento | `site/src/three/buildDrone.ts`, `modelKit.ts`, `routeLayer.ts`, `DroneScene.ts`, `textures.ts`, `Stage.tsx`; capturas de la escena |
 | Web dev | `[ФИО, ИСУ]` | Arquitectura React, interacción, simulador, persistencia, build y deploy | `App.tsx`, `sim/model.ts`, `sim/strings.ts`, `SimCard.tsx`, `Stage.tsx`, configuración de despliegue |
-| Contenido / investigación | `[ФИО, ИСУ]` | Textos RU/ES, cifras, fuentes, fact-checking, guía de 4 niveles y capítulos | `site/src/data/parts.ts`, `chapters.ts`, `sources.ts`, `ui.ts`, `docs/FUENTES.md`, `docs/INFORME.md` |
+| Contenido / investigación | `[ФИО, ИСУ]` | Textos RU/ES, claves cualitativas, fuentes, fact-checking, guía de 4 niveles y capítulos | `site/src/data/parts.ts`, `chapters.ts`, `sources.ts`, `ui.ts`, `docs/FUENTES.md`, `docs/INFORME.md` |
 | Diseño / motion / presentación | `[ФИО, ИСУ]` | Sistema visual, callouts, iconos, tarjetas, presentación HTML/PDF | `site/src/styles/*.css`, `Icon.tsx`, `InfoCard.tsx`, `PartGuide.tsx`, `docs/PRESENTACION.md`, `docs/presentacion.html/.pdf` |
 
 ### 6.1 Flujo de trabajo
@@ -360,10 +360,10 @@ flowchart LR
 ### 7.1 Esquema de la ficha por pieza
 
 - **Обзор** — qué es y por qué está ahí.
-- **Функция** — papel en el vuelo, con la magnitud clave.
+- **Функция** — papel en el vuelo y nota práctica de seguridad/error común.
 - **Связи** — con qué se conecta y por qué protocolo/señal.
-- **Характеристики** — 4 cifras típicas + nota de seguridad/error común.
-- **Путь** — guía de 4 niveles (para qué sirve → cómo funciona → qué falla → práctica).
+- **Ключевое** / «Claves» — 4 claves cualitativas sin medidas ni cifras de especificación.
+- **Путь** / «Ruta» — guía de 4 niveles (para qué sirve → cómo funciona → qué falla → práctica).
 
 ### 7.2 Fuentes
 
@@ -374,7 +374,7 @@ La lista completa, el método y el control de enlaces están en **`docs/FUENTES.
 - Seguridad y normativa: FAA (registro, Remote ID, baterías de litio), EASA (Reglas de acceso fácil UAS, categoría abierta), Воздушный кодекс РФ ст. 33 (учёт БВС от 0,15 кг).
 - Encargo: `tb_dz_2026-2027.pdf` y portal de la asignatura.
 
-**Matices documentados:** el simulador es un modelo didáctico con parámetros propios (no especificaciones); los rangos de clase 5″ se presentan como rangos; en Rusia los БВС civiles de 0,15–30 кг están sujetos a **государственный учёт** (no registro estatal), y el procedimiento y las reglas de uso del espacio aéreo deben consultarse en la normativa vigente.
+**Matices documentados:** las fichas del sitio evitan medidas y cifras de especificación y usan claves cualitativas; los intervalos de referencia de la clase 5″ y los umbrales del simulador están en `docs/FUENTES.md` (§3), y el simulador es un modelo didáctico con parámetros propios (no especificaciones). En Rusia los БВС civiles de 0,15–30 кг están sujetos a **государственный учёт** (no registro estatal), y el procedimiento y las reglas de uso del espacio aéreo deben consultarse en la normativa vigente.
 
 ---
 
@@ -404,7 +404,7 @@ Regla: cada diapositiva se entiende sin narración; las notas «Визуал» y
 
 | Fase | Trabajo realizado | Artefactos |
 |---|---|---|
-| 1. Investigación | Lectura del ТЗ, del referente y de documentación oficial; definición de rangos y fuentes | `FUENTES.md`, notas de contenido |
+| 1. Investigación | Lectura del ТЗ, del referente y de documentación oficial; definición de referencias de clase, textos cualitativos y fuentes | `FUENTES.md`, notas de contenido |
 | 2. Contenido | 12 piezas (overview/role/connections/specs/note/guide), 8 capítulos bilingües, textos de UI | `parts.ts`, `chapters.ts`, `ui.ts` |
 | 3. Diseño y 3D | Sistema visual, modelo procedural, materiales, callouts, flujos, despiece, enriquecimiento y micromanimaciones | `buildDrone.ts`, `modelKit.ts`, `DroneScene.ts`, `app.css`, `textures.ts` |
 | 4. Interacción | Escena, selección/hover, capítulos, progreso, teclado, modo ruta, responsive | `Stage.tsx`, `routeLayer.ts`, `route.css`, `App.tsx`, `InfoCard.tsx`, `Lessons.tsx` |
@@ -430,6 +430,7 @@ Regla: cada diapositiva se entiende sin narración; las notas «Визуал» y
 - [x] Revisión visual móvil (390×844): sin desbordamiento horizontal (`docX: 0`), escenario 490 px de alto, callouts ocultos en layout móvil, 0 errores de consola.
 - [x] Modo ruta verificado con Playwright (`test-route.mjs`): entra por botón y por `M`; añade/quita waypoints; botón de punto y limpiar; reproduce y detiene el vuelo; persiste puntos al salir/entrar; Escape sale y restaura cámara/callouts/barra; el modal de fuentes tiene prioridad de Escape; cambiar de capítulo sale del modo; HUD en ES; reduced-motion completa en ~60 ms; móvil 390×844 sin desbordes; 0 errores de consola.
 - [x] Ficha por pieza legible en portátiles: `.info-card` con `min-height:300px` y `.rail` desplazable; en 1366×768 la ficha mide 300 px (cuerpo 206 px) y en 1280×720 300 px, con las 5 pestañas y el texto visibles tras pulsar callout, malla 3D o lista «Детали»; 1440×900 y 1512×900 conservan la línea base (328 px); 0 errores de consola.
+- [x] Explicaciones sin guiones largos ni medidas dudosas: piezas y capítulos en RU/ES usan claves cualitativas sin cifras de especificación; el simulador conserva sus parámetros marcados como didácticos y el modal de fuentes los umbrales normativos; verificado con `verify-rewrite.mjs` (0 guiones largos, 0 cifras de especificación en fichas, 5 pestañas visibles en 1366×768 y 0 errores de consola).
 - [x] Test de humo tras el enriquecimiento 3D y el pulido UI: 0 errores de consola, 4 callouts visibles, hover-chip sin solapar callouts (`overlapsCallouts: 0`), ficha ~328 px con parámetros cerrados, popover de parámetros dentro del rail.
 - [x] Métricas de rendimiento (`model-metrics.mjs`): 285 draw calls, 99 110 triángulos renderizados (58 412 únicos), 171 mallas, 19 texturas, 10 programas, 136 geometrías — dentro de <600 / <350 000.
 - [x] Presentación: 13 diapositivas, sin desbordes, 0 errores de consola, 0 peticiones externas; PDF de 13 páginas 16:9 con texto exportado sin líneas «Визуал:»/«ES:».
@@ -455,7 +456,7 @@ Regla: cada diapositiva se entiende sin narración; las notas «Визуал» y
 |---|---|---|
 | Exceso de alcance (fotorrealismo, física real) | Alto | Modelo estilizado y legible; el valor está en la explicación, no en el render |
 | WebGL no disponible | Medio | Mensaje de fallback con texto; el contenido y las fuentes siguen accesibles |
-| Datos técnicos incorrectos | Alto | Rangos de clase, fuentes oficiales, distinción dato/modelo, control de enlaces |
+| Datos técnicos incorrectos | Alto | Claves cualitativas sin medidas dudosas, referencias de clase documentadas, fuentes oficiales, distinción dato/modelo, control de enlaces |
 | Confusión del simulador con un simulador real | Medio | Etiqueta «упрощённая модель», nota al pie y §3 de `FUENTES.md` con las fórmulas |
 | Normativa rusa mal resumida | Medio | Nota matizada (учёт 0,15–30 кг), enlace al Воздушный кодекс, aviso de que el procedimiento y las reglas de vuelo deben verificarse |
 | Baja participación visible | Alto | Tabla de roles y aportes + commits/archivos; completar nombres |

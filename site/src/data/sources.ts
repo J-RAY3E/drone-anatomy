@@ -118,7 +118,7 @@ export const SOURCES: SourceRef[] = [
   },
   {
     id: 'lipo',
-    title: 'PackSafe — Lithium batteries',
+    title: 'PackSafe: Lithium batteries',
     org: 'FAA (США)',
     url: 'https://www.faa.gov/hazmat/packsafe/lithium-batteries',
     kind: 'safety',
@@ -134,22 +134,22 @@ export const SOURCES: SourceRef[] = [
     org: 'EASA (ЕС)',
     url: 'https://www.easa.europa.eu/en/document-library/regulations/easy-access-rules-unmanned-aircraft-systems',
     kind: 'legal',
-    tags: ['категории UAS', 'Open/Specific', 'классы C0–C6'],
+    tags: ['категории UAS', 'Open/Specific', 'классы C0…C6'],
     note: {
-      ru: 'Европейский свод правил эксплуатации БВС: категории Open / Specific / Certified, классы C0–C6 и ограничения.',
-      es: 'Normativa europea de UAS: categorías Open / Specific / Certified, clases C0–C6 y limitaciones.',
+      ru: 'Европейский свод правил эксплуатации БВС: категории Open / Specific / Certified, классы C0…C6 и ограничения.',
+      es: 'Normativa europea de UAS: categorías Open / Specific / Certified, clases C0…C6 y limitaciones.',
     },
   },
   {
     id: 'easa-open',
-    title: 'Open category — drone operations',
+    title: 'Open category: drone operations',
     org: 'EASA (ЕС)',
     url: 'https://www.easa.europa.eu/en/domains/drones-air-mobility/drones-air-mobility-landscape/open-category-drone-operations',
     kind: 'legal',
-    tags: ['Open category', 'A1–A3'],
+    tags: ['Open category', 'A1…A3'],
     note: {
-      ru: 'Категория Open: подкатегории A1–A3, ограничения по массе и дистанции до людей.',
-      es: 'Categoría abierta: subcategorías A1–A3, límites de masa y distancia a personas.',
+      ru: 'Категория Open: подкатегории A1…A3, ограничения по массе и дистанции до людей.',
+      es: 'Categoría abierta: subcategorías A1…A3, límites de masa y distancia a personas.',
     },
   },
   {
@@ -158,7 +158,7 @@ export const SOURCES: SourceRef[] = [
     org: 'КонсультантПлюс / РФ',
     url: 'https://www.consultant.ru/document/cons_doc_LAW_13744/009711b4b9730b8597cfd79d7160a30bcae04d60/',
     kind: 'legal',
-    tags: ['учёт БВС', '0,15–30 кг', 'Россия'],
+    tags: ['учёт БВС', 'от 0,15 до 30 кг', 'Россия'],
     note: {
       ru: 'Государственная регистрация и государственный учёт воздушных судов: гражданские БВС массой от 0,15 до 30 кг подлежат государственному учёту. Порядок и правила полётов проверяйте по актуальным НПА.',
       es: 'Registro estatal y «учёт» de aeronaves: los UAS civiles de 0,15 a 30 kg están sujetos a учёт estatal. El procedimiento y las reglas de vuelo deben consultarse en la normativa vigente.',
@@ -172,8 +172,8 @@ export const SOURCES: SourceRef[] = [
     kind: 'legal',
     tags: ['структура проекта', 'рубрика', 'ИТМО'],
     note: {
-      ru: 'Онлайн-задание: тема «Анатомия беспилотной системы», формат 3D / Web / motion, состав команды 1–4, структура презентации и критерии оценки. Текст сверен с PDF `tb_dz_2026-2027.pdf`.',
-      es: 'Encargo en línea: tema «Anatomía de un sistema no tripulado», formato 3D / Web / motion, equipo de 1–4 personas, estructura de la presentación y criterios de evaluación. Texto verificado con el PDF `tb_dz_2026-2027.pdf`.',
+      ru: 'Онлайн-задание: тема «Анатомия беспилотной системы», формат 3D / Web / motion, состав команды от 1 до 4 человек, структура презентации и критерии оценки. Текст сверен с PDF `tb_dz_2026-2027.pdf`.',
+      es: 'Encargo en línea: tema «Anatomía de un sistema no tripulado», formato 3D / Web / motion, equipo de 1 a 4 personas, estructura de la presentación y criterios de evaluación. Texto verificado con el PDF `tb_dz_2026-2027.pdf`.',
     },
   },
 ];

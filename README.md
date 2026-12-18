@@ -27,7 +27,7 @@ El sitio es estático tras el build: `site/dist/` puede publicarse en Vercel, Ne
 - **12 piezas clicables** (raycast en 3D + lista «Детали»): рама, мотор, винт, аккумулятор, ESC, полётный контроллер, FPV-камера, VTX, приёмник, GNSS, полезная нагрузка (экшн-камера), бузер и светодиоды.
 - **8 capítulos** con cámara, grado de despiece y piezas destacadas automáticas.
 - **Exploded view** animado, flujos de energía y señal, micromanimaciones con propósito (hover, pop de selección) y respeto a `prefers-reduced-motion`.
-- **Ficha por componente**: 5 pestañas — Обзор · Функция · Связи · Характеристики · Путь; la pestaña «Путь» es una guía de 4 niveles por pieza (para qué sirve → cómo funciona → qué falla → práctica).
+- **Ficha por componente**: 5 pestañas — Обзор · Функция · Связи · Ключевое · Путь (ES: Resumen · Función · Conexiones · Claves · Ruta); «Ключевое» son claves cualitativas sin medidas ni cifras de especificación, y la pestaña «Путь» es una guía de 4 niveles por pieza (para qué sirve → cómo funciona → qué falla → práctica).
 - **Sistema «Проверь в действии»**: simulador didáctico con 6 parámetros, 6 presets, telemetría, diagnóstico con acción sugerida y vuelco visible en 3D. Al recargar nunca queda armado.
 - **Modo ruta** (`Маршрут`/«Ruta» o tecla `M`): vista cenital, rejilla (1 celda = 5 м), hasta 10 waypoints numerados, distancia y tiempo estimado a 12 м/с didácticos, vuelo simulado por la ruta; `Escape` sale y restaura cámara, callouts y barra.
 - **Callouts** con líneas guía y resolución de colisiones (0 solapamientos / 0 fuera del escenario en 1512×900, 1280×800 y 1024×768).
@@ -36,7 +36,7 @@ El sitio es estático tras el build: `site/dist/` puede publicarse en Vercel, Ne
 
 ### Nota sobre los datos
 
-Las cifras físicas son **rangos típicos de la clase 5″**, no especificaciones universales. El simulador y el vuelo por ruta son **modelos didácticos simplificados**; sus fórmulas y umbrales están documentados en `docs/FUENTES.md` (§3). En Rusia, las БВС civiles de 0,15–30 кг están sujetas a **государственный учёт** (no «registro»); el procedimiento y las reglas de vuelo deben verificarse según la normativa vigente.
+Las explicaciones de piezas y capítulos son **cualitativas**: no incluyen medidas ni cifras de especificación, solo identificadores generales de clase (5″, 6S, 4-в-1, bandas de 2,4/5,8 ГГц). Los intervalos de referencia de la clase 5″ y las fórmulas del simulador están documentados en `docs/FUENTES.md` (§3); el simulador y el vuelo por ruta son **modelos didácticos simplificados**. En Rusia, las БВС civiles de 0,15–30 кг están sujetas a **государственный учёт** (no «registro»); el procedimiento y las reglas de vuelo deben verificarse según la normativa vigente.
 
 ---
 
@@ -88,7 +88,7 @@ Los nombres e ISU quedan como marcadores `[ФИО, ИСУ]` en la presentación;
 |---|---|---|
 | Capitán / 3D-lead | Modelo, materiales, despiece, cámara, animaciones, modo ruta, rendimiento | `site/src/three/*`, `Stage.tsx` |
 | Desarrollo web | React, interacción, simulador, estado, build y despliegue | `App.tsx`, `site/src/sim/*`, `SimCard.tsx` |
-| Contenido / investigación | Textos RU/ES, cifras, fuentes, capítulos y guía | `site/src/data/*`, `docs/FUENTES.md`, `docs/INFORME.md` |
+| Contenido / investigación | Textos RU/ES, claves cualitativas, fuentes, capítulos y guía | `site/src/data/*`, `docs/FUENTES.md`, `docs/INFORME.md` |
 | Diseño / motion / presentación | Sistema visual, callouts, iconos, tarjetas, deck HTML/PDF | `site/src/styles/*`, `InfoCard.tsx`, `PartGuide.tsx`, `docs/presentacion.*` |
 
 > Si la entrega es de 3 personas, redistribuir la zona de «Diseño / motion / presentación».

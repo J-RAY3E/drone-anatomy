@@ -732,7 +732,7 @@ export function Stage(props: Props) {
               }}
               onPointerEnter={() => live.current.onHoverPart(id)}
               onPointerLeave={() => live.current.onHoverPart(null)}
-              aria-label={`${pt.name} — ${pt.short}`}
+              aria-label={`${pt.name}: ${pt.short}`}
             >
               <span className="callout-head">
                 <span className="callout-icon" aria-hidden="true">

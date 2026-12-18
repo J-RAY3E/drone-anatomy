@@ -10,8 +10,8 @@
 ## 1. Cómo se verificó la información
 
 1. **Fuente por afirmación.** Cada bloque técnico del sitio (12 piezas y 8 capítulos) se Contrastó con documentación oficial de proyectos abiertos (Betaflight, ArduPilot, PX4, ExpressLRS), con documentación de fabricantes (u-blox, Texas Instruments) y con normativa o guías oficiales (FAA, EASA, Воздушный кодекс РФ).
-2. **Lenguaje de rangos.** Las cifras físicas de la plataforma modelada (cuadricóptero FPV 5″ en X) se presentan como **rangos típicos de la clase** y no como constantes universales: dependen de motores, hélices, batería, masa y configuración. El sitio lo advierte en la ficha y en el modal de fuentes.
-3. **Coherencia interna.** Las cifras que aparecen en varios sitios (masa 600–700 г, 6S, 1300 мА·ч, empuje 1,0–1,5 кг por motor, 220–240 мм) se contrastaron entre sí y con las fórmulas del simulador para que la narrativa del sitio no se contradiga.
+2. **Explicaciones cualitativas en el sitio.** Las fichas de piezas y los capítulos usan explicaciones y claves cualitativas: no incluyen medidas ni cifras de especificación, porque dependen de motores, hélices, batería, masa y configuración. Solo se conservan identificadores generales de clase (5″, 6S, 4-в-1, bandas de 2,4/5,8 ГГц) y los parámetros marcados como didácticos en el simulador. El modal de fuentes lo advierte.
+3. **Coherencia interna.** Las referencias de clase que se conservan en este documento (masa 600–700 г, 6S, 1300 мА·ч, empuje 1,0–1,5 кг por motor, 220–240 мм) y los parámetros del simulador se contrastaron entre sí para que la explicación cualitativa del sitio no se contradiga.
 4. **Separación entre dato y modelo.** El simulador del sitio es un **modelo didáctico simplificado**; sus umbrales y coeficientes no se presentan como especificaciones de fabricante (ver §3).
 5. **Verificación de enlaces.** Todos los enlaces de la tabla se comprobaron con petición HTTP (código 200) el 18.12.2026, salvo el portal de la asignatura, que exige autorización y no respondió desde el entorno de desarrollo; el texto del ТЗ se comprobó contra el PDF local `tb_dz_2026-2027.pdf`.
 
@@ -29,11 +29,11 @@
 | 6 | Sensored Field Oriented Control of 3-Phase Permanent Magnet Synchronous Motors (SPRABQ2, 2013) | Texas Instruments | <https://www.ti.com/lit/an/sprabq2/sprabq2.pdf> | Conmutación electrónica de motores de imán permanente, PWM y control vectorial (FOC) como principio de funcionamiento. | Piezas `motor`, `esc`; capítulo 3 |
 | 7 | Register Your Drone | FAA (EE. UU.) | <https://www.faa.gov/uas/getting_started/register_drone> | Contexto internacional: registro de drones, excepción para aeronaves de 250 г o menos (0,55 lb) en operación recreativa limitada, Remote ID y vigencia. | Capítulo 8 (seguridad) |
 | 8 | Remote Identification | FAA (EE. UU.) | <https://www.faa.gov/uas/getting_started/remote_id> | Identificación remota de UAV como requisito regulatorio contemporáneo. | Capítulo 8 (seguridad) |
-| 9 | PackSafe — Lithium batteries | FAA (EE. UU.) | <https://www.faa.gov/hazmat/packsafe/lithium-batteries> | Riesgos de las baterías de litio: fuga térmica, daños, sobrecarga y normas de transporte. | Pieza `battery`; capítulo 8 |
-| 10 | Easy Access Rules for Unmanned Aircraft Systems | EASA (UE) | <https://www.easa.europa.eu/en/document-library/regulations/easy-access-rules-unmanned-aircraft-systems> | Marco europeo de UAS: categorías Open/Specific/Certified, clases C0–C6 y requisitos de operación. | Capítulo 8 (seguridad) |
-| 11 | Open category — drone operations | EASA (UE) | <https://www.easa.europa.eu/en/domains/drones-air-mobility/drones-air-mobility-landscape/open-category-drone-operations> | Operación en categoría abierta: subcategorías A1–A3, límites de masa y distancia. | Capítulo 8 (seguridad) |
-| 12 | Воздушный кодекс РФ, ст. 33 (ред. от 25.05.2026) | КонсультантПлюс / РФ | <https://www.consultant.ru/document/cons_doc_LAW_13744/009711b4b9730b8597cfd79d7160a30bcae04d60/> | Registro y **государственный учёт** de aeronaves: los БВС civiles con masa máxima al despegue **de 0,15 кг a 30 кг** están sujetos a государственный учёт; el registro estatal aplica a los БВС fuera de ese supuesto. | Pieza `battery`/capítulo 8: nota «учёт БВС от 0,15 кг» |
-| 13 | Творческое задание 2026/27 (PDF del curso) + portal de la asignatura | ИТМО | `tb_dz_2026-2027.pdf` (raíz del repositorio); <https://actions.itmo.ru/> | Tema, formato admitido, tamaño de equipo, estructura obligatoria de la presentación, criterios de evaluación y datos de entrega (`actions@itmo.ru`, asunto `Онлайн задание_ИСУКапитана`). | Estructura del proyecto, informe y presentación |
+| 9 | PackSafe: Lithium batteries | FAA (EE. UU.) | <https://www.faa.gov/hazmat/packsafe/lithium-batteries> | Riesgos de las baterías de litio: fuga térmica, daños, sobrecarga y normas de transporte. | Pieza `battery`; capítulo 8 |
+| 10 | Easy Access Rules for Unmanned Aircraft Systems | EASA (UE) | <https://www.easa.europa.eu/en/document-library/regulations/easy-access-rules-unmanned-aircraft-systems> | Marco europeo de UAS: categorías Open/Specific/Certified, clases C0…C6 y requisitos de operación. | Capítulo 8 (seguridad) |
+| 11 | Open category: drone operations | EASA (UE) | <https://www.easa.europa.eu/en/domains/drones-air-mobility/drones-air-mobility-landscape/open-category-drone-operations> | Operación en categoría abierta: subcategorías A1…A3, límites de masa y distancia. | Capítulo 8 (seguridad) |
+| 12 | Воздушный кодекс РФ, ст. 33 (ред. от 25.05.2026) | КонсультантПлюс / РФ | <https://www.consultant.ru/document/cons_doc_LAW_13744/009711b4b9730b8597cfd79d7160a30bcae04d60/> | Registro y **государственный учёт** de aeronaves: los БВС civiles con masa máxima al despegue **de 0,15 кг a 30 кг** están sujetos a государственный учёт; el registro estatal aplica a los БВС fuera de ese supuesto. | Pieza `battery`/capítulo 8: nota «учёт БВС от 0,15 до 30 кг» |
+| 13 | Творческое задание 2026/27 · Трек 02 «Беспилотники и БПЛА» | ИТМО | `tb_dz_2026-2027.pdf` (raíz del repositorio); <https://actions.itmo.ru/> | Tema, formato admitido, tamaño de equipo, estructura obligatoria de la presentación, criterios de evaluación y datos de entrega (`actions@itmo.ru`, asunto `Онлайн задание_ИСУКапитана`). | Estructura del proyecto, informe y presentación |
 
 ### Notas de lectura de las fuentes
 
@@ -62,17 +62,17 @@ El simulador «Проверь в действии» / «Pruébalo en marcha» y 
 | Altura máxima simulada | 16 м (mapeada a 1,28 unidades de escena) | Límite de la animación |
 | Tiempo de vuelo | `capacidad · 0,8 · 60 / (1000 · I)` con corriente de víspera | Estimación de capacidad utilizable del 80 % |
 
-**Advertencia visible en la interfaz:** cada tarjeta del simulador indica «упрощённая модель» / «modelo simplificado» y una nota al pie aclara que las cifras son cualitativas y no sirven para planificar un vuelo real.
+**Advertencia visible en la interfaz:** cada tarjeta del simulador indica «упрощённая модель» / «modelo simplificado» y una nota al pie aclara que los números son parámetros del modelo y no sirven para planificar un vuelo real.
 
-### Rangos de clase usados en el contenido (no atribuidos a una sola fuente)
+### Referencias de clase para el equipo (no se muestran como cifras en las fichas del sitio)
 
-Los siguientes valores son **rangos típicos de la clase 5″ FPV** que el sitio presenta como tales; se obtuvieron cruzando documentación de los proyectos de la tabla con prácticas de la comunidad y se dejaron como intervalos amplios:
+Los siguientes valores son **referencias internas de la clase 5″ FPV**, no especificaciones universales; se obtuvieron cruzando documentación de los proyectos de la tabla con prácticas de la comunidad y se dejaron como intervalos amplios. Las fichas y capítulos del sitio ya no los muestran como cifras: usan claves cualitativas.
 
 - distancia entre motores 220–240 мм; masa al despegue 600–700 г con batería;
 - motores 2207, KV 1750–1950 (para 6S); hélices 5,1″ × 3 palas; batería LiPo 6S 1300 мА·ч;
 - empuje por motor con hélice 5″: 1,0–1,5 кг;
 - LiPo: 4,2 V por celda al 100 %, 3,7 V nominal, almacenaje ≈ 3,8 V, descarga recomendada sin bajar de 3,3–3,5 V por celda;
-- marco regulatorio ruso: umbral de 0,15 кг (fuente 12).
+- marco regulatorio ruso: umbral de 0,15 кг (fuente 12); el modal de fuentes cita el intervalo 0,15–30 кг.
 
 Si se necesita un dato exacto de un componente concreto (por ejemplo, empuje de un motor 2207 a 6S con una hélice determinada), debe consultarse la tabla del fabricante de ese motor y hélice; el sitio no sustituye esas hojas de datos.
 
@@ -80,7 +80,7 @@ Si se necesita un dato exacto de un componente concreto (por ejemplo, empuje de 
 
 ## 4. Matiz importante: учёт БВС en Rusia
 
-El sitio resume la norma rusa en una frase («гражданские БВС от 0,15 кг подлежат государственному учёту»). El matiz correcto, según el artículo 33 del Воздушный кодекс РФ, es:
+El sitio evita cifras en las fichas y menciona cualitativamente el учёт estatal de las БВС civiles; el intervalo 0,15–30 кг aparece en el modal de fuentes y en este documento. El matiz correcto, según el artículo 33 del Воздушный кодекс РФ, es:
 
 - **Registro estatal (государственная регистрация):** obligatorio para los БВС en general, salvo los БВС civiles con masa máxima al despegue **≤ 30 кг**.
 - **Учёт estatal (государственный учёт):** obligatorio para los БВС civiles con masa máxima al despegue **de 0,15 кг a 30 кг** (y para ultraligeros pilotados ≤ 115 кг), a cargo del órgano federal autorizado.
@@ -121,9 +121,9 @@ Si algún enlace deja de responder, debe sustituirse también en `site/src/data/
 |---|---|
 | Рама / chasis; cap. 2 | Conocimiento de clase 5″ + documentos de airframes PX4/ArduPilot (configuración X, tamaños de stack) |
 | Мотор, винт, ESC; cap. 3 | TI SPRABQ2 (conmutación/FOC), PX4 (actuadores/ESC), Betaflight (DShot) |
-| Аккумулятор; cap. 1, 3, 8 | FAA PackSafe (litio), Воздушный кодекс РФ (учёт БВС), rangos de clase LiPo |
+| Аккумулятор; cap. 1, 3, 8 | FAA PackSafe (litio), Воздушный кодекс РФ (учёт БВС), referencias de clase LiPo (documento) |
 | Полётный контроллер, приёмник, VTX; cap. 4, 6 | Betaflight Wiki, ArduPilot Copter, ExpressLRS |
-| Камера, VTX; cap. 6 | ExpressLRS (enlace de control), documentación de Betaflight (OSD/VTX), rangos de clase 5,8 ГГц |
+| Камера, VTX; cap. 6 | ExpressLRS (enlace de control), documentación de Betaflight (OSD/VTX), banda de 5,8 ГГц |
 | GNSS; cap. 5 | u-blox MAX-M10S, ArduPilot (navegación GNSS) |
 | Полезная нагрузка; cap. 7 | PX4 / ArduPilot (masa y autonomía), física de empuje/peso del simulador didáctico |
 | Бузер и светодиоды; cap. 4, 8 | Betaflight (avisos, failsafe, OSD/LED), práctica de la clase |

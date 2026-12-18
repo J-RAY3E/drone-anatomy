@@ -42,7 +42,7 @@ function SpecTable({ specs }: { specs: Spec[] }) {
       {specs.map((s) => (
         <div className="spec-row" key={s.label}>
           <dt>{s.label}</dt>
-          <dd>{s.label === 'Компас' || s.label === 'Brújula' ? s.value : s.value}</dd>
+          <dd>{s.value}</dd>
         </div>
       ))}
     </dl>
@@ -198,15 +198,7 @@ export function InfoCard(props: Props) {
 
             {activeTab === 'guide' && <PartGuide lang={lang} steps={pt.guide} />}
 
-            {activeTab === 'specs' && (
-              <>
-                <SpecTable specs={pt.specs} />
-                <div className="note-box" style={{ marginTop: 12 }}>
-                  <b>{t.labelNote}</b>
-                  <span>{pt.note}</span>
-                </div>
-              </>
-            )}
+            {activeTab === 'specs' && <SpecTable specs={pt.specs} />}
           </>
         ) : (
           <>

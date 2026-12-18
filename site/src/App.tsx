@@ -108,8 +108,8 @@ export default function App() {
     document.documentElement.lang = lang;
     document.title =
       lang === 'ru'
-        ? 'Анатомия дрона — интерактивный 3D-справочник'
-        : 'Anatomía del dron — guía 3D interactiva';
+        ? 'Анатомия дрона: интерактивный 3D-справочник'
+        : 'Anatomía del dron: guía 3D interactiva';
   }, [lang]);
 
   useEffect(() => write(LS.explored, JSON.stringify(explored)), [explored]);
