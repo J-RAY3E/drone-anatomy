@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Brand } from './components/Brand';
 import { CourseModal } from './components/CourseModal';
 import { Drawer } from './components/Drawer';
+import { GlossaryModal } from './components/GlossaryModal';
 import { InfoCard } from './components/InfoCard';
 import { Icon } from './components/Icon';
 import { Lessons } from './components/Lessons';
@@ -95,6 +96,9 @@ export default function App() {
   });
   const [drawer, setDrawer] = useState<DrawerKind>(null);
   const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [glossaryOpen, setGlossaryOpen] = useState(false);
+  const [glossaryFocus, setGlossaryFocus] = useState<string | null>(null);
+  const [modelView, setModelView] = useState(false);
   const [courseModal, setCourseModal] = useState<'welcome' | 'complete' | null>('welcome');
   const [simOpen, setSimOpen] = useState(false);
   const [ready, setReady] = useState(false);
@@ -201,7 +205,35 @@ export default function App() {
     setSim((prev) => (prev.armed ? { ...prev, armed: false, throttle: 0 } : { ...prev, armed: true }));
   }, []);
 
-  const toggleSim = useCallback(() => setSimOpen((v) => !v), []);
+  const openGlossary = useCallback((termId?: string) => {
+    setGlossaryFocus(termId ?? null);
+    setGlossaryOpen(true);
+  }, []);
+
+  const closeGlossary = useCallback(() => {
+    setGlossaryOpen(false);
+    setGlossaryFocus(null);
+  }, []);
+
+  const toggleSim = useCallback(() => {
+    setModelView(false);
+    setSimOpen((v) => !v);
+  }, []);
+
+  const exitModelView = useCallback(() => setModelView(false), []);
+
+  const toggleModelView = useCallback(() => {
+    if (modelView) {
+      setModelView(false);
+      return;
+    }
+    setDrawer(null);
+    setSelectedPart(null);
+    setHoveredPart(null);
+    setSimOpen(false);
+    setLabels(true);
+    setModelView(true);
+  }, [modelView]);
 
   // The simulator is a dedicated panel in the rail: open it from the sidebar,
   // bring it into view on narrow screens, and never keep a hidden armed state.
@@ -235,13 +267,15 @@ export default function App() {
 
       if (e.key === 'Escape') {
         if (courseModal) return;
-        if (sourcesOpen) setSourcesOpen(false);
+        if (glossaryOpen) closeGlossary();
+        else if (sourcesOpen) setSourcesOpen(false);
         else if (drawer) setDrawer(null);
+        else if (modelView) setModelView(false);
         else if (simOpen) setSimOpen(false);
         else if (selectedPart) setSelectedPart(null);
         return;
       }
-      if (sourcesOpen || drawer || courseModal) return;
+      if (sourcesOpen || glossaryOpen || drawer || courseModal) return;
       const k = e.key.toLowerCase();
       if (k === 'x') {
         e.preventDefault();
@@ -256,10 +290,10 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [sourcesOpen, drawer, simOpen, selectedPart, courseModal, toggleExploded, cycleFlow, toggleLabels]);
+  }, [sourcesOpen, glossaryOpen, closeGlossary, drawer, modelView, simOpen, selectedPart, courseModal, toggleExploded, cycleFlow, toggleLabels]);
 
   return (
-    <div className={`app ${reduceMotion ? 'reduce-motion' : ''}`} data-theme={theme}>
+    <div className={`app ${reduceMotion ? 'reduce-motion' : ''}${modelView ? ' is-model' : ''}`} data-theme={theme}>
       <div className="app-decor" aria-hidden="true">
         <svg className="decor-arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
           <path className="decor-arc" d="M1020 -30 C 1180 70, 1300 150, 1480 180" />
@@ -273,17 +307,21 @@ export default function App() {
         lang={lang}
         activeDrawer={drawer}
         simOpen={simOpen}
+        modelView={modelView}
         onOpenChapters={() => setDrawer(drawer === 'chapters' ? null : 'chapters')}
         onOpenParts={() => setDrawer(drawer === 'parts' ? null : 'parts')}
         onFocusSim={toggleSim}
+        onToggleModel={toggleModelView}
         onOpenSettings={() => setDrawer(drawer === 'settings' ? null : 'settings')}
       />
 
       <div className="main">
-        <div className="topbar">
-          <Brand lang={lang} />
-          <StatsCard lang={lang} explored={explored} />
-        </div>
+        {!modelView && (
+          <div className="topbar">
+            <Brand lang={lang} />
+            <StatsCard lang={lang} explored={explored} />
+          </div>
+        )}
 
         <div className="workspace">
           <Stage
@@ -297,6 +335,8 @@ export default function App() {
             reduceMotion={reduceMotion}
             config={sim}
             handleRef={stageRef}
+            modelView={modelView}
+            onEnterRoute={exitModelView}
             onSelectPart={(id) => {
               setHoveredPart(null);
               selectPart(id);
@@ -308,6 +348,7 @@ export default function App() {
             onReady={() => setReady(true)}
           />
 
+          {!modelView && (
           <aside
             className="rail"
             aria-label={
@@ -340,16 +381,24 @@ export default function App() {
                 onPrevPart={() => selectPartByOffset(-1)}
                 onNextPart={() => selectPartByOffset(1)}
                 onOpenSources={() => setSourcesOpen(true)}
+                onOpenGlossary={openGlossary}
               />
             )}
           </aside>
+          )}
         </div>
 
-        <Lessons lang={lang} activeId={chapterId} visited={visited} explored={explored} onSelect={goChapter} />
+        {!simOpen && !modelView && (
+          <Lessons lang={lang} activeId={chapterId} visited={visited} explored={explored} onSelect={goChapter} />
+        )}
 
+        {!modelView && (
         <footer className="foot">
           <span className="foot-note">{t.footNote}</span>
           <span className="foot-right">
+            <button type="button" className="foot-link" onClick={() => openGlossary()}>
+              {t.glossaryBtn}
+            </button>
             <button type="button" className="foot-link" onClick={() => setSourcesOpen(true)}>
               {t.sourcesBtn}
             </button>
@@ -366,6 +415,7 @@ export default function App() {
             <span className="mono foot-credit">{t.footCredit}</span>
           </span>
         </footer>
+        )}
       </div>
 
       {drawer && (
@@ -393,6 +443,13 @@ export default function App() {
       )}
 
       <SourcesModal open={sourcesOpen} lang={lang} onClose={() => setSourcesOpen(false)} />
+      <GlossaryModal
+        open={glossaryOpen}
+        lang={lang}
+        focusId={glossaryFocus}
+        reduceMotion={reduceMotion}
+        onClose={closeGlossary}
+      />
       {courseModal && (
         <CourseModal
           mode={courseModal}

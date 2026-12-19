@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import type { GuideStep, Lang } from '../data/types';
 import { Icon } from './Icon';
+import { RichText } from './RichText';
 import '../styles/part-guide.css';
 
 const LABELS: Record<
@@ -32,6 +33,7 @@ const LABELS: Record<
 interface Props {
   lang: Lang;
   steps: GuideStep[];
+  onOpenGlossary: (termId?: string) => void;
 }
 
 /**
@@ -39,7 +41,7 @@ interface Props {
  * (level 0 = why, 1 = how, 2 = failures, 3 = choosing & maintenance).
  * First level is open by default; clicking a route node or a header switches it.
  */
-export function PartGuide({ lang, steps }: Props) {
+export function PartGuide({ lang, steps, onOpenGlossary }: Props) {
   const l = LABELS[lang];
   const baseId = useId();
   const [open, setOpen] = useState(0);
@@ -106,7 +108,9 @@ export function PartGuide({ lang, steps }: Props) {
               </button>
               {isOpen && (
                 <div className="guide-step-body" id={panelId}>
-                  <p className="guide-step-text">{step.text}</p>
+                  <p className="guide-step-text">
+                    <RichText text={step.text} lang={lang} onGlossary={onOpenGlossary} />
+                  </p>
                 </div>
               )}
             </li>

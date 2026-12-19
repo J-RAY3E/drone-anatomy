@@ -10,6 +10,8 @@ interface Props {
   onOpenParts: () => void;
   onFocusSim: () => void;
   simOpen: boolean;
+  modelView: boolean;
+  onToggleModel: () => void;
   onOpenSettings: () => void;
   activeDrawer: DrawerKind;
 }
@@ -22,11 +24,14 @@ export function Sidebar({
   onOpenParts,
   onFocusSim,
   simOpen,
+  modelView,
+  onToggleModel,
   onOpenSettings,
   activeDrawer,
 }: Props) {
   const t = UI[lang];
   const githubLabel = lang === 'ru' ? 'Проект на GitHub' : 'Project on GitHub';
+  const modelLabel = modelView ? t.modelViewExit : t.modelViewLabel;
   return (
     <nav className="sidebar" aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'}>
       <div className="side-top">
@@ -49,6 +54,15 @@ export function Sidebar({
         </button>
         <button className="side-btn" aria-label={t.navSim} title={t.navSim} onClick={onFocusSim} aria-pressed={simOpen}>
           <Icon name="sim" size={22} />
+        </button>
+        <button
+          className="side-btn side-model"
+          aria-label={modelLabel}
+          title={modelLabel}
+          onClick={onToggleModel}
+          aria-pressed={modelView}
+        >
+          <Icon name="model" size={22} />
         </button>
         <button className="side-btn" aria-label={t.navSettings} title={t.navSettings} onClick={onOpenSettings} aria-pressed={activeDrawer === 'settings'}>
           <Icon name="settings" size={22} />

@@ -76,6 +76,8 @@ interface Props {
   reduceMotion: boolean;
   config: SimConfig;
   handleRef: RefObject<StageHandle | null>;
+  modelView: boolean;
+  onEnterRoute: () => void;
   onSelectPart: (id: PartId | null) => void;
   onHoverPart: (id: PartId | null) => void;
   onToggleExplode: () => void;
@@ -127,6 +129,7 @@ export function Stage(props: Props) {
     reduceMotion,
     config,
     handleRef,
+    modelView,
     onToggleExplode,
     onCycleFlow,
     onToggleLabels,
@@ -243,6 +246,8 @@ export function Stage(props: Props) {
     if (routeModeRef.current || !readyRef.current) return;
     const sc = sceneRoute();
     if (!sc?.getCameraPose || !sc.setRouteMode) return;
+    // Route navigation needs its HUD and card panel, so leave scene-only model view first.
+    if (live.current.modelView) live.current.onEnterRoute();
     routePrevPose.current = sc.getCameraPose();
     live.current.onSelectPart(null);
     live.current.onHoverPart(null);
@@ -392,6 +397,11 @@ export function Stage(props: Props) {
   useEffect(() => {
     if (routeModeRef.current) routeActions.current.exit(false);
   }, [chapter.id]);
+
+  // Scene-only model view has no route HUD: leave route navigation if it was active.
+  useEffect(() => {
+    if (modelView && routeModeRef.current) routeActions.current.exit(true);
+  }, [modelView]);
 
   // ---------------------------------------------------------------- global shortcuts (route mode)
   useEffect(() => {
@@ -726,7 +736,7 @@ export function Stage(props: Props) {
       )}
 
       {/* status chips */}
-      {!routeMode && (
+      {!routeMode && !modelView && (
         <div className="stage-status">
           {flow !== 'off' && (
             <span className={`stage-chip flow-${flow}`}>
@@ -737,7 +747,7 @@ export function Stage(props: Props) {
         </div>
       )}
 
-      {!routeMode && hoverPart && !selectedPart && (
+      {!routeMode && !modelView && hoverPart && !selectedPart && (
         <div className="hover-chip" role="status">
           <b>{hoverPart.text[lang].name}</b>
           <span>{t.hoverHint}</span>
@@ -788,12 +798,19 @@ export function Stage(props: Props) {
               }}
               className={`callout ${isSel ? 'is-selected' : ''} ${isHover ? 'is-hover' : ''} ${docked ? 'is-dock' : ''}`}
               style={{ width: cardW, ['--part' as string]: part.color, ['--dock-offset' as string]: `${index * 58}px` }}
+              tabIndex={modelView ? -1 : undefined}
+              aria-disabled={modelView || undefined}
               onClick={() => {
+                if (live.current.modelView) return;
                 live.current.onHoverPart(null);
                 live.current.onSelectPart(id);
               }}
-              onPointerEnter={() => live.current.onHoverPart(id)}
-              onPointerLeave={() => live.current.onHoverPart(null)}
+              onPointerEnter={() => {
+                if (!live.current.modelView) live.current.onHoverPart(id);
+              }}
+              onPointerLeave={() => {
+                if (!live.current.modelView) live.current.onHoverPart(null);
+              }}
               aria-label={`${pt.name}: ${pt.short}`}
             >
               <span className="callout-head">
@@ -814,7 +831,7 @@ export function Stage(props: Props) {
       </div>
 
       {/* quick edge tab: show / hide scene labels */}
-      {!routeMode && (
+      {!routeMode && !modelView && (
         <button
           type="button"
           className={`labels-tab ${labels ? 'is-on' : ''}`}
@@ -1112,7 +1129,7 @@ export function Stage(props: Props) {
         </div>
       )}
 
-      {!routeMode && <div className="stage-hint mono">{t.viewHint}</div>}
+      {!routeMode && !modelView && <div className="stage-hint mono">{t.viewHint}</div>}
     </section>
   );
 }

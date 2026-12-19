@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
+import { GLOSSARY, GLOSSARY_MAP, collectGlossaryIds } from '../data/glossary';
 import { PARTS } from '../data/parts';
 import type { Chapter, Lang, Part, PartId, Spec } from '../data/types';
 import { UI } from '../data/ui';
 import { Icon } from './Icon';
 import { PartGuide } from './PartGuide';
 import { PowerPath } from './PowerPath';
+import { RichText } from './RichText';
 
 const RELATED: Record<PartId, PartId[]> = {
   frame: ['motor', 'battery', 'payload'],
@@ -36,15 +38,28 @@ interface Props {
   onPrevPart: () => void;
   onNextPart: () => void;
   onOpenSources: () => void;
+  onOpenGlossary: (termId?: string) => void;
 }
 
-function SpecTable({ specs }: { specs: Spec[] }) {
+function SpecTable({
+  specs,
+  lang,
+  onOpenGlossary,
+}: {
+  specs: Spec[];
+  lang: Lang;
+  onOpenGlossary: (termId?: string) => void;
+}) {
   return (
     <dl className="spec-table">
       {specs.map((s) => (
         <div className="spec-row" key={s.label}>
-          <dt>{s.label}</dt>
-          <dd>{s.value}</dd>
+          <dt>
+            <RichText text={s.label} lang={lang} onGlossary={onOpenGlossary} />
+          </dt>
+          <dd>
+            <RichText text={s.value} lang={lang} onGlossary={onOpenGlossary} />
+          </dd>
         </div>
       ))}
     </dl>
@@ -194,6 +209,15 @@ export function InfoCard(props: Props) {
   const partIdx = part ? Object.values(PARTS).findIndex((p) => p.id === part.id) : -1;
   const pt = part ? part.text[lang] : null;
   const related = part ? RELATED[part.id] : [];
+  const partTermIds = pt
+    ? [
+        ...new Set(
+          [pt.overview, pt.role, pt.connections, pt.note, ...pt.guide.flatMap((g) => [g.title, g.text])]
+            .flatMap(collectGlossaryIds)
+            .filter((id) => GLOSSARY_MAP[id]),
+        ),
+      ]
+    : [];
 
   const isLast = chapterIdx >= chapterCount - 1;
 
@@ -255,9 +279,31 @@ export function InfoCard(props: Props) {
 
             {activeTab === 'overview' && (
               <>
-                <p className="lead">{pt.overview}</p>
+                <p className="lead">
+                  <RichText text={pt.overview} lang={lang} onGlossary={props.onOpenGlossary} />
+                </p>
                 <h3 className="mini-label">{t.labelRole}</h3>
-                <p>{pt.role}</p>
+                <p>
+                  <RichText text={pt.role} lang={lang} onGlossary={props.onOpenGlossary} />
+                </p>
+                {partTermIds.length > 0 && (
+                  <div className="part-terms">
+                    <span className="part-terms-label">{t.partTerms}</span>
+                    <div className="part-terms-list">
+                      {partTermIds.map((id) => (
+                        <button
+                          key={id}
+                          type="button"
+                          className="chip chip-gloss"
+                          onClick={() => props.onOpenGlossary(id)}
+                        >
+                          <Icon name="glossary" size={12} />
+                          {GLOSSARY_MAP[id].term[lang]}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 <div className="chip-row">
                   {chapter.parts.includes(part.id) && (
                     <span className="chip chip-static">
@@ -282,7 +328,9 @@ export function InfoCard(props: Props) {
             {activeTab === 'connections' && (
               <>
                 <h3 className="mini-label">{t.labelConnections}</h3>
-                <p>{pt.connections}</p>
+                <p>
+                  <RichText text={pt.connections} lang={lang} onGlossary={props.onOpenGlossary} />
+                </p>
                 <h3 className="mini-label" style={{ marginTop: 12 }}>
                   {t.alsoChapter}
                 </h3>
@@ -299,12 +347,29 @@ export function InfoCard(props: Props) {
 
             {activeTab === 'details' && (
               <>
-                <SpecTable specs={pt.specs} />
+                <SpecTable specs={pt.specs} lang={lang} onOpenGlossary={props.onOpenGlossary} />
                 <div className="note-box">
                   <b>{t.labelNote}</b>
-                  <span>{pt.note}</span>
+                  <span>
+                    <RichText text={pt.note} lang={lang} onGlossary={props.onOpenGlossary} />
+                  </span>
                 </div>
-                <PartGuide lang={lang} steps={pt.guide} />
+                <button
+                  type="button"
+                  className="link-btn glossary-link-btn"
+                  onClick={() => props.onOpenGlossary()}
+                >
+                  <Icon name="glossary" size={15} />
+                  {t.glossaryBtn}
+                  <span className="mono-dim">
+                    · {GLOSSARY.length} {t.glossaryCount}
+                  </span>
+                </button>
+                <PartGuide
+                  lang={lang}
+                  steps={pt.guide}
+                  onOpenGlossary={props.onOpenGlossary}
+                />
               </>
             )}
           </>
@@ -324,10 +389,14 @@ export function InfoCard(props: Props) {
 
             {activeTab === 'overview' && (
               <>
-                <p className="lead">{ch.lead}</p>
+                <p className="lead">
+                  <RichText text={ch.lead} lang={lang} onGlossary={props.onOpenGlossary} />
+                </p>
                 {chapter.id === 'power' && <PowerPath lang={lang} />}
                 {ch.body.map((p, i) => (
-                  <p key={i}>{p}</p>
+                  <p key={i}>
+                    <RichText text={p} lang={lang} onGlossary={props.onOpenGlossary} />
+                  </p>
                 ))}
                 <button className="link-btn" onClick={props.onOpenSources}>
                   <Icon name="sources" size={15} />
@@ -343,7 +412,9 @@ export function InfoCard(props: Props) {
                   {ch.points.map((p, i) => (
                     <li key={i}>
                       <span className="pt-num">{String(i + 1).padStart(2, '0')}</span>
-                      <span>{p}</span>
+                      <span>
+                        <RichText text={p} lang={lang} onGlossary={props.onOpenGlossary} />
+                      </span>
                     </li>
                   ))}
                 </ol>
@@ -367,7 +438,18 @@ export function InfoCard(props: Props) {
 
             {activeTab === 'facts' && (
               <>
-                <SpecTable specs={ch.facts} />
+                <SpecTable specs={ch.facts} lang={lang} onOpenGlossary={props.onOpenGlossary} />
+                <button
+                  type="button"
+                  className="link-btn glossary-link-btn"
+                  onClick={() => props.onOpenGlossary()}
+                >
+                  <Icon name="glossary" size={15} />
+                  {t.glossaryBtn}
+                  <span className="mono-dim">
+                    · {GLOSSARY.length} {t.glossaryCount}
+                  </span>
+                </button>
                 {chapter.parts.length > 0 && (
                   <>
                     <h3 className="mini-label" style={{ marginTop: 12 }}>
