@@ -114,8 +114,8 @@ export default function App() {
     document.documentElement.lang = lang;
     document.title =
       lang === 'ru'
-        ? 'Анатомия дрона: интерактивный 3D-справочник'
-        : 'Drone anatomy: interactive 3D guide';
+        ? 'Анатомия дрона: интерактивный 3D-разбор FPV-квадрокоптера'
+        : 'Drone Anatomy: interactive 3D teardown of an FPV quadcopter';
   }, [lang]);
 
   useEffect(() => write(LS.explored, JSON.stringify(explored)), [explored]);
