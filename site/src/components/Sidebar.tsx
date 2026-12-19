@@ -6,7 +6,6 @@ export type DrawerKind = 'chapters' | 'parts' | 'settings' | null;
 
 interface Props {
   lang: Lang;
-  onHome: () => void;
   onOpenChapters: () => void;
   onOpenParts: () => void;
   onFocusSim: () => void;
@@ -15,9 +14,10 @@ interface Props {
   activeDrawer: DrawerKind;
 }
 
+export const REPO_URL = 'https://github.com/J-RAY3E/drone-anatomy';
+
 export function Sidebar({
   lang,
-  onHome,
   onOpenChapters,
   onOpenParts,
   onFocusSim,
@@ -26,12 +26,20 @@ export function Sidebar({
   activeDrawer,
 }: Props) {
   const t = UI[lang];
+  const githubLabel = lang === 'ru' ? 'Проект на GitHub' : 'Project on GitHub';
   return (
     <nav className="sidebar" aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'}>
       <div className="side-top">
-        <button className="side-btn side-collapse" aria-label={t.navHome} title={t.navHome} onClick={onHome}>
-          <Icon name="home" size={17} />
-        </button>
+        <a
+          className="side-btn side-github"
+          href={REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={githubLabel}
+          title={githubLabel}
+        >
+          <Icon name="github" size={20} />
+        </a>
         <span className="side-sep" aria-hidden="true" />
         <button className="side-btn" aria-label={t.navChapters} title={t.navChapters} onClick={onOpenChapters} aria-pressed={activeDrawer === 'chapters'}>
           <Icon name="book" size={22} />
@@ -47,7 +55,7 @@ export function Sidebar({
         </button>
       </div>
       <div className="side-bottom">
-        <span className="side-vertical mono">ITMO · TRACK 02 · 2026/27</span>
+        <span className="side-vertical mono">2026/27</span>
         <img
           className="sidebar-itmo-logo"
           src={`https://itmo.ru/file/pages/213/logo_osnovnoy_${lang === 'ru' ? 'russkiy' : 'angliyskiy'}_belyy.png`}

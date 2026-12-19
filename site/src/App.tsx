@@ -260,11 +260,19 @@ export default function App() {
 
   return (
     <div className={`app ${reduceMotion ? 'reduce-motion' : ''}`} data-theme={theme}>
+      <div className="app-decor" aria-hidden="true">
+        <svg className="decor-arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <path className="decor-arc" d="M1020 -30 C 1180 70, 1300 150, 1480 180" />
+          <path className="decor-arc" d="M-40 590 C 90 640, 150 760, 270 940" />
+          <circle className="decor-dot" cx="1122" cy="28" r="5" />
+          <circle className="decor-dot" cx="1408" cy="150" r="4" />
+          <circle className="decor-dot" cx="78" cy="672" r="4" />
+        </svg>
+      </div>
       <Sidebar
         lang={lang}
         activeDrawer={drawer}
         simOpen={simOpen}
-        onHome={() => goChapter('intro')}
         onOpenChapters={() => setDrawer(drawer === 'chapters' ? null : 'chapters')}
         onOpenParts={() => setDrawer(drawer === 'parts' ? null : 'parts')}
         onFocusSim={toggleSim}

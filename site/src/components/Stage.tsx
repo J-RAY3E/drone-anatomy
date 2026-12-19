@@ -4,7 +4,17 @@ import type { Chapter, FlowMode, Lang, PartId } from '../data/types';
 import { UI } from '../data/ui';
 import type { SimConfig } from '../sim/model';
 import { DroneScene, type CameraPose, type ScreenAnchor } from '../three/DroneScene';
-import { ROUTE, clampRoutePoint, routeDistanceM, routeTimeS, type RoutePoint } from '../three/routeLayer';
+import {
+  ROUTE,
+  ROUTE_DEFAULTS,
+  ROUTE_LIMITS,
+  clampRoutePoint,
+  clampRouteSettings,
+  routeDistanceM,
+  routeTimeS,
+  type RoutePoint,
+  type RouteSettings,
+} from '../three/routeLayer';
 import { Icon } from './Icon';
 import '../styles/route.css';
 
@@ -20,10 +30,25 @@ export interface StageHandle {
 interface RouteSceneExt {
   setRouteMode?(on: boolean): void;
   setRouteWaypoints?(points: RoutePoint[]): void;
+  setRouteSettings?(settings: RouteSettings): void;
   playRoute?(): void;
   stopRoute?(): void;
   fitRouteView?(): void;
   getCameraPose?(): CameraPose;
+}
+
+/** Persistent route flight settings (clamped/sanitized on load). */
+const ROUTE_SETTINGS_KEY = 'drone-route-settings-v1';
+
+function loadRouteSettings(): RouteSettings {
+  if (typeof window === 'undefined') return { ...ROUTE_DEFAULTS };
+  try {
+    const raw = window.localStorage.getItem(ROUTE_SETTINGS_KEY);
+    if (!raw) return { ...ROUTE_DEFAULTS };
+    return clampRouteSettings(JSON.parse(raw));
+  } catch {
+    return { ...ROUTE_DEFAULTS };
+  }
 }
 
 /** Default waypoint slots for the keyboard/click "add point" button. */
@@ -119,10 +144,17 @@ export function Stage(props: Props) {
   const [routeMode, setRouteMode] = useState(false);
   const [routePoints, setRoutePoints] = useState<RoutePoint[]>([]);
   const [routePlaying, setRoutePlaying] = useState(false);
+  const [routeSettings, setRouteSettings] = useState<RouteSettings>(() => loadRouteSettings());
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const routeModeRef = useRef(false);
   routeModeRef.current = routeMode;
   const routePlayingRef = useRef(false);
   routePlayingRef.current = routePlaying;
+  const routeSettingsRef = useRef(routeSettings);
+  routeSettingsRef.current = routeSettings;
+  const settingsOpenRef = useRef(settingsOpen);
+  settingsOpenRef.current = settingsOpen;
+  const routeSettingsBtnRef = useRef<HTMLButtonElement | null>(null);
   const routePointsRef = useRef<RoutePoint[]>(routePoints);
   routePointsRef.current = routePoints;
   const routePrevPose = useRef<CameraPose | null>(null);
@@ -142,6 +174,16 @@ export function Stage(props: Props) {
 
   // ---------------------------------------------------------------- route mode
   const sceneRoute = () => sceneRef.current as unknown as (DroneScene & RouteSceneExt) | null;
+
+  const updateRouteSettings = (patch: Partial<RouteSettings>) => {
+    setRouteSettings((prev) => clampRouteSettings({ ...prev, ...patch }));
+  };
+
+  const closeRouteSettings = (restoreFocus = false) => {
+    settingsOpenRef.current = false;
+    setSettingsOpen(false);
+    if (restoreFocus) routeSettingsBtnRef.current?.focus();
+  };
 
   const handleRoutePoint = (p: RoutePoint) => {
     if (!routeModeRef.current || routePlayingRef.current) return;
@@ -190,6 +232,7 @@ export function Stage(props: Props) {
       return;
     }
     if (routePointsRef.current.length === 0 || !sc?.playRoute) return;
+    sc.setRouteSettings?.(routeSettingsRef.current);
     sc.setRouteWaypoints?.(routePointsRef.current);
     sc.playRoute();
     routePlayingRef.current = true;
@@ -205,8 +248,10 @@ export function Stage(props: Props) {
     live.current.onHoverPart(null);
     routePlayingRef.current = false;
     setRoutePlaying(false);
+    closeRouteSettings(false);
     routeModeRef.current = true;
     setRouteMode(true);
+    sc.setRouteSettings?.(routeSettingsRef.current);
     sc.setRouteWaypoints?.(routePointsRef.current);
     sc.setRouteMode(true);
     sc.fitRouteView?.();
@@ -218,6 +263,7 @@ export function Stage(props: Props) {
     sc?.stopRoute?.();
     routePlayingRef.current = false;
     setRoutePlaying(false);
+    closeRouteSettings(false);
     routeModeRef.current = false;
     setRouteMode(false);
     sc?.setRouteMode?.(false);
@@ -237,10 +283,10 @@ export function Stage(props: Props) {
   const routeStats = useMemo(() => {
     if (routePoints.length === 0) return { dist: '0', time: '0' };
     const d = Math.round(routeDistanceM(routePoints));
-    const s = routeTimeS(routePoints);
-    const t = s < 10 ? s.toFixed(1).replace('.', lang === 'ru' ? ',' : '.') : String(Math.round(s));
+    const s = routeTimeS(routePoints, routeSettings.speedMps);
+    const t = s < 100 ? s.toFixed(1).replace('.', lang === 'ru' ? ',' : '.') : String(Math.round(s));
     return { dist: String(d), time: t };
-  }, [routePoints, lang]);
+  }, [routePoints, lang, routeSettings.speedMps]);
 
   const baseParts = useMemo(() => chapterSceneParts(chapter), [chapter]);
   const baseKey = baseParts.join(',');
@@ -271,6 +317,7 @@ export function Stage(props: Props) {
     scene.setExplode(cur.explode);
     scene.setFlow(cur.flow);
     scene.setSimConfig(cur.config);
+    scene.setRouteSettings(routeSettingsRef.current);
     scene.setReducedMotion(cur.reduceMotion);
     handleRef.current = {
       setCamera: (pose, animate = true) => sceneRef.current?.setCamera(pose, animate),
@@ -319,6 +366,19 @@ export function Stage(props: Props) {
     if (ready) sceneRef.current?.setReducedMotion(reduceMotion);
   }, [reduceMotion, ready]);
 
+  // Route settings: persist safely and push live to the scene (idle or flying).
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(ROUTE_SETTINGS_KEY, JSON.stringify(routeSettings));
+    } catch {
+      /* storage unavailable (private mode) */
+    }
+  }, [routeSettings]);
+
+  useEffect(() => {
+    if (ready) sceneRef.current?.setRouteSettings(routeSettings);
+  }, [routeSettings, ready]);
+
   // Route mode: keep waypoints in sync, fit the top-down view, leave on chapter change.
   useEffect(() => {
     if (ready) (sceneRef.current as unknown as (DroneScene & RouteSceneExt) | null)?.setRouteWaypoints?.(routePoints);
@@ -336,11 +396,18 @@ export function Stage(props: Props) {
   // ---------------------------------------------------------------- global shortcuts (route mode)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Modals and the drawer own their keyboard handling (Escape closes them).
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      // Settings panel closes first on Escape, even while a slider is focused.
+      if (e.key === 'Escape' && settingsOpenRef.current) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeRouteSettings(true);
+        return;
+      }
       const el = e.target as HTMLElement | null;
       if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      // Modals and the drawer own their keyboard handling (Escape closes them).
-      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
       if (e.key === 'Escape') {
         if (routeModeRef.current) {
           e.preventDefault();
@@ -863,6 +930,20 @@ export function Stage(props: Props) {
               </span>
             </div>
           </div>
+          <div className="route-hud-config" aria-label={t.routeSettings}>
+            <span className="route-chip">
+              <span className="route-chip-key">{t.routeSpeed}</span>
+              <span className="route-chip-val">
+                {routeSettings.speedMps} {t.routeUnitMps}
+              </span>
+            </span>
+            <span className="route-chip is-amber">
+              <span className="route-chip-key">{t.routeAltitude}</span>
+              <span className="route-chip-val">
+                {routeSettings.altitudeM} {t.routeUnitM}
+              </span>
+            </span>
+          </div>
           <p className="route-hud-hint" title={t.routeNote}>
             {routePoints.length >= ROUTE.maxPoints ? t.routeFull : t.routeHint}
           </p>
@@ -871,7 +952,10 @@ export function Stage(props: Props) {
 
       {routeMode && routePlaying && (
         <div className="route-live" role="status">
-          {t.routeLive}
+          <span>{t.routeLive}</span>
+          <span className="route-live-meta">
+            {routeSettings.speedMps} {t.routeUnitMps} · {routeSettings.altitudeM} {t.routeUnitM}
+          </span>
         </div>
       )}
 
@@ -914,6 +998,22 @@ export function Stage(props: Props) {
           <span className="route-bar-sep" aria-hidden="true" />
           <button
             type="button"
+            id="route-settings-btn"
+            ref={routeSettingsBtnRef}
+            className={`route-btn route-btn-icon route-settings-btn ${settingsOpen ? 'is-active' : ''}`}
+            onClick={() => {
+              if (settingsOpen) closeRouteSettings(false);
+              else setSettingsOpen(true);
+            }}
+            aria-expanded={settingsOpen}
+            aria-controls="route-settings-panel"
+            aria-label={t.routeSettings}
+            title={t.routeSettings}
+          >
+            <Icon name="settings" size={15} />
+          </button>
+          <button
+            type="button"
             className="route-btn is-exit"
             onClick={() => exitRoute(true)}
             title={t.routeExitAria}
@@ -922,6 +1022,93 @@ export function Stage(props: Props) {
             <Icon name="close" size={14} />
             <span className="route-btn-label">{t.routeExit}</span>
           </button>
+        </div>
+      )}
+
+      {routeMode && settingsOpen && (
+        <div className="route-settings" id="route-settings-panel" role="group" aria-label={t.routeSettings}>
+          <div className="route-settings-head">
+            <span className="route-settings-title">
+              <Icon name="settings" size={14} />
+              {t.routeSettings}
+            </span>
+            <button
+              type="button"
+              className="route-settings-close"
+              onClick={() => closeRouteSettings(true)}
+              aria-label={t.close}
+              title={t.close}
+            >
+              <Icon name="close" size={13} />
+            </button>
+          </div>
+
+          <div className="route-field">
+            <div className="route-field-head">
+              <label htmlFor="route-set-speed">{t.routeSpeed}</label>
+              <output className="route-field-val" htmlFor="route-set-speed">
+                {routeSettings.speedMps} {t.routeUnitMps}
+              </output>
+            </div>
+            <input
+              id="route-set-speed"
+              className="route-range"
+              type="range"
+              min={ROUTE_LIMITS.speedMps.min}
+              max={ROUTE_LIMITS.speedMps.max}
+              step={ROUTE_LIMITS.speedMps.step}
+              value={routeSettings.speedMps}
+              aria-valuetext={`${routeSettings.speedMps} ${t.routeUnitMps}`}
+              onChange={(e) => updateRouteSettings({ speedMps: Number(e.target.value) })}
+            />
+          </div>
+
+          <div className="route-field">
+            <div className="route-field-head">
+              <label htmlFor="route-set-altitude">{t.routeAltitude}</label>
+              <output className="route-field-val" htmlFor="route-set-altitude">
+                {routeSettings.altitudeM} {t.routeUnitM}
+              </output>
+            </div>
+            <input
+              id="route-set-altitude"
+              className="route-range"
+              type="range"
+              min={ROUTE_LIMITS.altitudeM.min}
+              max={ROUTE_LIMITS.altitudeM.max}
+              step={ROUTE_LIMITS.altitudeM.step}
+              value={routeSettings.altitudeM}
+              aria-valuetext={`${routeSettings.altitudeM} ${t.routeUnitM}`}
+              onChange={(e) => updateRouteSettings({ altitudeM: Number(e.target.value) })}
+            />
+          </div>
+
+          <div className="route-field">
+            <div className="route-field-head">
+              <label htmlFor="route-set-smoothing">{t.routeSmoothing}</label>
+              <output className="route-field-val" htmlFor="route-set-smoothing">
+                {Math.round(routeSettings.smoothing * 100)}%
+              </output>
+            </div>
+            <input
+              id="route-set-smoothing"
+              className="route-range"
+              type="range"
+              min={ROUTE_LIMITS.smoothing.min}
+              max={ROUTE_LIMITS.smoothing.max}
+              step={ROUTE_LIMITS.smoothing.step}
+              value={routeSettings.smoothing}
+              aria-valuetext={`${Math.round(routeSettings.smoothing * 100)}%`}
+              aria-describedby="route-set-smoothing-scale"
+              onChange={(e) => updateRouteSettings({ smoothing: Number(e.target.value) })}
+            />
+            <div className="route-range-scale" id="route-set-smoothing-scale" aria-hidden="true">
+              <span>{t.routeSmoothingSnappy}</span>
+              <span>{t.routeSmoothingSmooth}</span>
+            </div>
+          </div>
+
+          <p className="route-settings-note">{t.routeSettingsNote}</p>
         </div>
       )}
 

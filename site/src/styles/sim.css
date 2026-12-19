@@ -1,13 +1,34 @@
 /* ==========================================================================
-   Simulator v2 — configurable FPV setup with diagnostics
+   Simulator panel — light pastel pills, tinted tiles, accessible sliders.
+   Geometry and class contract preserved from the original panel.
    ========================================================================== */
+
 .sim-card {
   position: relative;
   padding: 10px 12px 9px;
 }
 
+.sim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
 .sim-card .sim-head {
   margin-bottom: 7px;
+}
+
+.sim-title {
+  margin: 0;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 16.5px;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
 .sim-head-right {
@@ -17,15 +38,27 @@
   min-width: 0;
 }
 
+.badge-mono {
+  padding: 2px 7px;
+  border-radius: 99px;
+  border: 0;
+  background: var(--inset);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .sim-cfg-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 7px;
+  padding: 3px 8px;
   border-radius: 99px;
-  border: 1px solid var(--line);
-  background: #fffaf2;
-  color: var(--ink);
+  border: 0;
+  background: var(--inset);
+  color: var(--ink-2);
   font-family: var(--cond);
   font-weight: 700;
   font-size: 10px;
@@ -34,18 +67,30 @@
   line-height: 1.1;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
 
 .sim-cfg-btn:hover {
-  border-color: var(--teal);
-  color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal-ink);
 }
 
 .sim-cfg-btn.is-open {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fbf6ec;
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.sim-cfg-btn.is-open:hover {
+  background: var(--hover-primary);
+  color: #ffffff;
+}
+
+.sim-controls {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 9px;
 }
 
 .sim-card .sim-controls {
@@ -54,8 +99,74 @@
   margin-bottom: 6px;
 }
 
+.arm-btn {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    'dot label'
+    'pill pill';
+  justify-content: center;
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 1px;
+  height: 46px;
+  padding: 3px 8px 4px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--teal) 22%, var(--teal-soft));
+  background: var(--teal-soft);
+  color: var(--teal-ink);
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, color 0.18s, box-shadow 0.18s;
+}
+
 .sim-card .arm-btn {
   height: 42px;
+}
+
+.arm-btn:hover {
+  border-color: color-mix(in srgb, var(--teal) 40%, transparent);
+  box-shadow: 0 6px 14px -10px color-mix(in srgb, var(--teal) 50%, transparent);
+}
+
+.arm-btn.is-armed {
+  border-color: color-mix(in srgb, var(--red) 28%, transparent);
+  background: color-mix(in srgb, var(--red) 14%, var(--card));
+  color: var(--red-ink);
+}
+
+.arm-btn.is-armed:hover {
+  border-color: color-mix(in srgb, var(--red) 45%, transparent);
+  box-shadow: 0 6px 14px -10px color-mix(in srgb, var(--red) 50%, transparent);
+}
+
+.arm-dot {
+  grid-area: dot;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.arm-btn.is-armed .arm-dot {
+  animation: blink 0.9s ease-in-out infinite;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 18%, transparent);
+}
+
+.arm-label {
+  grid-area: label;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+.status-pill {
+  grid-area: pill;
+  justify-self: center;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
 }
 
 .sim-card .status-pill {
@@ -70,15 +181,108 @@
 
 .sim-card .status-pill.phase-crashed,
 .sim-card .status-pill.phase-tipping {
-  color: var(--red);
+  color: var(--red-ink);
 }
 
 .sim-card .status-pill.phase-underpowered,
 .sim-card .status-pill.phase-low_voltage {
-  color: var(--amber-deep);
+  color: var(--amber-ink);
 }
 
-/* --- presets ------------------------------------------------------------- */
+.throttle {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.throttle-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.throttle-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.throttle-track-wrap {
+  position: relative;
+  display: block;
+  height: 18px;
+}
+
+.throttle input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.throttle input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    var(--teal) 0%,
+    var(--teal) var(--val, 0%),
+    color-mix(in srgb, var(--muted) 82%, var(--card)) var(--val, 0%),
+    color-mix(in srgb, var(--muted) 82%, var(--card)) 100%
+  );
+}
+
+.throttle input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2px solid var(--teal);
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.throttle input[type='range']::-moz-range-track {
+  height: 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--muted) 82%, var(--card));
+}
+
+.throttle input[type='range']::-moz-range-progress {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--teal);
+}
+
+.throttle input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2px solid var(--teal);
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.hover-mark {
+  position: absolute;
+  top: 3px;
+  height: 12px;
+  width: 0;
+  border-left: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .sim-presets {
   display: flex;
   flex-wrap: wrap;
@@ -91,8 +295,8 @@
   align-items: center;
   padding: 2px 8px;
   border-radius: 99px;
-  border: 1px solid var(--line-soft);
-  background: #fffaf2;
+  border: 1px solid transparent;
+  background: var(--inset);
   color: var(--ink-2);
   font-family: var(--cond);
   font-weight: 600;
@@ -102,12 +306,12 @@
   line-height: 1.35;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
 
 .sim-preset:hover {
-  border-color: var(--teal);
-  color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal-ink);
 }
 
 .sim-preset.is-problem::before {
@@ -116,20 +320,23 @@
   height: 5px;
   margin-right: 4px;
   border-radius: 50%;
-  background: var(--amber);
+  background: var(--amber-deep);
 }
 
 .sim-preset.is-on {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fbf6ec;
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.sim-preset.is-on:hover {
+  background: var(--hover-primary);
+  color: #ffffff;
 }
 
 .sim-preset.is-on.is-problem::before {
-  background: var(--amber);
+  background: var(--amber-soft);
 }
 
-/* --- parameters ---------------------------------------------------------- */
 .sim-card .sim-params {
   position: absolute;
   left: 6px;
@@ -140,24 +347,16 @@
   overflow-y: auto;
   margin: 0;
   padding: 9px 11px 11px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: #30220d;
-  box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 238, 199, 0.08) inset;
+  border-radius: 16px;
+  border: 1px solid var(--line-soft);
+  background: var(--card);
+  box-shadow: 0 18px 36px -20px color-mix(in srgb, var(--ink) 35%, transparent);
   animation: paramsIn 0.16s ease-out;
 }
 
 .sim-card .sim-params::after {
-  content: '';
-  position: absolute;
-  right: 38px;
-  top: -6px;
-  width: 10px;
-  height: 10px;
-  transform: rotate(45deg);
-  background: #30220d;
-  border-left: 1px solid var(--line);
-  border-top: 1px solid var(--line);
+  display: none;
+  content: none;
 }
 
 .sp-head {
@@ -185,28 +384,17 @@
   width: 22px;
   height: 22px;
   padding: 0;
-  border-radius: 6px;
-  border: 1px solid var(--line-soft);
-  background: transparent;
-  color: var(--muted);
+  border-radius: 50%;
+  border: 0;
+  background: var(--inset);
+  color: var(--ink-2);
   cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
 
 .sp-close:hover {
-  color: var(--ink);
-  border-color: var(--teal);
-}
-
-@keyframes paramsIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  background: var(--teal-soft);
+  color: var(--teal-ink);
 }
 
 .sp-grid {
@@ -254,26 +442,26 @@
 }
 
 .sp-val.is-warn {
-  color: var(--amber-deep);
+  color: var(--amber-ink);
 }
 
 .sp-val.is-crit {
-  color: var(--red);
+  color: var(--red-ink);
 }
 
 .sp-seg {
   display: flex;
   gap: 2px;
-  padding: 2px;
-  height: 21px;
-  border-radius: 7px;
-  background: #e7dbc8;
+  padding: 3px;
+  height: 22px;
+  border-radius: 99px;
+  background: var(--inset);
 }
 
 .sp-seg button {
   flex: 1 1 0;
   border: 0;
-  border-radius: 5px;
+  border-radius: 99px;
   background: transparent;
   color: var(--muted);
   font-family: var(--mono);
@@ -284,9 +472,9 @@
 }
 
 .sp-seg button.is-on {
-  background: #fffaf2;
+  background: var(--card);
   color: var(--ink);
-  box-shadow: 0 1px 3px rgba(60, 40, 10, 0.22);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
 .sp-track {
@@ -307,8 +495,8 @@
     90deg,
     var(--teal) 0%,
     var(--teal) var(--p, 0%),
-    #e7dbc8 var(--p, 0%),
-    #e7dbc8 100%
+    color-mix(in srgb, var(--muted) 82%, var(--card)) var(--p, 0%),
+    color-mix(in srgb, var(--muted) 82%, var(--card)) 100%
   );
 }
 
@@ -337,9 +525,9 @@
   height: 12px;
   margin-top: -3.5px;
   border-radius: 50%;
-  background: var(--ink);
-  border: 2px solid #fffaf2;
-  box-shadow: 0 1px 4px rgba(40, 28, 12, 0.4);
+  background: var(--card);
+  border: 2px solid var(--teal);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--ink) 25%, transparent);
 }
 
 .sp-range::-moz-range-track {
@@ -351,25 +539,19 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--ink);
-  border: 2px solid #fffaf2;
-  box-shadow: 0 1px 4px rgba(40, 28, 12, 0.4);
+  background: var(--card);
+  border: 2px solid var(--teal);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--ink) 25%, transparent);
 }
 
-/* CG track: red | amber | safe ±6 % | amber | red (range is ±20 %) */
 .sp-track.is-cg::before {
   background: linear-gradient(
     90deg,
-    #e8b6ac 0%,
-    #e8b6ac 22.5%,
-    #f1d8a6 22.5%,
-    #f1d8a6 35%,
-    #bfe0d8 35%,
-    #bfe0d8 65%,
-    #f1d8a6 65%,
-    #f1d8a6 77.5%,
-    #e8b6ac 77.5%,
-    #e8b6ac 100%
+    var(--red) 0% 22.5%,
+    var(--amber-deep) 22.5% 35%,
+    var(--teal) 35% 65%,
+    var(--amber-deep) 65% 77.5%,
+    var(--red) 77.5% 100%
   );
 }
 
@@ -380,7 +562,7 @@
   left: var(--zone-l, 35%);
   width: calc(var(--zone-r, 65%) - var(--zone-l, 35%));
   border-radius: 5px;
-  border: 1px solid rgba(21, 127, 125, 0.55);
+  border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
   pointer-events: none;
 }
 
@@ -389,7 +571,7 @@
   top: 4px;
   width: 1px;
   height: 9px;
-  background: rgba(38, 50, 77, 0.35);
+  background: color-mix(in srgb, var(--ink) 35%, transparent);
   pointer-events: none;
 }
 
@@ -400,28 +582,28 @@
   width: 1px;
   height: 11px;
   margin-left: -0.5px;
-  background: rgba(38, 50, 77, 0.55);
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
   pointer-events: none;
 }
 
 .sp-track.is-cg .sp-range::-webkit-slider-thumb {
-  background: var(--teal);
+  border-color: var(--teal);
 }
 
 .sp-track.is-cg.is-warn .sp-range::-webkit-slider-thumb {
-  background: var(--amber-deep);
+  border-color: var(--amber-deep);
 }
 
 .sp-track.is-cg.is-crit .sp-range::-webkit-slider-thumb {
-  background: var(--red);
+  border-color: var(--red-ink);
 }
 
 .sp-track.is-cg.is-warn .sp-range::-moz-range-thumb {
-  background: var(--amber-deep);
+  border-color: var(--amber-deep);
 }
 
 .sp-track.is-cg.is-crit .sp-range::-moz-range-thumb {
-  background: var(--red);
+  border-color: var(--red-ink);
 }
 
 .sp-hint {
@@ -431,11 +613,11 @@
   font-family: var(--sans);
   font-size: 8.4px;
   line-height: 1.25;
-  color: var(--faint);
+  color: var(--muted);
 }
 
 .sp-hint .mono {
-  color: var(--teal);
+  color: var(--teal-ink);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -461,26 +643,55 @@
 }
 
 .sp-sum-item b.is-ok {
-  color: var(--teal);
+  color: var(--teal-ink);
 }
 
 .sp-sum-item b.is-warn {
-  color: var(--amber-deep);
+  color: var(--amber-ink);
 }
 
 .sp-sum-item b.is-crit {
-  color: var(--red);
+  color: var(--red-ink);
 }
 
-/* --- compact telemetry --------------------------------------------------- */
+.tele-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
 .sim-card .tele-grid {
   gap: 4px;
 }
 
+.tele {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 8px 7px;
+  border-radius: 14px;
+  border: 0;
+  background: var(--inset);
+  transition: background 0.2s;
+}
+
 .sim-card .tele {
   padding: 4px 7px 5px;
-  border-radius: 8px;
+  border-radius: 12px;
   gap: 0;
+}
+
+.tele-label {
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sim-card .tele-label {
@@ -488,14 +699,38 @@
   letter-spacing: 0.06em;
 }
 
+.tele-val {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
 .sim-card .tele-val {
   font-size: 12.8px;
   line-height: 1.25;
 }
 
+.tele-val small {
+  margin-left: 3px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
 .sim-card .tele-val small {
   margin-left: 2px;
   font-size: 7.8px;
+}
+
+.tele-sub {
+  font-family: var(--sans);
+  font-size: 8.8px;
+  line-height: 1.2;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .sim-card .tele-sub {
@@ -505,16 +740,78 @@
   text-overflow: ellipsis;
 }
 
-/* --- diagnostic banner --------------------------------------------------- */
+.tele.is-lift {
+  background: var(--teal-soft);
+}
+
+.tele.is-lift .tele-val {
+  color: var(--teal-ink);
+}
+
+.tele.is-warn {
+  background: color-mix(in srgb, var(--red) 14%, var(--card));
+}
+
+.tele.is-warn .tele-val,
+.tele.is-warn .tele-label {
+  color: var(--red-ink);
+}
+
+.tele.is-crit {
+  background: color-mix(in srgb, var(--red) 16%, var(--card));
+}
+
+.tele.is-crit .tele-val,
+.tele.is-crit .tele-label {
+  color: var(--red-ink);
+}
+
+.sim-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-family: var(--sans);
+  font-size: 11.3px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.sim-hint svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--teal-ink);
+}
+
+.sim-hint.is-live {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.sim-note {
+  margin: 4px 0 0;
+  font-family: var(--sans);
+  font-size: 10.3px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.sim-card .sim-note {
+  margin-top: 3px;
+  font-size: 8.8px;
+  line-height: 1.28;
+  color: var(--muted);
+}
+
 .sim-diag {
   display: flex;
   align-items: flex-start;
   gap: 6px;
   margin-top: 6px;
   padding: 6px 8px;
-  border-radius: 9px;
-  border: 1px solid var(--line-soft);
-  background: var(--card-2);
+  border-radius: 14px;
+  border: 0;
+  background: var(--inset);
   font-family: var(--sans);
   font-size: 10.2px;
   line-height: 1.32;
@@ -526,7 +823,7 @@
   display: grid;
   place-items: center;
   margin-top: 1px;
-  color: var(--teal);
+  color: var(--teal-ink);
 }
 
 .sim-diag-body {
@@ -545,34 +842,32 @@
   color: var(--ink);
 }
 
-.sim-diag.is-ok {
-  border-color: rgba(21, 127, 125, 0.25);
-  background: #f1f8f6;
+.sim-diag.is-ok,
+.sim-diag.is-info {
+  background: var(--teal-soft);
 }
 
-.sim-diag.is-info {
-  border-color: rgba(21, 127, 125, 0.3);
-  background: #f1f8f6;
+.sim-diag.is-ok .sim-diag-icon,
+.sim-diag.is-info .sim-diag-icon {
+  color: var(--teal-ink);
 }
 
 .sim-diag.is-warn {
-  border-color: rgba(229, 155, 48, 0.55);
-  background: #fdf4e2;
+  background: var(--amber-soft);
 }
 
 .sim-diag.is-warn .sim-diag-icon,
 .sim-diag.is-warn .sim-diag-body b {
-  color: var(--amber-deep);
+  color: var(--amber-ink);
 }
 
 .sim-diag.is-danger {
-  border-color: rgba(214, 74, 58, 0.55);
-  background: #fdf0ec;
+  background: color-mix(in srgb, var(--red) 14%, var(--card));
 }
 
 .sim-diag.is-danger .sim-diag-icon,
 .sim-diag.is-danger .sim-diag-body b {
-  color: #b03325;
+  color: var(--red-ink);
 }
 
 .sim-diag.is-danger .sim-diag-body b {
@@ -591,14 +886,18 @@
 .sim-diag-fix svg {
   flex: 0 0 auto;
   margin-top: 2px;
-  color: var(--teal);
+  color: var(--teal-ink);
 }
 
-.sim-card .sim-note {
-  margin-top: 3px;
-  font-size: 8.8px;
-  line-height: 1.28;
-  color: var(--faint);
+@keyframes paramsIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes pulseText {
@@ -620,7 +919,33 @@
   }
 }
 
+@media (max-width: 640px) {
+  .sim-card {
+    min-width: 0;
+  }
+  .sim-head {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+  .sim-title {
+    font-size: 15px;
+    white-space: normal;
+  }
+  .sim-head-right {
+    margin-left: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .sim-card .sim-controls {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
 @media (max-width: 430px) {
+  .tele-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .sp-grid {
     grid-template-columns: 1fr;
   }

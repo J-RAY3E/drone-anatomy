@@ -14,6 +14,20 @@ export interface RoutePoint {
   z: number;
 }
 
+/**
+ * User-facing flight settings for route mode. They drive the actual flight:
+ * speed -> route duration, altitude -> hovering height of the drone model,
+ * smoothing -> how quickly the drone turns/banks into each waypoint segment.
+ */
+export interface RouteSettings {
+  /** Cruise speed in simulated metres per second. */
+  speedMps: number;
+  /** Hover altitude in simulated metres. */
+  altitudeM: number;
+  /** Turn smoothing: 0 = snappy, 1 = smooth. */
+  smoothing: number;
+}
+
 /** Playable area on the grid (world units). 1 unit = 10 simulated metres. */
 export const ROUTE = {
   xMin: -3.1,
@@ -27,6 +41,53 @@ export const ROUTE = {
   speedMps: 12,
   maxPoints: 10,
 } as const;
+
+export const ROUTE_LIMITS = {
+  speedMps: { min: 4, max: 24, step: 1 },
+  altitudeM: { min: 5, max: 60, step: 5 },
+  smoothing: { min: 0, max: 1, step: 0.05 },
+} as const;
+
+export const ROUTE_DEFAULTS: RouteSettings = {
+  speedMps: ROUTE.speedMps,
+  altitudeM: 20,
+  smoothing: 0.5,
+};
+
+function snapToStep(value: number, min: number, max: number, step: number): number {
+  const clamped = Math.min(max, Math.max(min, value));
+  const snapped = min + Math.round((clamped - min) / step) * step;
+  return Math.min(max, Math.max(min, Number(snapped.toFixed(4))));
+}
+
+/** Sanitize persisted/partial settings into a valid, step-aligned RouteSettings. */
+export function clampRouteSettings(input: unknown): RouteSettings {
+  const raw = (typeof input === 'object' && input !== null ? input : {}) as Record<string, unknown>;
+  const pick = (key: keyof RouteSettings, fallback: number) => {
+    const v = raw[key];
+    return typeof v === 'number' && Number.isFinite(v) ? v : fallback;
+  };
+  return {
+    speedMps: snapToStep(
+      pick('speedMps', ROUTE_DEFAULTS.speedMps),
+      ROUTE_LIMITS.speedMps.min,
+      ROUTE_LIMITS.speedMps.max,
+      ROUTE_LIMITS.speedMps.step,
+    ),
+    altitudeM: snapToStep(
+      pick('altitudeM', ROUTE_DEFAULTS.altitudeM),
+      ROUTE_LIMITS.altitudeM.min,
+      ROUTE_LIMITS.altitudeM.max,
+      ROUTE_LIMITS.altitudeM.step,
+    ),
+    smoothing: snapToStep(
+      pick('smoothing', ROUTE_DEFAULTS.smoothing),
+      ROUTE_LIMITS.smoothing.min,
+      ROUTE_LIMITS.smoothing.max,
+      ROUTE_LIMITS.smoothing.step,
+    ),
+  };
+}
 
 export function clampRoutePoint(p: RoutePoint): RoutePoint {
   return {
@@ -50,14 +111,21 @@ export function routeDistanceM(points: RoutePoint[]): number {
   return len * ROUTE.metersPerUnit;
 }
 
-/** Rough flight time in seconds at the didactic cruise speed. */
-export function routeTimeS(points: RoutePoint[]): number {
-  return routeDistanceM(points) / ROUTE.speedMps;
+/** Rough flight time in seconds at the given cruise speed. */
+export function routeTimeS(points: RoutePoint[], speedMps: number = ROUTE.speedMps): number {
+  const speed = Number.isFinite(speedMps) && speedMps > 0 ? speedMps : ROUTE.speedMps;
+  return routeDistanceM(points) / speed;
 }
 
-const TEAL = '#2bd2d0';
-const AMBER = '#e0a744';
-const INK = '#f5e8c9';
+// Light pastel palette matching the redesign: cream plate, periwinkle grid,
+// amber accents and ink labels. Works on both lavender (ITMO) and cream (Coffee).
+const PERIWINKLE = '#6f63d8';
+const AMBER = '#d99a3e';
+const INK = '#4c4766';
+const CREAM = '#fffdf9';
+const PERIWINKLE_HEX = 0x6f63d8;
+const AMBER_HEX = 0xd99a3e;
+const CREAM_HEX = 0xfffdf9;
 
 function makeGridTexture(): THREE.CanvasTexture {
   const W = 1024;
@@ -70,15 +138,15 @@ function makeGridTexture(): THREE.CanvasTexture {
     const px = (x: number) => ((x + ROUTE.planeW / 2) / ROUTE.planeW) * W;
     const pz = (z: number) => ((z + ROUTE.planeH / 2) / ROUTE.planeH) * H;
 
-    // Plate background (semi-transparent so wood grain / shadows stay present).
+    // Plate background: translucent cream so page texture and shadows show through.
     g.clearRect(0, 0, W, H);
-    g.fillStyle = 'rgba(13, 27, 26, 0.88)';
+    g.fillStyle = 'rgba(255, 253, 249, 0.92)';
     g.fillRect(0, 0, W, H);
 
-    // Vignette-ish radial + subtle scanline texture.
-    const grad = g.createRadialGradient(W / 2, H / 2, W * 0.1, W / 2, H / 2, W * 0.72);
-    grad.addColorStop(0, 'rgba(43, 210, 208, 0.08)');
-    grad.addColorStop(1, 'rgba(0, 0, 0, 0.22)');
+    // Soft pastel wash: a hint of periwinkle in the middle, warm cream at the edges.
+    const grad = g.createRadialGradient(W / 2, H / 2, W * 0.08, W / 2, H / 2, W * 0.72);
+    grad.addColorStop(0, 'rgba(111, 99, 216, 0.05)');
+    grad.addColorStop(1, 'rgba(217, 154, 62, 0.07)');
     g.fillStyle = grad;
     g.fillRect(0, 0, W, H);
 
@@ -99,17 +167,17 @@ function makeGridTexture(): THREE.CanvasTexture {
     for (let x = -ROUTE.planeW / 2; x <= ROUTE.planeW / 2 + 1e-6; x += minor) {
       const isMajor = Math.abs(x / major - Math.round(x / major)) < 1e-6;
       const isAxis = Math.abs(x) < 1e-6;
-      line(px(x), 0, px(x), H, isAxis ? 'rgba(224, 167, 68, 0.34)' : isMajor ? 'rgba(43, 210, 208, 0.28)' : 'rgba(43, 210, 208, 0.1)', isAxis || isMajor ? 1.6 : 1);
+      line(px(x), 0, px(x), H, isAxis ? 'rgba(217, 154, 62, 0.55)' : isMajor ? 'rgba(111, 99, 216, 0.3)' : 'rgba(111, 99, 216, 0.12)', isAxis || isMajor ? 1.5 : 1);
     }
     for (let z = -ROUTE.planeH / 2; z <= ROUTE.planeH / 2 + 1e-6; z += minor) {
       const isMajor = Math.abs(z / major - Math.round(z / major)) < 1e-6;
       const isAxis = Math.abs(z) < 1e-6;
-      line(0, pz(z), W, pz(z), isAxis ? 'rgba(224, 167, 68, 0.34)' : isMajor ? 'rgba(43, 210, 208, 0.28)' : 'rgba(43, 210, 208, 0.1)', isAxis || isMajor ? 1.6 : 1);
+      line(0, pz(z), W, pz(z), isAxis ? 'rgba(217, 154, 62, 0.55)' : isMajor ? 'rgba(111, 99, 216, 0.3)' : 'rgba(111, 99, 216, 0.12)', isAxis || isMajor ? 1.5 : 1);
     }
 
     // Range rings around origin (1, 2, 3 units = 10/20/30 m).
     g.save();
-    g.strokeStyle = 'rgba(43, 210, 208, 0.3)';
+    g.strokeStyle = 'rgba(111, 99, 216, 0.3)';
     g.lineWidth = 1.5;
     g.setLineDash([7, 7]);
     for (const r of [1, 2, 3]) {
@@ -123,13 +191,13 @@ function makeGridTexture(): THREE.CanvasTexture {
 
     // Playable bounds frame (dashed) + outer border bracket.
     g.save();
-    g.strokeStyle = 'rgba(43, 210, 208, 0.55)';
+    g.strokeStyle = 'rgba(111, 99, 216, 0.58)';
     g.lineWidth = 2;
     g.setLineDash([12, 8]);
     g.strokeRect(px(ROUTE.xMin), pz(ROUTE.zMin), px(ROUTE.xMax) - px(ROUTE.xMin), pz(ROUTE.zMax) - pz(ROUTE.zMin));
     g.restore();
     g.save();
-    g.strokeStyle = 'rgba(245, 232, 201, 0.34)';
+    g.strokeStyle = 'rgba(76, 71, 102, 0.24)';
     g.lineWidth = 2.5;
     g.strokeRect(14, 14, W - 28, H - 28);
     // Corner brackets
@@ -158,20 +226,21 @@ function makeGridTexture(): THREE.CanvasTexture {
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     for (const x of [-3, -2, -1, 1, 2, 3]) {
-      g.globalAlpha = Math.abs(x) % 2 === 0 ? 0.82 : 0.55;
+      g.globalAlpha = Math.abs(x) % 2 === 0 ? 0.84 : 0.6;
       g.fillText(`${Math.abs(x) * ROUTE.metersPerUnit}`, px(x), 34);
       g.fillText(`${Math.abs(x) * ROUTE.metersPerUnit}`, px(x), H - 34);
     }
     for (const z of [-2, -1, 1, 2]) {
-      g.globalAlpha = 0.6;
+      g.globalAlpha = 0.66;
       g.fillText(`${Math.abs(z) * ROUTE.metersPerUnit}`, 44, pz(z));
       g.fillText(`${Math.abs(z) * ROUTE.metersPerUnit}`, W - 44, pz(z));
     }
     g.globalAlpha = 1;
-    g.fillStyle = TEAL;
+    g.fillStyle = PERIWINKLE;
     g.font = '700 20px "JetBrains Mono", ui-monospace, monospace';
     g.fillText('СТАРТ · START', px(0), pz(0) + 34);
     g.globalAlpha = 0.9;
+    g.fillStyle = 'rgba(76, 71, 102, 0.72)';
     g.fillText('GRID · 5 m', W - 152, H - 34);
     // North arrow (top = -z)
     g.strokeStyle = AMBER;
@@ -193,7 +262,7 @@ function makeGridTexture(): THREE.CanvasTexture {
 
     // Origin crosshair.
     g.save();
-    g.strokeStyle = 'rgba(245, 232, 201, 0.8)';
+    g.strokeStyle = 'rgba(111, 99, 216, 0.8)';
     g.lineWidth = 2;
     g.beginPath();
     g.moveTo(px(0) - 16, pz(0));
@@ -221,22 +290,22 @@ function makeNumberTexture(n: number, accent: string): THREE.CanvasTexture {
   const g = c.getContext('2d');
   if (g) {
     g.clearRect(0, 0, S, S);
-    // soft glow
-    const glow = g.createRadialGradient(S / 2, S / 2, 26, S / 2, S / 2, 62);
-    glow.addColorStop(0, 'rgba(0, 0, 0, 0.5)');
-    glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    g.fillStyle = glow;
+    // soft pastel halo (no dark glow)
+    const halo = g.createRadialGradient(S / 2, S / 2, 30, S / 2, S / 2, 62);
+    halo.addColorStop(0, 'rgba(76, 71, 102, 0.22)');
+    halo.addColorStop(1, 'rgba(76, 71, 102, 0)');
+    g.fillStyle = halo;
     g.fillRect(0, 0, S, S);
-    // disc
+    // cream disc with an accent ring
     g.beginPath();
-    g.arc(S / 2, S / 2, 40, 0, Math.PI * 2);
-    g.fillStyle = accent;
+    g.arc(S / 2, S / 2, 41, 0, Math.PI * 2);
+    g.fillStyle = CREAM;
     g.fill();
-    g.lineWidth = 5;
-    g.strokeStyle = '#10201e';
+    g.lineWidth = 7;
+    g.strokeStyle = accent;
     g.stroke();
-    // number
-    g.fillStyle = '#062928';
+    // ink number
+    g.fillStyle = INK;
     g.font = '700 62px "Roboto Condensed", "Arial Narrow", sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
@@ -333,9 +402,9 @@ export class RouteLayer {
     this.group.add(this.grid);
 
     this.pathMainMat = new THREE.MeshBasicMaterial({
-      color: 0x2bd2d0,
+      color: PERIWINKLE_HEX,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.88,
       depthWrite: false,
       toneMapped: false,
       side: THREE.DoubleSide,
@@ -345,9 +414,9 @@ export class RouteLayer {
     this.group.add(this.pathMain);
 
     this.pathReturnMat = new THREE.MeshBasicMaterial({
-      color: 0xe0a744,
+      color: AMBER_HEX,
       transparent: true,
-      opacity: 0.62,
+      opacity: 0.72,
       depthWrite: false,
       toneMapped: false,
       side: THREE.DoubleSide,
@@ -401,15 +470,17 @@ export class RouteLayer {
     this.pulses = [];
 
     points.forEach((p, i) => {
-      const accent = i === points.length - 1 ? AMBER : TEAL;
+      const isLast = i === points.length - 1;
+      const accent = isLast ? AMBER : PERIWINKLE;
+      const accentHex = isLast ? AMBER_HEX : PERIWINKLE_HEX;
       const g = new THREE.Group();
       g.position.set(p.x, 0, p.z);
 
       const discGeo = new THREE.CircleGeometry(0.145, 28);
       const discMat = new THREE.MeshBasicMaterial({
-        color: 0x0d2321,
+        color: CREAM_HEX,
         transparent: true,
-        opacity: 0.92,
+        opacity: 0.96,
         depthWrite: false,
         toneMapped: false,
       });
@@ -421,7 +492,7 @@ export class RouteLayer {
 
       const ringGeo = new THREE.RingGeometry(0.13, 0.17, 32);
       const ringMat = new THREE.MeshBasicMaterial({
-        color: accent,
+        color: accentHex,
         transparent: true,
         opacity: 0.95,
         depthWrite: false,

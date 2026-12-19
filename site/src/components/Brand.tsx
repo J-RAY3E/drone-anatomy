@@ -1,6 +1,12 @@
 import type { Lang } from '../data/types';
 import { UI } from '../data/ui';
 
+function softCase(value: string, lang: Lang) {
+  const locale = lang === 'ru' ? 'ru-RU' : 'en-US';
+  const lower = value.toLocaleLowerCase(locale);
+  return lower.charAt(0).toLocaleUpperCase(locale) + lower.slice(1);
+}
+
 export function Brand({ lang }: { lang: Lang }) {
   const t = UI[lang];
   const words = t.brandTitle.split(' ');
@@ -11,18 +17,19 @@ export function Brand({ lang }: { lang: Lang }) {
     <header className="brand">
       <div className="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 72 72" width="46" height="46">
-          <circle cx="36" cy="36" r="34" fill="#14254b" stroke="#79a8ff" strokeWidth="2" />
-          <path d="M23 23 32 32M49 49 40 40" fill="none" stroke="#79a8ff" strokeWidth="7" strokeLinecap="round" />
-          <path d="M49 23 40 32M23 49 32 40" fill="none" stroke="#ffba33" strokeWidth="7" strokeLinecap="round" />
-          <circle cx="20" cy="20" r="10" fill="#79a8ff" />
-          <circle cx="52" cy="20" r="10" fill="#ffba33" />
-          <circle cx="20" cy="52" r="10" fill="#ffba33" />
-          <circle cx="52" cy="52" r="10" fill="#79a8ff" />
-          <circle cx="20" cy="20" r="3" fill="#14254b" />
-          <circle cx="52" cy="20" r="3" fill="#14254b" />
-          <circle cx="20" cy="52" r="3" fill="#14254b" />
-          <circle cx="52" cy="52" r="3" fill="#14254b" />
-          <circle cx="36" cy="36" r="9" fill="#05070d" stroke="#14254b" strokeWidth="3" />
+          <circle cx="36" cy="36" r="32" fill="var(--card)" stroke="var(--brand-blue)" strokeWidth="2.4" />
+          <path d="M24 24 32.5 32.5M48 48 39.5 39.5" fill="none" stroke="var(--brand-blue)" strokeWidth="7" strokeLinecap="round" />
+          <path d="M48 24 39.5 32.5M24 48 32.5 39.5" fill="none" stroke="var(--brand-yellow)" strokeWidth="7" strokeLinecap="round" />
+          <circle cx="20" cy="20" r="10" fill="var(--brand-blue)" />
+          <circle cx="52" cy="20" r="10" fill="var(--brand-yellow)" />
+          <circle cx="20" cy="52" r="10" fill="var(--brand-yellow)" />
+          <circle cx="52" cy="52" r="10" fill="var(--brand-blue)" />
+          <circle cx="20" cy="20" r="3.2" fill="var(--ink)" />
+          <circle cx="52" cy="20" r="3.2" fill="var(--ink)" />
+          <circle cx="20" cy="52" r="3.2" fill="var(--ink)" />
+          <circle cx="52" cy="52" r="3.2" fill="var(--ink)" />
+          <circle cx="36" cy="36" r="9" fill="var(--ink)" stroke="var(--card)" strokeWidth="3" />
+          <circle cx="36" cy="36" r="2.6" fill="var(--brand-yellow)" />
         </svg>
       </div>
       <div className="brand-text">
@@ -43,7 +50,7 @@ export function Brand({ lang }: { lang: Lang }) {
           {t.brandSub.split('·').map((chunk, i) => (
             <span key={i} className={`brand-phrase brand-phrase-${i + 1}`}>
               {i > 0 && <i className="brand-dot" aria-hidden="true" />}
-              {chunk.trim()}
+              {softCase(chunk.trim(), lang)}
             </span>
           ))}
         </p>

@@ -14,7 +14,16 @@ import {
   type Telemetry,
 } from '../sim/model';
 import { buildDrone, type DroneModel } from './buildDrone';
-import { ROUTE, RouteLayer, clampRoutePoint, type RoutePoint } from './routeLayer';
+import {
+  ROUTE,
+  ROUTE_DEFAULTS,
+  ROUTE_LIMITS,
+  RouteLayer,
+  clampRoutePoint,
+  clampRouteSettings,
+  type RoutePoint,
+  type RouteSettings,
+} from './routeLayer';
 import { glowTexture, ringTexture, softShadowTexture, workbenchMatTexture } from './textures';
 
 export interface SceneCallbacks {
@@ -114,6 +123,7 @@ export class DroneScene {
   private routeMode = false;
   private routePlaying = false;
   private routePoints: RoutePoint[] = [];
+  private routeSettings: RouteSettings = { ...ROUTE_DEFAULTS };
   private routeLayer!: RouteLayer;
   private routeSegs: { ax: number; az: number; bx: number; bz: number; len: number }[] = [];
   private routeLen = 0;
@@ -502,6 +512,30 @@ export class DroneScene {
     return { pos: [p.x, p.y, p.z], target: [t.x, t.y, t.z] };
   }
 
+  /**
+   * Apply route flight settings live (values are clamped). Speed changes during
+   * a flight rescale the duration while preserving progress (elapsed/duration).
+   */
+  setRouteSettings(settings: Partial<RouteSettings>) {
+    const prev = this.routeSettings;
+    const next = clampRouteSettings({ ...prev, ...settings });
+    this.routeSettings = next;
+    if (this.routePlaying && next.speedMps !== prev.speedMps && this.routeDuration > 0) {
+      const k = Math.min(1, Math.max(0, this.routeElapsed / this.routeDuration));
+      this.routeDuration = Math.max(0.35, (this.routeLen * ROUTE.metersPerUnit) / next.speedMps);
+      this.routeElapsed = k * this.routeDuration;
+    }
+  }
+
+  getRouteSettings(): RouteSettings {
+    return { ...this.routeSettings };
+  }
+
+  /** Altitude in scene units for the current setting (20 m ≈ 0.80, old hover was 0.70). */
+  private routeAltitudeY(): number {
+    return 0.36 + 0.08 + this.routeSettings.altitudeM * 0.018;
+  }
+
   setRouteMode(on: boolean) {
     if (this.routeMode === on) {
       this.routeLayer.setVisible(on);
@@ -525,6 +559,9 @@ export class DroneScene {
       this.controls.maxDistance = 30;
       this.routeLayer.setWaypoints(this.routePoints);
       this.fitRouteView(true);
+      // Lift to the configured altitude immediately so the first frame matches.
+      this.tiltGroup.position.set(0, this.routeAltitudeY(), 0);
+      this.tiltGroup.rotation.set(0, 0, 0);
       this.renderer.domElement.style.cursor = 'crosshair';
     } else {
       this.stopRoute();
@@ -582,7 +619,7 @@ export class DroneScene {
       return;
     }
     this.routeElapsed = 0;
-    this.routeDuration = Math.max(0.35, (this.routeLen * ROUTE.metersPerUnit) / ROUTE.speedMps);
+    this.routeDuration = Math.max(0.35, (this.routeLen * ROUTE.metersPerUnit) / this.routeSettings.speedMps);
     const first = this.routeSegs[0];
     this.routeHeading = Math.atan2(first.bx - first.ax, first.bz - first.az);
     this.routeBank = 0;
@@ -643,6 +680,12 @@ export class DroneScene {
 
   private applyRoute(dt: number) {
     const root = this.model.root;
+    // Smoothing drives real turn response: 0 = snappy heading + quick bank,
+    // 1 = gradual heading + gentler bank. Changes apply on the next frame.
+    const smooth = THREE.MathUtils.clamp(this.routeSettings.smoothing, 0, 1);
+    const headingRate = THREE.MathUtils.lerp(18, 4, smooth);
+    const bankGain = THREE.MathUtils.lerp(1.2, 0.55, smooth);
+    const bankRate = THREE.MathUtils.lerp(11, 4.5, smooth);
     let moving = false;
     if (this.routePlaying && this.routeSegs.length > 0) {
       this.routeElapsed += dt;
@@ -664,10 +707,10 @@ export class DroneScene {
       while (dh > Math.PI) dh -= Math.PI * 2;
       while (dh < -Math.PI) dh += Math.PI * 2;
       if (dt > 1e-4) {
-        const wantBank = THREE.MathUtils.clamp(-(dh / dt) * 0.045, -0.34, 0.34);
-        this.routeBank = THREE.MathUtils.damp(this.routeBank, wantBank, 7, dt);
+        const wantBank = THREE.MathUtils.clamp(-(dh / dt) * 0.045 * bankGain, -0.34, 0.34);
+        this.routeBank = THREE.MathUtils.damp(this.routeBank, wantBank, bankRate, dt);
       }
-      this.routeHeading += dh * (1 - Math.exp(-14 * dt));
+      this.routeHeading += dh * (1 - Math.exp(-headingRate * dt));
       moving = k < 1;
       if (k >= 1) {
         this.routePlaying = false;
@@ -683,22 +726,31 @@ export class DroneScene {
       }
     } else {
       // Idle in route mode (stopped or finished): glide back to the origin pad.
-      const k = 1 - Math.exp(-6 * dt);
+      // Return damping follows smoothing as well (snappy vs lazy).
+      const moveRate = THREE.MathUtils.lerp(9, 4, smooth);
+      const k = 1 - Math.exp(-moveRate * dt);
       root.position.x += (0 - root.position.x) * k;
       root.position.z += (0 - root.position.z) * k;
-      this.routeBank = THREE.MathUtils.damp(this.routeBank, 0, 5, dt);
+      this.routeBank = THREE.MathUtils.damp(this.routeBank, 0, bankRate * 0.8, dt);
       let dh = -this.routeHeading;
       while (dh > Math.PI) dh -= Math.PI * 2;
       while (dh < -Math.PI) dh += Math.PI * 2;
-      this.routeHeading += dh * (1 - Math.exp(-5 * dt));
+      this.routeHeading += dh * (1 - Math.exp(-THREE.MathUtils.lerp(10, 3, smooth) * dt));
     }
     root.rotation.y = this.routeHeading;
     root.scale.setScalar(1.12);
 
-    // Hover over the grid: gentle bob, slight cruise tilt and banking in turns.
+    // Hover at the configured altitude: base pivot + visual lift + bob.
+    // 5 m ≈ 0.53, 20 m ≈ 0.80, 60 m ≈ 1.52 scene units.
     const bob = this.reducedMotion ? 0 : Math.sin(this.time * 2.6) * 0.018;
-    this.tiltGroup.position.set(0, 0.36 + 0.34 + bob, 0);
-    this.tiltGroup.rotation.x = moving ? 0.085 : 0.025;
+    this.tiltGroup.position.set(0, this.routeAltitudeY() + bob, 0);
+    const speedK = THREE.MathUtils.clamp(
+      (this.routeSettings.speedMps - ROUTE_LIMITS.speedMps.min) /
+        (ROUTE_LIMITS.speedMps.max - ROUTE_LIMITS.speedMps.min),
+      0,
+      1,
+    );
+    this.tiltGroup.rotation.x = moving ? 0.045 + 0.065 * speedK : 0.025;
     this.tiltGroup.rotation.z = this.routeBank;
 
     // Fast prop wash while cruising, slow idle hover otherwise.

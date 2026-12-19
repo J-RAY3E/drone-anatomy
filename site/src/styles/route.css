@@ -1,30 +1,35 @@
 /* ==========================================================================
-   Route mode — top-down waypoint navigation
+   Route mode — top-down waypoint navigation (light pastel redesign)
+   Uses the shared theme tokens; scoped under .stage.is-route so route UI
+   keeps its light styling regardless of theme override order.
    ========================================================================== */
 
 .stage .stage-host.is-route {
   cursor: crosshair;
 }
 
-.stage .stage-frame.is-route .corner {
-  border-color: var(--teal);
+.app[data-theme] .stage .stage-frame.is-route .corner {
+  border-color: color-mix(in srgb, var(--teal) 72%, transparent);
 }
 
 /* --- Compact HUD (top-left) --------------------------------------------- */
-.route-hud {
+.app[data-theme] .stage.is-route .route-hud {
   position: absolute;
   top: 12px;
   left: 12px;
   z-index: 30;
   width: max-content;
-  max-width: min(330px, calc(100% - 24px));
-  padding: 6px 9px;
-  border-radius: 10px;
-  border: 1px solid rgba(43, 210, 208, 0.28);
-  background: rgba(12, 26, 25, 0.74);
-  box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.8);
+  max-width: min(360px, calc(100% - 24px));
+  padding: 9px 12px 10px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--teal) 20%, var(--line));
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  box-shadow:
+    var(--shadow),
+    0 12px 26px -22px color-mix(in srgb, var(--ink) 42%, transparent);
   color: var(--ink);
-  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   animation: routeHudIn 0.22s ease-out;
 }
 
@@ -39,74 +44,115 @@
   }
 }
 
-.route-hud-row {
+.app[data-theme] .stage.is-route .route-hud-row {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
 
-.route-hud-title {
+.app[data-theme] .stage.is-route .route-hud-title {
   font-family: var(--cond);
   font-size: 11px;
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #e8d9b7;
+  color: var(--ink);
   white-space: nowrap;
 }
 
-.route-hud-hint {
-  margin: 3px 0 0;
-  max-width: 310px;
+.app[data-theme] .stage.is-route .route-hud-hint {
+  margin: 5px 0 0;
+  max-width: 320px;
   font-size: 9.5px;
-  line-height: 1.3;
-  color: #a9baa4;
+  line-height: 1.35;
+  color: var(--muted);
 }
 
-.route-hud-stats {
+.app[data-theme] .stage.is-route .route-hud-stats {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   min-width: 0;
 }
 
-.route-stat {
+.app[data-theme] .stage.is-route .route-stat {
   display: inline-flex;
   align-items: baseline;
   gap: 4px;
   min-width: 0;
 }
 
-.route-stat-label {
+.app[data-theme] .stage.is-route .route-stat-label {
   font-family: var(--mono);
   font-size: 7.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #8ba19b;
+  color: var(--muted);
 }
 
-.route-stat-val {
+.app[data-theme] .stage.is-route .route-stat-val {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   line-height: 1.1;
-  color: #f2e5c6;
+  color: var(--ink);
   white-space: nowrap;
 }
 
-.route-stat-val small {
+.app[data-theme] .stage.is-route .route-stat-val small {
   font-size: 8.5px;
   font-weight: 500;
-  color: #a9bcb3;
+  color: var(--muted);
+}
+
+/* Current speed / altitude chips under the stats. */
+.app[data-theme] .stage.is-route .route-hud-config {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.app[data-theme] .stage.is-route .route-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--teal) 24%, transparent);
+  background: var(--teal-soft);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.app[data-theme] .stage.is-route .route-chip.is-amber {
+  border-color: color-mix(in srgb, var(--amber-deep) 32%, transparent);
+  background: var(--amber-soft);
+}
+
+.app[data-theme] .stage.is-route .route-chip-key {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.app[data-theme] .stage.is-route .route-chip-val {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 /* --- Bottom action bar (replaces the viewbar in route mode) ------------- */
-.route-bar {
+.app[data-theme] .stage.is-route .route-bar {
   position: absolute;
   left: 50%;
-  bottom: -10px;
+  bottom: 14px;
   z-index: 31;
   transform: translateX(-50%);
   display: flex;
@@ -114,29 +160,31 @@
   gap: 6px;
   max-width: calc(100% - 24px);
   padding: 6px;
-  border-radius: 14px;
-  border: 1px solid rgba(43, 210, 208, 0.36);
-  background: rgba(15, 31, 30, 0.94);
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--teal) 18%, var(--line));
+  background: color-mix(in srgb, var(--card) 92%, transparent);
   box-shadow:
-    0 1px 0 rgba(255, 238, 199, 0.08) inset,
-    0 20px 42px -20px rgba(0, 0, 0, 0.88);
+    var(--shadow),
+    0 16px 30px -22px color-mix(in srgb, var(--ink) 42%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
-.route-btn {
+.app[data-theme] .stage.is-route .route-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   height: 34px;
-  padding: 0 11px;
-  border-radius: 9px;
-  border: 1px solid rgba(43, 210, 208, 0.24);
-  background: rgba(21, 48, 46, 0.55);
-  color: #d9ceb1;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+  background: color-mix(in srgb, var(--teal-soft) 55%, var(--card));
+  color: var(--ink-2);
   font-family: var(--cond);
   font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
@@ -147,90 +195,121 @@
     transform 0.12s;
 }
 
-.route-btn:hover:not(:disabled) {
-  color: #f5e8c9;
-  border-color: rgba(43, 210, 208, 0.55);
-  background: rgba(27, 66, 63, 0.7);
+.app[data-theme] .stage.is-route .route-btn:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--teal) 46%, transparent);
+  background: var(--teal-soft);
 }
 
-.route-btn:active:not(:disabled) {
+.app[data-theme] .stage.is-route .route-btn:active:not(:disabled) {
   transform: translateY(1px);
 }
 
-.route-btn:disabled {
-  opacity: 0.42;
+.app[data-theme] .stage.is-route .route-btn:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.app[data-theme] .stage.is-route .route-btn:disabled {
+  opacity: 0.44;
   cursor: not-allowed;
 }
 
-.route-btn.is-primary {
-  color: #062928;
-  border-color: #4fe6e2;
-  background: linear-gradient(180deg, #5cf0ec, #2bd2d0);
-  box-shadow: 0 0 18px rgba(43, 210, 208, 0.32);
+.app[data-theme] .stage.is-route .route-btn.is-primary {
+  color: #fff;
+  border-color: color-mix(in srgb, var(--teal) 82%, var(--ink));
+  background: var(--teal);
+  box-shadow: 0 8px 16px -12px color-mix(in srgb, var(--teal) 75%, transparent);
 }
 
-.route-btn.is-primary:hover:not(:disabled) {
-  color: #04201f;
-  background: linear-gradient(180deg, #7cf6f2, #34dcd8);
+.app[data-theme] .stage.is-route .route-btn.is-primary:hover:not(:disabled) {
+  color: #fff;
+  border-color: color-mix(in srgb, var(--teal) 78%, var(--ink));
+  background: color-mix(in srgb, var(--teal) 86%, var(--ink));
 }
 
-.route-btn.is-primary.is-stop {
-  color: #2b1904;
-  border-color: #f0c06a;
-  background: linear-gradient(180deg, #f3c77b, #e0a744);
-  box-shadow: 0 0 18px rgba(224, 167, 68, 0.32);
+.app[data-theme] .stage.is-route .route-btn.is-primary.is-stop {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--amber-deep) 70%, var(--ink));
+  background: var(--amber);
+  box-shadow: 0 8px 16px -12px color-mix(in srgb, var(--amber-deep) 70%, transparent);
 }
 
-.route-btn.is-exit {
-  border-color: rgba(224, 167, 68, 0.4);
-  color: #f0d49a;
-  background: rgba(74, 52, 18, 0.52);
+.app[data-theme] .stage.is-route .route-btn.is-primary.is-stop:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--amber-deep);
+  background: color-mix(in srgb, var(--amber) 84%, var(--ink));
 }
 
-.route-btn.is-exit:hover:not(:disabled) {
-  border-color: rgba(224, 167, 68, 0.7);
-  background: rgba(96, 66, 22, 0.65);
+.app[data-theme] .stage.is-route .route-btn.is-exit {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--amber-deep) 46%, transparent);
+  background: var(--amber-soft);
 }
 
-.route-bar-sep {
+.app[data-theme] .stage.is-route .route-btn.is-exit:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--amber-deep);
+  background: color-mix(in srgb, var(--amber-soft) 68%, var(--amber) 32%);
+}
+
+.app[data-theme] .stage.is-route .route-bar-sep {
   width: 1px;
   height: 20px;
   margin: 0 1px;
-  background: rgba(43, 210, 208, 0.22);
+  background: color-mix(in srgb, var(--line) 72%, transparent);
 }
 
-.route-bar .route-btn-icon {
-  padding: 0;
+.app[data-theme] .stage.is-route .route-bar .route-btn-icon {
   width: 34px;
+  padding: 0;
+}
+
+.app[data-theme] .stage.is-route .route-settings-btn.is-active {
+  color: color-mix(in srgb, var(--teal) 68%, var(--ink));
+  border-color: color-mix(in srgb, var(--teal) 52%, transparent);
+  background: var(--teal-soft);
 }
 
 /* Tiny "flight in progress" pill that replaces the HUD while playing */
-.route-live {
+.app[data-theme] .stage.is-route .route-live {
   position: absolute;
   top: 12px;
   left: 12px;
   z-index: 31;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 9px;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 24px);
+  padding: 6px 11px;
   border-radius: 99px;
-  border: 1px solid rgba(224, 167, 68, 0.42);
-  background: rgba(20, 22, 13, 0.76);
-  box-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(4px);
+  border: 1px solid color-mix(in srgb, var(--amber-deep) 42%, transparent);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  box-shadow:
+    var(--shadow),
+    0 10px 20px -18px color-mix(in srgb, var(--ink) 40%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   font-family: var(--mono);
-  font-size: 8.5px;
-  letter-spacing: 0.08em;
+  font-size: 9px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #f0c676;
+  color: var(--ink);
   pointer-events: none;
 }
 
-.route-live::before {
+.app[data-theme] .stage.is-route .route-live-meta {
+  font-size: 9px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.app[data-theme] .stage.is-route .route-live::before {
   content: '';
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--amber);
   animation: routePulse 1s ease-in-out infinite;
@@ -248,68 +327,331 @@
   }
 }
 
+/* --- Settings popover (opens above the route bar) ----------------------- */
+.app[data-theme] .stage.is-route .route-settings {
+  position: absolute;
+  /* Desktop: sit slightly right of centre so the drone stays visible while
+     adjusting live; clamp keeps it inside narrow stages. */
+  left: clamp(10px, calc(50% + 12px), calc(100% - 318px));
+  bottom: 80px;
+  z-index: 32;
+  width: min(306px, calc(100% - 20px));
+  max-height: calc(100% - 94px);
+  overflow-y: auto;
+  padding: 12px 14px 11px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--teal) 22%, var(--line));
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  box-shadow:
+    var(--shadow),
+    0 18px 34px -24px color-mix(in srgb, var(--ink) 42%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+  animation: routePanelIn 0.16s ease-out;
+}
+
+@keyframes routePanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes routePanelInMobile {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 5px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.app[data-theme] .stage.is-route .route-settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.app[data-theme] .stage.is-route .route-settings-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--cond);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.app[data-theme] .stage.is-route .route-settings-title svg {
+  color: var(--teal);
+}
+
+.app[data-theme] .stage.is-route .route-settings-close {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.app[data-theme] .stage.is-route .route-settings-close:hover {
+  background: var(--teal-soft);
+  color: var(--ink);
+}
+
+.app[data-theme] .stage.is-route .route-settings-close:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.app[data-theme] .stage.is-route .route-field {
+  margin-top: 9px;
+}
+
+.app[data-theme] .stage.is-route .route-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.app[data-theme] .stage.is-route .route-field label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.app[data-theme] .stage.is-route .route-field-val {
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--teal-soft);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.app[data-theme] .stage.is-route .route-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  margin: 3px 0 0;
+  padding: 0;
+  background: transparent;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+
+.app[data-theme] .stage.is-route .route-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--teal) 22%, var(--line-soft));
+}
+
+.app[data-theme] .stage.is-route .route-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 50%;
+  border: 3px solid var(--teal);
+  background: var(--card);
+  box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--ink) 38%, transparent);
+}
+
+.app[data-theme] .stage.is-route .route-range:hover::-webkit-slider-thumb {
+  border-color: color-mix(in srgb, var(--teal) 80%, var(--ink));
+}
+
+.app[data-theme] .stage.is-route .route-range::-moz-range-track {
+  height: 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--teal) 22%, var(--line-soft));
+}
+
+.app[data-theme] .stage.is-route .route-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 3px solid var(--teal);
+  background: var(--card);
+  box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--ink) 38%, transparent);
+}
+
+.app[data-theme] .stage.is-route .route-range:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.app[data-theme] .stage.is-route .route-range-scale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: -1px;
+  padding: 0 1px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.app[data-theme] .stage.is-route .route-settings-note {
+  margin: 9px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
 /* Hide the default stage hint while the route bar is shown (desktop). */
-.stage.is-route .stage-hint {
+.app[data-theme] .stage.is-route .stage-hint {
   opacity: 0;
   pointer-events: none;
 }
 
 @media (max-width: 640px) {
-  .route-hud {
+  .app[data-theme] .stage.is-route .route-hud {
     top: 8px;
     left: 8px;
     max-width: calc(100% - 16px);
-    padding: 5px 8px;
+    padding: 7px 9px 8px;
+    border-radius: 14px;
   }
 
-  .route-hud-row {
+  .app[data-theme] .stage.is-route .route-hud-row {
     gap: 7px;
   }
 
-  .route-hud-title {
+  .app[data-theme] .stage.is-route .route-hud-title {
     font-size: 10px;
   }
 
-  .route-hud-hint {
+  .app[data-theme] .stage.is-route .route-hud-hint {
+    margin-top: 4px;
     font-size: 9px;
   }
 
-  .route-stat-label {
+  .app[data-theme] .stage.is-route .route-stat-label {
     display: none;
   }
 
-  .route-live {
-    top: 8px;
-    left: 8px;
+  .app[data-theme] .stage.is-route .route-hud-config {
+    gap: 5px;
+    margin-top: 6px;
   }
 
-  .route-bar {
+  .app[data-theme] .stage.is-route .route-chip {
+    padding: 2px 7px;
+  }
+
+  .app[data-theme] .stage.is-route .route-live {
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+    padding: 5px 9px;
+    font-size: 8.5px;
+  }
+
+  .app[data-theme] .stage.is-route .route-live-meta {
+    font-size: 8.5px;
+  }
+
+  .app[data-theme] .stage.is-route .route-bar {
     bottom: 10px;
     gap: 4px;
     padding: 5px;
     max-width: calc(100% - 12px);
+    border-radius: 14px;
   }
 
-  .route-btn {
+  .app[data-theme] .stage.is-route .route-btn {
     height: 32px;
     padding: 0 8px;
     font-size: 11px;
   }
 
   /* Compact icon-only secondary actions on phones; primary Play/Stop keeps its label. */
-  .route-bar .route-btn:not(.is-primary) {
+  .app[data-theme] .stage.is-route .route-bar .route-btn:not(.is-primary) {
     width: 32px;
     padding: 0;
   }
 
-  .route-bar .route-btn:not(.is-primary) .route-btn-label {
+  .app[data-theme] .stage.is-route .route-bar .route-btn:not(.is-primary) .route-btn-label {
     display: none;
+  }
+
+  .app[data-theme] .stage.is-route .route-bar .route-btn-icon {
+    width: 32px;
+  }
+
+  .app[data-theme] .stage.is-route .route-settings {
+    left: 50%;
+    bottom: 74px;
+    width: min(300px, calc(100% - 16px));
+    max-height: calc(100% - 88px);
+    padding: 11px 12px 10px;
+    border-radius: 16px;
+    transform: translateX(-50%);
+    animation: routePanelInMobile 0.16s ease-out;
+  }
+
+  .app[data-theme] .stage.is-route .route-settings-title {
+    font-size: 11px;
+  }
+
+  .app[data-theme] .stage.is-route .route-field {
+    margin-top: 8px;
+  }
+
+  .app[data-theme] .stage.is-route .route-field label {
+    font-size: 11px;
+  }
+
+  .app[data-theme] .stage.is-route .route-range {
+    height: 28px;
+  }
+
+  .app[data-theme] .stage.is-route .route-range::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    margin-top: -7px;
+  }
+
+  .app[data-theme] .stage.is-route .route-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .route-hud,
-  .route-live::before {
+  .app[data-theme] .stage.is-route .route-hud,
+  .app[data-theme] .stage.is-route .route-settings,
+  .app[data-theme] .stage.is-route .route-live::before {
     animation: none;
   }
 }
