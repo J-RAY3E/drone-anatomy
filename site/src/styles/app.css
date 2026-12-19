@@ -244,45 +244,107 @@ a {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
-  padding-left: 6px;
+  padding-left: 4px;
 }
 
 .brand-mark {
+  position: relative;
   flex: 0 0 auto;
-  width: 60px;
-  height: 60px;
+  width: 56px;
+  height: 56px;
   display: grid;
   place-items: center;
-  filter: drop-shadow(0 7px 15px rgba(32, 90, 211, 0.42));
+  border: 1px solid rgba(121, 168, 255, 0.42);
+  border-radius: 17px;
+  background:
+    radial-gradient(120% 120% at 26% 14%, rgba(121, 168, 255, 0.26), transparent 58%),
+    linear-gradient(155deg, #1c3159, #0a1120 76%);
+  box-shadow:
+    0 12px 26px -14px rgba(43, 96, 210, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 0 0 1px rgba(5, 7, 13, 0.55);
+  overflow: hidden;
+}
+
+.brand-mark::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(90deg, rgba(255, 186, 51, 0), #ffba33 32%, #ffba33 68%, rgba(255, 186, 51, 0));
+}
+
+.brand-mark svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.45));
 }
 
 .brand-text {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.brand-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 4px 1px;
+  color: #5b7fc7;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-kicker-rule {
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--amber), rgba(229, 155, 48, 0.15));
 }
 
 .brand-title {
   margin: 0;
-  font-family: var(--sans);
+  font-family: var(--cond);
   font-weight: 700;
   font-size: 29px;
-  line-height: 1;
-  letter-spacing: 0.025em;
+  line-height: 0.98;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
   color: var(--ink);
   white-space: nowrap;
 }
 
+.brand-title-accent {
+  display: inline-block;
+  color: var(--teal);
+  background: linear-gradient(100deg, #157f7d, #1aa3a1 55%, #e59b30);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .brand-sub {
-  margin: 7px 0 0 2px;
+  margin: 5px 0 0;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   font-family: var(--cond);
-  font-weight: 700;
-  font-size: 12.5px;
-  letter-spacing: 0.11em;
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
   text-transform: uppercase;
   color: var(--muted);
   white-space: nowrap;
@@ -291,12 +353,13 @@ a {
 .brand-sub span {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
 }
 
 .brand-dot {
-  width: 5px;
-  height: 5px;
+  flex: 0 0 auto;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
   background: var(--amber);
   display: inline-block;
@@ -866,7 +929,7 @@ a {
   left: 10px;
   right: 10px;
   top: auto !important;
-  bottom: calc(62px + var(--dock-offset, 0px));
+  bottom: calc(68px + var(--dock-offset, 0px));
   width: auto !important;
   max-width: none;
   transform: none !important;
@@ -2353,41 +2416,73 @@ button.chip:hover {
   display: grid;
   place-items: center;
   padding: 22px;
-  background: rgba(3, 8, 18, 0.74);
-  backdrop-filter: blur(7px);
+  background: rgba(4, 8, 15, 0.76);
+  backdrop-filter: blur(9px) saturate(1.05);
 }
 
 .course-dialog {
-  width: min(590px, 100%);
-  max-height: min(94vh, 760px);
+  position: relative;
+  width: min(720px, 100%);
+  max-height: min(94vh, 820px);
   overflow: auto;
-  padding: clamp(22px, 4vw, 34px);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--card);
-  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.52);
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--line) 92%, transparent);
+  border-radius: 24px;
+  background:
+    radial-gradient(105% 70% at 100% 0%, color-mix(in srgb, var(--teal-bright) 15%, transparent), transparent 58%),
+    radial-gradient(80% 55% at 0% 0%, color-mix(in srgb, var(--amber) 10%, transparent), transparent 55%),
+    var(--card);
+  box-shadow: 0 34px 110px -18px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
   animation: popIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--line) 70%, transparent) transparent;
 }
 
-.course-dialog-head {
+.course-dialog::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 30px;
+  right: 30px;
+  height: 3px;
+  border-radius: 0 0 99px 99px;
+  background: linear-gradient(90deg, var(--teal-bright), var(--amber));
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.course-hero {
+  padding: 25px 28px 0;
+}
+
+.course-hero-top {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 
 .course-mark {
   flex: 0 0 auto;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--teal-bright) 38%, var(--line));
+  border-radius: 13px;
   color: var(--teal-bright);
-  background: var(--teal-soft);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--teal-soft) 82%, transparent), color-mix(in srgb, var(--card) 72%, transparent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 24px -16px rgba(0, 0, 0, 0.8);
+}
+
+.course-dialog.is-complete .course-mark {
+  color: var(--amber);
+  border-color: color-mix(in srgb, var(--amber) 44%, var(--line));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--amber-soft) 84%, transparent), color-mix(in srgb, var(--card) 72%, transparent));
 }
 
 .course-eyebrow {
+  min-width: 0;
   color: var(--amber);
   font-size: 10px;
   font-weight: 700;
@@ -2395,68 +2490,274 @@ button.chip:hover {
   line-height: 1.4;
 }
 
+.course-close {
+  flex: 0 0 auto;
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+}
+
+.course-hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  margin-top: 4px;
+}
+
+.course-hero-copy {
+  min-width: 0;
+}
+
 .course-title {
-  margin: 22px 0 0;
-  max-width: 520px;
+  margin: 15px 0 0;
+  max-width: 540px;
   color: var(--ink);
   font-family: var(--cond);
-  font-size: clamp(25px, 5vw, 36px);
+  font-size: clamp(26px, 3.5vw, 37px);
   font-weight: 700;
-  letter-spacing: 0.015em;
-  line-height: 1.06;
+  letter-spacing: 0.012em;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
 .course-lead {
   margin: 12px 0 0;
+  max-width: 540px;
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: 13.6px;
   line-height: 1.55;
+}
+
+.course-orbit {
+  position: relative;
+  flex: 0 0 auto;
+  width: 122px;
+  height: 122px;
+  display: grid;
+  place-items: center;
+}
+
+.course-orbit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--amber) 48%, transparent);
+}
+
+.course-orbit::after {
+  content: '';
+  position: absolute;
+  inset: 19px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--teal-bright) 34%, transparent);
+  background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--teal-bright) 26%, transparent), transparent 68%);
+}
+
+.course-orbit-ring {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: color-mix(in srgb, var(--amber) 78%, transparent);
+  border-right-color: color-mix(in srgb, var(--teal-bright) 58%, transparent);
+  transform: rotate(-28deg);
+  opacity: 0.9;
+}
+
+.course-orbit-core {
+  position: relative;
+  z-index: 1;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  color: #fff;
+  background: linear-gradient(140deg, var(--teal), var(--teal-bright));
+  box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--teal-bright) 70%, transparent), 0 1px 0 rgba(255, 255, 255, 0.24) inset;
+}
+
+.course-dialog.is-complete .course-orbit-core {
+  color: #231605;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--amber) 72%, var(--teal)), var(--amber));
+  box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--amber) 70%, transparent), 0 1px 0 rgba(255, 255, 255, 0.3) inset;
+}
+
+.course-orbit-dot {
+  position: absolute;
+  z-index: 2;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--card) 78%, transparent), 0 0 12px color-mix(in srgb, var(--amber) 55%, transparent);
+}
+
+.course-orbit-dot.d1 {
+  top: 4px;
+  left: 50%;
+  margin-left: -4.5px;
+}
+
+.course-orbit-dot.d2 {
+  right: 4px;
+  top: 50%;
+  margin-top: -4.5px;
+  background: var(--teal-bright);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--card) 78%, transparent), 0 0 12px color-mix(in srgb, var(--teal-bright) 55%, transparent);
+}
+
+.course-orbit-dot.d3 {
+  bottom: 4px;
+  left: 50%;
+  margin-left: -4.5px;
+}
+
+.course-orbit-dot.d4 {
+  left: 4px;
+  top: 50%;
+  margin-top: -4.5px;
+  background: var(--teal-bright);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--card) 78%, transparent), 0 0 12px color-mix(in srgb, var(--teal-bright) 55%, transparent);
+}
+
+.course-steps-block {
+  padding: 20px 28px 0;
+}
+
+.course-steps-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.course-steps-title {
+  color: var(--muted);
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.course-steps-count {
+  color: var(--faint);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
 }
 
 .course-steps {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 9px;
-  margin: 22px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.course-steps.is-three {
+  grid-template-columns: 1fr;
+}
+
 .course-steps li {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  align-items: start;
+  display: flex;
+  align-items: flex-start;
   gap: 10px;
   padding: 11px 12px;
-  border: 1px solid var(--line-soft);
-  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+  border-radius: 13px;
   color: var(--ink-2);
-  background: var(--inset);
-  font-size: 13px;
+  background: color-mix(in srgb, var(--inset) 78%, transparent);
+  font-size: 12.6px;
   line-height: 1.45;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
 }
 
 .course-step-number {
-  padding-top: 1px;
+  flex: 0 0 auto;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--teal-bright) 38%, transparent);
+  border-radius: 8px;
   color: var(--teal-bright);
-  font-size: 11px;
+  background: color-mix(in srgb, var(--teal-bright) 13%, transparent);
+  font-size: 9.5px;
   font-weight: 700;
+  line-height: 1;
+}
+
+.course-steps li:nth-child(even) .course-step-number {
+  border-color: color-mix(in srgb, var(--amber) 42%, transparent);
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 13%, transparent);
+}
+
+.course-step-text {
+  min-width: 0;
+  padding-top: 2px;
 }
 
 .course-outcome {
-  margin: 15px 0 0;
-  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 28px 0;
+  padding: 11px 14px 11px 12px;
+  border: 1px solid color-mix(in srgb, var(--amber) 30%, transparent);
   border-left: 3px solid var(--amber);
-  border-radius: 0 10px 10px 0;
+  border-radius: 4px 12px 12px 4px;
   color: var(--ink);
-  background: var(--amber-soft);
-  font-size: 12.5px;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--amber-soft) 82%, transparent), color-mix(in srgb, var(--amber-soft) 34%, transparent));
+  font-size: 12.4px;
   line-height: 1.5;
+}
+
+.course-outcome svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--amber);
 }
 
 .course-actions {
   display: flex;
-  justify-content: flex-end;
-  margin-top: 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 15px 28px 22px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+}
+
+.course-meta {
+  color: var(--faint);
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.app .course-dialog .course-action.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid color-mix(in srgb, var(--amber) 76%, #fff);
+  border-radius: 11px;
+  color: #231605;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--amber) 86%, #fff), var(--amber));
+  box-shadow: 0 14px 28px -15px color-mix(in srgb, var(--amber) 72%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  font-size: 12.8px;
+  font-weight: 700;
+}
+
+.app .course-dialog .course-action.btn-primary:hover {
+  filter: brightness(1.06);
 }
 
 .finish-path-btn {
@@ -2471,22 +2772,76 @@ button.chip:hover {
   white-space: nowrap;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 620px) {
   .course-modal-layer {
-    padding: 12px;
+    padding: 10px;
   }
 
   .course-dialog {
-    padding: 20px 17px;
-    border-radius: 18px;
+    border-radius: 20px;
+  }
+
+  .course-hero {
+    padding: 20px 18px 0;
+  }
+
+  .course-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
   }
 
   .course-eyebrow {
     font-size: 8.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .course-hero-body {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .course-orbit {
+    display: none;
   }
 
   .course-title {
-    margin-top: 17px;
+    margin-top: 14px;
+    font-size: clamp(24px, 7vw, 31px);
+  }
+
+  .course-lead {
+    font-size: 13px;
+  }
+
+  .course-steps-block {
+    padding: 16px 18px 0;
+  }
+
+  .course-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .course-outcome {
+    margin: 12px 18px 0;
+    font-size: 12px;
+  }
+
+  .course-actions {
+    margin-top: 14px;
+    padding: 13px 18px 18px;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .course-meta {
+    text-align: center;
+  }
+
+  .app .course-dialog .course-action.btn-primary {
+    width: 100%;
+    padding: 11px 14px;
   }
 }
 
@@ -2695,28 +3050,35 @@ button.chip:hover {
     gap: 10px;
   }
 
-  .brand {
-    padding-left: 0;
-  }
-
   .brand-mark {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
   }
 
   .brand-mark svg {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-kicker {
+    margin-bottom: 3px;
+    font-size: 7.5px;
   }
 
   .brand-title {
-    font-size: 25px;
+    font-size: 24px;
   }
 
   .brand-sub {
-    font-size: 10px;
-    letter-spacing: 0.13em;
+    gap: 6px;
     margin-top: 4px;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .brand-sub span {
+    gap: 6px;
   }
 
   .stats-card {
@@ -2799,20 +3161,49 @@ button.chip:hover {
 
   .brand {
     gap: 10px;
+    padding-left: 0;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .brand-mark::after {
+    left: 7px;
+    right: 7px;
+  }
+
+  .brand-mark svg {
+    width: 33px;
+    height: 33px;
+  }
+
+  .brand-kicker {
+    gap: 5px;
+    margin-bottom: 3px;
+    font-size: 7px;
+    letter-spacing: 0.16em;
+  }
+
+  .brand-kicker-rule {
+    width: 10px;
   }
 
   .brand-title {
-    font-size: 22px;
+    font-size: 20px;
   }
 
   .brand-sub {
-    gap: 6px;
-    font-size: 9px;
-    letter-spacing: 0.1em;
+    gap: 5px;
+    margin-top: 4px;
+    font-size: 8px;
+    letter-spacing: 0.11em;
   }
 
   .brand-sub span {
-    gap: 6px;
+    gap: 5px;
   }
 
   .stats-card {
@@ -3528,5 +3919,79 @@ button.chip:hover {
 
   .app .info-card .tabs::after {
     margin-left: 6px;
+  }
+}
+
+/* ==========================================================================
+   Scene labels: protruding edge tab to show / hide callouts
+   ========================================================================== */
+.labels-tab {
+  position: absolute;
+  top: 20px;
+  right: -12px;
+  z-index: 10;
+  width: 25px;
+  min-height: 98px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.labels-tab:hover {
+  transform: translateX(2px);
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--teal-bright) 52%, var(--line));
+}
+
+.labels-tab.is-on {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--amber) 62%, var(--line));
+  background: color-mix(in srgb, var(--card) 97%, transparent);
+}
+
+.labels-tab.is-on svg {
+  color: var(--amber);
+}
+
+.labels-tab:not(.is-on) svg {
+  color: var(--muted);
+}
+
+.labels-tab-text {
+  writing-mode: vertical-rl;
+  font-family: var(--cond);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.labels-tab:focus-visible {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .labels-tab {
+    top: 14px;
+    right: -10px;
+    width: 24px;
+    min-height: 88px;
+    gap: 6px;
+    padding: 9px 0 10px;
   }
 }

@@ -393,6 +393,7 @@ export default function App() {
             if (courseModal === 'complete') goChapter('intro');
             setCourseModal(null);
           }}
+          onClose={() => setCourseModal(null)}
         />
       )}
     </div>

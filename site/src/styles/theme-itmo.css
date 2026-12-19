@@ -92,15 +92,6 @@
   color: #f6f7f8;
 }
 
-.app[data-theme='itmo'] .brand-dot {
-  background: var(--teal);
-  box-shadow: 0 0 12px rgba(151, 62, 241, 0.5);
-}
-
-.app[data-theme='itmo'] .brand-mark {
-  filter: drop-shadow(0 5px 12px rgba(151, 62, 241, 0.25));
-}
-
 .app[data-theme='itmo'] .card,
 .app[data-theme='itmo'] .stats-card,
 .app[data-theme='itmo'] .drawer,
@@ -425,26 +416,21 @@
   );
 }
 
-/* Keep the existing drone mark and tune its palette to ITMO blue, purple, yellow. */
+/* ITMO brand tile: instrument-style plate with blue glow and an amber accent rule. */
 .app[data-theme='itmo'] .brand-mark {
-  filter: drop-shadow(0 5px 13px rgba(45, 98, 199, 0.28));
+  filter: none;
+  border-color: rgba(121, 168, 255, 0.46);
+  background:
+    radial-gradient(120% 120% at 26% 14%, rgba(121, 168, 255, 0.3), transparent 58%),
+    linear-gradient(155deg, #1d335c, #0a1120 76%);
+  box-shadow:
+    0 12px 26px -14px rgba(58, 112, 255, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.16) inset,
+    0 0 0 1px rgba(5, 7, 13, 0.55);
 }
 
-.app[data-theme='itmo'] .brand-sub .brand-phrase-1 {
-  color: #9dc0ff;
-}
-
-.app[data-theme='itmo'] .brand-sub .brand-phrase-2 {
-  color: #c99cff;
-}
-
-.app[data-theme='itmo'] .brand-sub .brand-phrase-3 {
-  color: #ffca60;
-}
-
-.app[data-theme='itmo'] .brand-dot {
-  background: #ffba33;
-  box-shadow: 0 0 8px rgba(255, 186, 51, 0.38);
+.app[data-theme='itmo'] .brand-mark::after {
+  background: linear-gradient(90deg, rgba(255, 186, 51, 0), #ffba33 32%, #ffba33 68%, rgba(255, 186, 51, 0));
 }
 
 /* The chapter rail had teal status and arrow colors from its earlier theme. */
@@ -530,31 +516,79 @@
   box-shadow: 0 0 13px rgba(255, 186, 51, 0.17), 0 1px 0 rgba(255, 255, 255, 0.15) inset;
 }
 
-/* Brighter brand lockup, with the three course ideas highlighted separately. */
+/* Brand lockup: kicker, two-tone wordmark and colour-coded micro dots for the three themes. */
+.app[data-theme='itmo'] .brand-kicker {
+  color: #93b6ff;
+}
+
+.app[data-theme='itmo'] .brand-kicker-rule {
+  background: linear-gradient(90deg, #ffba33, rgba(255, 186, 51, 0.12));
+}
+
 .app[data-theme='itmo'] .brand-title {
-  color: #fff;
-  text-shadow: 0 2px 18px rgba(104, 151, 255, 0.3);
-  letter-spacing: 0.035em;
+  color: #f8faff;
+  text-shadow: 0 2px 22px rgba(104, 151, 255, 0.26);
+}
+
+.app[data-theme='itmo'] .brand-title-accent {
+  background: linear-gradient(100deg, #6ea1ff 0%, #a9c7ff 55%, #d8e6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .app[data-theme='itmo'] .brand-sub {
-  gap: 10px;
+  gap: 7px;
+  color: #9ba8bd;
   font-family: var(--cond);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
 }
 
-.app[data-theme='itmo'] .brand-sub .brand-phrase-1 {
-  color: #a9c7ff;
+.app[data-theme='itmo'] .brand-sub .brand-phrase-1 .brand-dot {
+  background: #79a8ff;
+  box-shadow: 0 0 8px rgba(121, 168, 255, 0.5);
 }
 
-.app[data-theme='itmo'] .brand-sub .brand-phrase-2 {
-  color: #d3a9ff;
+.app[data-theme='itmo'] .brand-sub .brand-phrase-2 .brand-dot {
+  background: #c99cff;
+  box-shadow: 0 0 8px rgba(201, 156, 255, 0.45);
 }
 
-.app[data-theme='itmo'] .brand-sub .brand-phrase-3 {
-  color: #ffd166;
+.app[data-theme='itmo'] .brand-sub .brand-phrase-3 .brand-dot {
+  background: #ffba33;
+  box-shadow: 0 0 8px rgba(255, 186, 51, 0.42);
+}
+
+@media (max-width: 1080px) {
+  .app[data-theme='itmo'] .brand-sub {
+    gap: 6px;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .app[data-theme='itmo'] .brand-kicker {
+    font-size: 7.5px;
+  }
+}
+
+@media (max-width: 640px) {
+  .app[data-theme='itmo'] .brand-sub {
+    gap: 5px;
+    font-size: 8px;
+    letter-spacing: 0.11em;
+  }
+
+  .app[data-theme='itmo'] .brand-sub span {
+    gap: 5px;
+  }
+
+  .app[data-theme='itmo'] .brand-kicker {
+    gap: 5px;
+    font-size: 7px;
+    letter-spacing: 0.16em;
+  }
 }
 
 /* Power path infographic: arrows live in the diagram, while the lesson copy stays conversational. */
@@ -653,16 +687,6 @@
 }
 
 @media (max-width: 470px) {
-  .app[data-theme='itmo'] .brand-sub {
-    gap: 5px;
-    font-size: 10px;
-    letter-spacing: 0.075em;
-  }
-
-  .app[data-theme='itmo'] .brand-sub span {
-    gap: 5px;
-  }
-
   .app[data-theme='itmo'] .power-path-stages {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;

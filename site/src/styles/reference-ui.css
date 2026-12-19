@@ -136,27 +136,55 @@ body {
 }
 
 .brand {
-  gap: 15px;
+  gap: 14px;
 }
 
 .brand-mark {
-  filter: drop-shadow(0 6px 12px rgba(9, 7, 3, 0.55));
+  border-color: rgba(226, 198, 146, 0.34);
+  background:
+    radial-gradient(120% 120% at 26% 14%, rgba(224, 167, 68, 0.22), transparent 58%),
+    linear-gradient(155deg, #2b1e0c, #100b04 76%);
+  box-shadow:
+    0 12px 26px -14px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 238, 199, 0.13) inset,
+    0 0 0 1px rgba(8, 5, 2, 0.6);
+}
+
+.brand-mark::after {
+  background: linear-gradient(90deg, rgba(66, 222, 215, 0), #42ded7 32%, #42ded7 68%, rgba(66, 222, 215, 0));
+}
+
+.brand-mark svg {
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.55));
+}
+
+.brand-kicker {
+  color: #c9b48c;
+}
+
+.brand-kicker-rule {
+  background: linear-gradient(90deg, #42ded7, rgba(66, 222, 215, 0.12));
 }
 
 .brand-title {
-  color: #ebdfc2;
-  font-size: clamp(27px, 2.15vw, 36px);
-  letter-spacing: 0.075em;
+  color: #f0e6cf;
+}
+
+.brand-title-accent {
+  color: #e0a744;
+  background: linear-gradient(100deg, #e0a744 0%, #ffd27a 60%, #ffe9b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .brand-sub {
   color: #b9aa8a;
-  letter-spacing: 0.19em;
 }
 
 .brand-dot {
   background: var(--teal);
-  box-shadow: 0 0 9px rgba(43, 210, 208, 0.45);
+  box-shadow: 0 0 8px rgba(43, 210, 208, 0.45);
 }
 
 .card {
@@ -688,6 +716,8 @@ button.chip:hover {
 
 @media (max-width: 1080px) {
   .sidebar {
+    position: fixed;
+    z-index: 30;
     background: rgba(31, 22, 8, 0.98);
     border-top-color: rgba(214, 189, 142, 0.25);
   }
@@ -698,10 +728,6 @@ button.chip:hover {
 }
 
 @media (max-width: 600px) {
-  .brand-title {
-    font-size: 22px;
-  }
-
   .brand-sub {
     letter-spacing: 0.1em;
   }

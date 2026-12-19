@@ -72,8 +72,9 @@ export function chapterSceneParts(chapter: Chapter): PartId[] {
 
 const clamp = (v: number, a: number, b: number) => Math.min(Math.max(v, a), Math.max(a, b));
 
-const CALLOUT_MARGIN = 10;
-const CALLOUT_GAP = 6;
+const CALLOUT_MARGIN = 16;
+const CALLOUT_GAP = 8;
+const CALLOUT_OBSTACLE_PAD = 16;
 interface CalloutBox {
   id: PartId;
   el: HTMLButtonElement;
@@ -477,16 +478,16 @@ export function Stage(props: Props) {
       const obstacles: LayoutObstacle[] = [];
       const host = overlay.parentElement;
       if (host) {
-        for (const sel of ['.stage-status', '.viewbar'] as const) {
+        for (const sel of ['.stage-status', '.viewbar', '.stage-hint'] as const) {
           const node = host.querySelector(sel) as HTMLElement | null;
           if (!node) continue;
           const r = node.getBoundingClientRect();
           if (r.width < 2 || r.height < 2) continue;
           obstacles.push({
-            left: r.left - overlayRect.left - CALLOUT_GAP,
-            top: r.top - overlayRect.top - CALLOUT_GAP,
-            right: r.right - overlayRect.left + CALLOUT_GAP,
-            bottom: r.bottom - overlayRect.top + CALLOUT_GAP,
+            left: r.left - overlayRect.left - CALLOUT_OBSTACLE_PAD,
+            top: r.top - overlayRect.top - CALLOUT_OBSTACLE_PAD,
+            right: r.right - overlayRect.left + CALLOUT_OBSTACLE_PAD,
+            bottom: r.bottom - overlayRect.top + CALLOUT_OBSTACLE_PAD,
           });
         }
       }
@@ -744,6 +745,21 @@ export function Stage(props: Props) {
           );
         })}
       </div>
+
+      {/* quick edge tab: show / hide scene labels */}
+      {!routeMode && (
+        <button
+          type="button"
+          className={`labels-tab ${labels ? 'is-on' : ''}`}
+          aria-pressed={labels}
+          aria-label={t.labelsTab}
+          title={labels ? t.labelsHide : t.labelsShow}
+          onClick={onToggleLabels}
+        >
+          <Icon name={labels ? 'eye' : 'eyeOff'} size={15} />
+          <span className="labels-tab-text" aria-hidden="true">{t.labelsTab}</span>
+        </button>
+      )}
 
       {/* view toolbar */}
       {!routeMode && (
