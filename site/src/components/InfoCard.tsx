@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import { PARTS } from '../data/parts';
 import type { Chapter, Lang, Part, PartId, Spec } from '../data/types';
 import { UI } from '../data/ui';
@@ -55,6 +56,10 @@ export function InfoCard(props: Props) {
   const t = UI[lang];
   const [tab, setTab] = useState('overview');
   const bodyRef = useRef<HTMLDivElement>(null);
+  const hoverDirRef = useRef(0);
+  const hoverSpeedRef = useRef(0);
+  const hoverRafRef = useRef(0);
+  const hoverLastTsRef = useRef(0);
   const [fade, setFade] = useState({ top: false, bottom: false });
   const ch = chapter.text[lang];
 
@@ -68,14 +73,14 @@ export function InfoCard(props: Props) {
 
   const tabs = part
     ? [
-        { id: 'overview', label: t.tabPartFunction },
-        { id: 'connections', label: t.tabPartSystem },
-        { id: 'details', label: t.tabPartPractice },
+        { id: 'overview', label: t.tabPartFunction, icon: 'info' },
+        { id: 'connections', label: t.tabPartSystem, icon: 'flow' },
+        { id: 'details', label: t.tabPartPractice, icon: 'book' },
       ]
     : [
-        { id: 'overview', label: t.tabOverview },
-        { id: 'points', label: t.tabPoints },
-        { id: 'facts', label: t.tabFacts },
+        { id: 'overview', label: t.tabOverview, icon: 'compass' },
+        { id: 'points', label: t.tabPoints, icon: 'flow' },
+        { id: 'facts', label: t.tabFacts, icon: 'info' },
       ];
 
   const activeTab = tabs.some((x) => x.id === tab) ? tab : 'overview';
@@ -91,12 +96,78 @@ export function InfoCard(props: Props) {
         facts: { step: '03', title: t.tabFacts, hint: t.chapterFactsHint },
       } as Record<string, { step: string; title: string; hint: string }>)[activeTab];
 
+  // Hover-scroll (same idea as the lessons strip): rest the pointer near the
+  // bottom edge to read downward, near the top edge to go back. Touch devices
+  // keep native swipe scrolling; wheel and keyboard scrolling stay untouched.
+  const stepHoverScroll = (ts: number) => {
+    const el = bodyRef.current;
+    const dir = hoverDirRef.current;
+    if (!el || !dir) {
+      hoverRafRef.current = 0;
+      return;
+    }
+    const dt = Math.min(ts - hoverLastTsRef.current, 40);
+    hoverLastTsRef.current = ts;
+    const max = el.scrollHeight - el.clientHeight;
+    const next = Math.min(max, Math.max(0, el.scrollTop + dir * hoverSpeedRef.current * dt));
+    el.scrollTop = next;
+    if ((dir > 0 && next < max - 0.5) || (dir < 0 && next > 0.5)) {
+      hoverRafRef.current = requestAnimationFrame(stepHoverScroll);
+    } else {
+      hoverRafRef.current = 0;
+      hoverDirRef.current = 0;
+      hoverSpeedRef.current = 0;
+    }
+  };
+
+  const updateHoverScroll = (dir: number, speed: number) => {
+    if (!dir) {
+      hoverDirRef.current = 0;
+      hoverSpeedRef.current = 0;
+      cancelAnimationFrame(hoverRafRef.current);
+      hoverRafRef.current = 0;
+      return;
+    }
+    hoverDirRef.current = dir;
+    hoverSpeedRef.current = speed;
+    if (!hoverRafRef.current) {
+      hoverLastTsRef.current = performance.now();
+      hoverRafRef.current = requestAnimationFrame(stepHoverScroll);
+    }
+  };
+
+  const onBodyPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
+    const el = bodyRef.current;
+    if (!el) return;
+    const max = el.scrollHeight - el.clientHeight;
+    if (max <= 2) {
+      updateHoverScroll(0, 0);
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    const y = e.clientY - rect.top;
+    const zone = Math.min(64, rect.height * 0.18);
+    if (y >= rect.height - zone && el.scrollTop < max - 0.5) {
+      const depth = Math.min(1, (y - (rect.height - zone)) / zone);
+      updateHoverScroll(1, 0.12 + Math.pow(depth, 1.5) * 0.6);
+    } else if (y <= zone && el.scrollTop > 0.5) {
+      const depth = Math.min(1, (zone - y) / zone);
+      updateHoverScroll(-1, 0.12 + Math.pow(depth, 1.5) * 0.6);
+    } else {
+      updateHoverScroll(0, 0);
+    }
+  };
+
+  useEffect(() => () => cancelAnimationFrame(hoverRafRef.current), []);
+
   // Reset the reading position when the content changes and track whether the
   // text overflows above/below so the fade masks only appear where content continues.
   useLayoutEffect(() => {
     const el = bodyRef.current;
     if (!el) return;
     el.scrollTop = 0;
+    updateHoverScroll(0, 0);
     updateFade();
   }, [activeTab, lang, part?.id, chapter.id, updateFade]);
 
@@ -129,20 +200,42 @@ export function InfoCard(props: Props) {
   return (
     <section className="card info-card" aria-label={part ? pt!.nameFull : ch.title}>
       <div className="tabs" role="tablist">
-        {tabs.map((tb) => (
-          <button
-            key={tb.id}
-            role="tab"
-            aria-selected={activeTab === tb.id}
-            className={activeTab === tb.id ? 'is-active' : ''}
-            onClick={() => setTab(tb.id)}
-          >
-            {tb.label}
-          </button>
-        ))}
+        {tabs.map((tb) => {
+          const active = activeTab === tb.id;
+          return (
+            <button
+              key={tb.id}
+              id={`info-tab-${tb.id}`}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              aria-controls="info-panel"
+              className={active ? 'is-active' : ''}
+              onClick={() => setTab(tb.id)}
+            >
+              <span className="tab-favicon" aria-hidden="true">
+                <Icon name={tb.icon} size={11} />
+              </span>
+              <span className="tab-label">{tb.label}</span>
+            </button>
+          );
+        })}
       </div>
 
-      <div className={bodyCls} role="tabpanel" ref={bodyRef} onScroll={updateFade}>
+      <div
+        className={bodyCls}
+        id="info-panel"
+        role="tabpanel"
+        aria-labelledby={`info-tab-${activeTab}`}
+        ref={bodyRef}
+        tabIndex={0}
+        onScroll={updateFade}
+        onPointerMove={onBodyPointerMove}
+        onPointerLeave={() => updateHoverScroll(0, 0)}
+        onPointerCancel={() => updateHoverScroll(0, 0)}
+        onPointerDown={() => updateHoverScroll(0, 0)}
+        onWheel={() => updateHoverScroll(0, 0)}
+      >
         {part && pt ? (
           <>
             <div className="kicker-row">

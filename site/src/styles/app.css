@@ -3329,3 +3329,204 @@ button.chip:hover {
     mask-image: none;
   }
 }
+
+/* ==========================================================================
+   Right panel — browser-like tab strip, hidden scrollbar & hover scrolling
+   ========================================================================== */
+.app .rail,
+.app .info-card .info-body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.app .rail::-webkit-scrollbar,
+.app .info-card .info-body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.app .info-card .info-body {
+  scrollbar-gutter: auto;
+  outline: none;
+}
+
+.app .info-card .info-body:focus-visible {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+.app .info-card {
+  --browser-surface: #251909;
+  --browser-strip: #1a1106;
+  --browser-tab: #231608;
+  --browser-tab-deep: #1c1207;
+  --browser-tab-hover: #33230e;
+  --browser-border: rgba(214, 189, 142, 0.28);
+  --browser-border-soft: rgba(214, 189, 142, 0.15);
+  --browser-accent-1: #4fe0d9;
+  --browser-accent-2: #efb655;
+  --browser-accent-3: #e48c6f;
+}
+
+.app[data-theme='itmo'] .info-card {
+  --browser-surface: #151e2f;
+  --browser-strip: #0e1523;
+  --browser-tab: #131c2d;
+  --browser-tab-deep: #0f1726;
+  --browser-tab-hover: #1f2d46;
+  --browser-border: rgba(154, 177, 216, 0.28);
+  --browser-border-soft: rgba(154, 177, 216, 0.14);
+  --browser-accent-1: #79a8ff;
+  --browser-accent-2: #b67af8;
+  --browser-accent-3: #ffba33;
+}
+
+.app .workspace .info-card {
+  background: var(--browser-surface);
+}
+
+.app[data-theme='itmo'] .workspace .info-card {
+  background: var(--browser-surface);
+}
+
+.app .info-card .tabs {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 7px 12px 0 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 62%), var(--browser-strip);
+  border-bottom: 1px solid var(--browser-border-soft);
+}
+
+.app .info-card .tabs::after {
+  content: '';
+  flex: 1 1 24px;
+  min-width: 0;
+  height: 6px;
+  align-self: center;
+  margin: 0 2px 1px 10px;
+  background-image:
+    radial-gradient(circle at center, var(--browser-accent-3) 0 2.1px, transparent 2.4px),
+    radial-gradient(circle at center, var(--browser-accent-2) 0 2.1px, transparent 2.4px),
+    radial-gradient(circle at center, var(--browser-accent-1) 0 2.1px, transparent 2.4px);
+  background-size: 6px 6px;
+  background-position: right 12px center, right 6px center, right 0 center;
+  background-repeat: no-repeat;
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.app .info-card .tabs button {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  margin-bottom: -1px;
+  padding: 6px 10px 7px;
+  border: 1px solid var(--browser-border-soft);
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, var(--browser-tab), var(--browser-tab-deep));
+  color: var(--muted);
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.app .info-card .tabs button + button {
+  margin-left: -1px;
+}
+
+.app .info-card .tabs button:nth-child(1) {
+  --tab-accent: var(--browser-accent-1);
+}
+
+.app .info-card .tabs button:nth-child(2) {
+  --tab-accent: var(--browser-accent-2);
+}
+
+.app .info-card .tabs button:nth-child(3) {
+  --tab-accent: var(--browser-accent-3);
+}
+
+.app .info-card .tabs button:hover {
+  z-index: 2;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--browser-tab-hover), var(--browser-tab));
+}
+
+.app .info-card .tabs button.is-active {
+  z-index: 3;
+  color: var(--ink);
+  background: var(--browser-surface);
+  border-color: var(--browser-border);
+  border-bottom-color: var(--browser-surface);
+  box-shadow: inset 0 2px 0 var(--tab-accent), 0 -8px 16px -14px rgba(0, 0, 0, 0.75);
+}
+
+.app .info-card .tabs .tab-favicon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--tab-accent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  opacity: 0.78;
+  transition: background 0.15s, color 0.15s, opacity 0.15s, box-shadow 0.15s;
+}
+
+.app .info-card .tabs button:hover .tab-favicon,
+.app .info-card .tabs button.is-active .tab-favicon {
+  opacity: 1;
+}
+
+.app .info-card .tabs button.is-active .tab-favicon {
+  background: var(--tab-accent);
+  color: var(--browser-strip);
+  box-shadow: 0 0 12px -3px var(--tab-accent);
+}
+
+.app .info-card .tabs .tab-label {
+  display: inline-block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 430px) {
+  .app .info-card .tabs {
+    padding-left: 8px;
+    padding-right: 9px;
+  }
+
+  .app .info-card .tabs button {
+    gap: 5px;
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 10.5px;
+    letter-spacing: 0.045em;
+  }
+
+  .app .info-card .tabs::after {
+    margin-left: 6px;
+  }
+}
