@@ -1,0 +1,11 @@
+{
+  "name": "drone-anatomy",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "npm --prefix site run dev",
+    "build": "npm --prefix site run build -- --base=/drone-anatomy/",
+    "preview": "npm --prefix site run preview -- --base=/drone-anatomy/",
+    "typecheck": "npm --prefix site run typecheck"
+  }
+}

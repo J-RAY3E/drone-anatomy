@@ -37,19 +37,26 @@
 
 Нужен Node.js 20+.
 
+Из корня проекта (исходники и `package.json` сайта лежат в `site/`):
+
 ```bash
-npm --prefix site install          # зависимости
-npm --prefix site run dev          # разработка, http://localhost:5173
-npm --prefix site run build        # статическая сборка в site/dist/
-npm --prefix site run preview      # локальный просмотр сборки
-npm --prefix site run typecheck    # проверка TypeScript
+npm --prefix site install   # зависимости, один раз
+npm run dev                 # разработка, http://localhost:5173
+npm run build               # статическая сборка в site/dist/ с base /drone-anatomy/
+npm run preview             # локальный просмотр сборки
+npm run typecheck           # проверка TypeScript
 ```
 
-Для GitHub Pages сборка делается с базовым путём:
+Эквивалентные команды напрямую в `site/`:
 
 ```bash
+npm --prefix site run dev
 npm --prefix site run build -- --base=/drone-anatomy/
+npm --prefix site run preview
+npm --prefix site run typecheck
 ```
+
+Короткие команды из корня — обёртки над `site/package.json`.
 
 Содержимое `site/dist/` и пустой файл `.nojekyll` публикуются в ветку `gh-pages`. Сайт статический, бэкенда нет.
 
@@ -60,6 +67,7 @@ npm --prefix site run build -- --base=/drone-anatomy/
 ```text
 proyect-drones/
 ├── README.md
+├── package.json
 ├── tb_dz_2026-2027.pdf
 ├── docs/
 │   ├── INFORME.md

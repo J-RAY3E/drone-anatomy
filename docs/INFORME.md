@@ -334,6 +334,7 @@ npm --prefix site run typecheck
 ```text
 proyect-drones/
 ├── README.md
+├── package.json
 ├── tb_dz_2026-2027.pdf
 ├── docs/
 │   ├── INFORME.md
