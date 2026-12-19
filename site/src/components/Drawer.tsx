@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import type { Chapter, Lang, Part, PartId } from '../data/types';
+import type { Chapter, Lang, Part, PartId, Theme } from '../data/types';
 import { UI } from '../data/ui';
 import type { DrawerKind } from './Sidebar';
 import { Icon } from './Icon';
@@ -14,12 +14,14 @@ interface Props {
   selectedPart: PartId | null;
   labels: boolean;
   reduceMotion: boolean;
+  theme: Theme;
   onClose: () => void;
   onSelectChapter: (id: string) => void;
   onSelectPart: (id: PartId) => void;
   onLang: (l: Lang) => void;
   onLabels: (v: boolean) => void;
   onReduceMotion: (v: boolean) => void;
+  onTheme: (theme: Theme) => void;
   onResetProgress: () => void;
   onOpenSources: () => void;
 }
@@ -48,7 +50,7 @@ function Toggle({
 }
 
 export function Drawer(props: Props) {
-  const { kind, lang, chapters, activeChapter, parts, explored, selectedPart, labels, reduceMotion } = props;
+  const { kind, lang, chapters, activeChapter, parts, explored, selectedPart, labels, reduceMotion, theme } = props;
   const t = UI[lang];
   const ref = useRef<HTMLDivElement>(null);
   const [resetDone, setResetDone] = useState(false);
@@ -160,13 +162,26 @@ export function Drawer(props: Props) {
     content = (
       <div className="settings">
         <div className="set-group">
+          <span className="kicker-sm">{t.setTheme}</span>
+          <div className="seg">
+            <button type="button" className={theme === 'itmo' ? 'is-active' : ''} aria-pressed={theme === 'itmo'} onClick={() => props.onTheme('itmo')}>
+              {t.themeItmo}
+            </button>
+            <button type="button" className={theme === 'coffee' ? 'is-active' : ''} aria-pressed={theme === 'coffee'} onClick={() => props.onTheme('coffee')}>
+              {t.themeCoffee}
+            </button>
+          </div>
+          <p className="set-small">{t.themeItmoHint}</p>
+        </div>
+
+        <div className="set-group">
           <span className="kicker-sm">{t.setLanguage}</span>
           <div className="seg">
             <button type="button" className={lang === 'ru' ? 'is-active' : ''} onClick={() => props.onLang('ru')}>
               Русский
             </button>
-            <button type="button" className={lang === 'es' ? 'is-active' : ''} onClick={() => props.onLang('es')}>
-              Español
+            <button type="button" className={lang === 'en' ? 'is-active' : ''} onClick={() => props.onLang('en')}>
+              English
             </button>
           </div>
         </div>

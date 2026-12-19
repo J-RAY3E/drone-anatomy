@@ -4,6 +4,7 @@ import type { Chapter, Lang, Part, PartId, Spec } from '../data/types';
 import { UI } from '../data/ui';
 import { Icon } from './Icon';
 import { PartGuide } from './PartGuide';
+import { PowerPath } from './PowerPath';
 
 const RELATED: Record<PartId, PartId[]> = {
   frame: ['motor', 'battery', 'payload'],
@@ -67,11 +68,9 @@ export function InfoCard(props: Props) {
 
   const tabs = part
     ? [
-        { id: 'overview', label: t.tabOverview },
-        { id: 'role', label: t.tabRole },
-        { id: 'connections', label: t.tabConnections },
-        { id: 'specs', label: t.tabSpecs },
-        { id: 'guide', label: t.tabGuide },
+        { id: 'overview', label: t.tabPartFunction },
+        { id: 'connections', label: t.tabPartSystem },
+        { id: 'details', label: t.tabPartPractice },
       ]
     : [
         { id: 'overview', label: t.tabOverview },
@@ -80,6 +79,17 @@ export function InfoCard(props: Props) {
       ];
 
   const activeTab = tabs.some((x) => x.id === tab) ? tab : 'overview';
+  const tabContext: { step: string; title: string; hint: string } = part
+    ? ({
+        overview: { step: '01', title: t.tabPartFunction, hint: t.partRoleHint },
+        connections: { step: '02', title: t.tabPartSystem, hint: t.partSystemHint },
+        details: { step: '03', title: t.tabPartPractice, hint: t.partPracticeHint },
+      } as Record<string, { step: string; title: string; hint: string }>)[activeTab]
+    : ({
+        overview: { step: '01', title: t.tabOverview, hint: t.chapterContextHint },
+        points: { step: '02', title: t.tabPoints, hint: t.chapterPrinciplesHint },
+        facts: { step: '03', title: t.tabFacts, hint: t.chapterFactsHint },
+      } as Record<string, { step: string; title: string; hint: string }>)[activeTab];
 
   // Reset the reading position when the content changes and track whether the
   // text overflows above/below so the fade masks only appear where content continues.
@@ -138,14 +148,23 @@ export function InfoCard(props: Props) {
             <div className="kicker-row">
               <span className="kicker">{t.partOf.replace('{n}', String(partIdx + 1))}</span>
               <span className="tag-pill" style={{ color: part.color, borderColor: part.color + '55', background: part.color + '14' }}>
-                {part.tag}
+                {part.tag[lang]}
               </span>
             </div>
             <h2 className="info-title">{pt.nameFull}</h2>
+            <div className="tab-context">
+              <span className="tab-context-step mono">{tabContext.step}</span>
+              <div>
+                <b>{tabContext.title}</b>
+                <p>{tabContext.hint}</p>
+              </div>
+            </div>
 
             {activeTab === 'overview' && (
               <>
                 <p className="lead">{pt.overview}</p>
+                <h3 className="mini-label">{t.labelRole}</h3>
+                <p>{pt.role}</p>
                 <div className="chip-row">
                   {chapter.parts.includes(part.id) && (
                     <span className="chip chip-static">
@@ -163,17 +182,6 @@ export function InfoCard(props: Props) {
                 <div className="hint-line">
                   <Icon name={part.icon} size={15} />
                   <span>{t.hoverHint}</span>
-                </div>
-              </>
-            )}
-
-            {activeTab === 'role' && (
-              <>
-                <h3 className="mini-label">{t.labelRole}</h3>
-                <p>{pt.role}</p>
-                <div className="note-box">
-                  <b>{t.labelNote}</b>
-                  <span>{pt.note}</span>
                 </div>
               </>
             )}
@@ -196,9 +204,16 @@ export function InfoCard(props: Props) {
               </>
             )}
 
-            {activeTab === 'guide' && <PartGuide lang={lang} steps={pt.guide} />}
-
-            {activeTab === 'specs' && <SpecTable specs={pt.specs} />}
+            {activeTab === 'details' && (
+              <>
+                <SpecTable specs={pt.specs} />
+                <div className="note-box">
+                  <b>{t.labelNote}</b>
+                  <span>{pt.note}</span>
+                </div>
+                <PartGuide lang={lang} steps={pt.guide} />
+              </>
+            )}
           </>
         ) : (
           <>
@@ -206,10 +221,18 @@ export function InfoCard(props: Props) {
               <span className="kicker">{ch.kicker}</span>
             </div>
             <h2 className="info-title">{ch.title}</h2>
+            <div className="tab-context">
+              <span className="tab-context-step mono">{tabContext.step}</span>
+              <div>
+                <b>{tabContext.title}</b>
+                <p>{tabContext.hint}</p>
+              </div>
+            </div>
 
             {activeTab === 'overview' && (
               <>
                 <p className="lead">{ch.lead}</p>
+                {chapter.id === 'power' && <PowerPath lang={lang} />}
                 {ch.body.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
@@ -290,14 +313,23 @@ export function InfoCard(props: Props) {
           </>
         ) : (
           <>
-            <button className="btn btn-ghost" onClick={props.onPrevChapter} disabled={chapterIdx === 0}>
-              <Icon name="arrowLeft" size={15} />
-              {t.btnPrevChapter}
+            <button
+              className="icon-btn"
+              onClick={props.onPrevChapter}
+              disabled={chapterIdx === 0}
+              aria-label={t.btnPrevChapter}
+              title={t.btnPrevChapter}
+            >
+              <Icon name="arrowLeft" size={16} />
             </button>
-            <span className="spacer" />
-            <button className="btn btn-primary" onClick={props.onNextChapter}>
-              {isLast ? t.navHome : t.btnNextChapter}
-              <Icon name={isLast ? 'home' : 'arrowRight'} size={15} />
+            <button
+              className={`icon-btn${isLast ? ' finish-path-btn' : ''}`}
+              onClick={props.onNextChapter}
+              aria-label={isLast ? t.btnFinishRoute : t.btnNextChapter}
+              title={isLast ? t.btnFinishRoute : t.btnNextChapter}
+            >
+              {isLast && <span>{t.btnFinishRoute}</span>}
+              <Icon name={isLast ? 'check' : 'arrowRight'} size={16} />
             </button>
           </>
         )}

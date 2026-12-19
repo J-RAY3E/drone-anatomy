@@ -1,15 +1,15 @@
 /* Immersive technical interface: the app sits above a continuous isometric workbench. */
 :root {
   color-scheme: dark;
-  --paper: #46351a;
-  --paper-deep: #34250f;
-  --card: #30220d;
-  --card-2: #39290f;
-  --inset: #38290f;
+  --paper: #33230f;
+  --paper-deep: #25190b;
+  --card: #261a0b;
+  --card-2: #2d1f0d;
+  --inset: #291c0b;
   --ink: #e8d8b4;
-  --ink-2: #c8b995;
-  --muted: #ad9b77;
-  --faint: #857657;
+  --ink-2: #d0c09b;
+  --muted: #b19c74;
+  --faint: #927d57;
   --teal: #2bd2d0;
   --teal-bright: #62f2ed;
   --teal-soft: #153c3d;
@@ -17,25 +17,27 @@
   --amber-deep: #b77b25;
   --amber-soft: #493515;
   --red: #dd6654;
-  --line: #62502e;
-  --line-soft: #4b3a1c;
+  --line: #594426;
+  --line-soft: #443216;
   --shadow: 0 1px 0 rgba(255, 238, 199, 0.07) inset, 0 16px 34px -20px rgba(12, 8, 2, 0.84);
   --radius: 15px;
 }
 
 body {
   color: var(--ink);
-  background-color: #493719;
+  background-color: #33230f;
   background-image:
-    radial-gradient(ellipse at 52% 42%, rgba(235, 195, 120, 0.11), transparent 66%),
-    linear-gradient(180deg, rgba(20, 14, 5, 0.3), transparent 42%, rgba(21, 14, 4, 0.25));
+    radial-gradient(ellipse at 52% 42%, rgba(201, 151, 74, 0.08), transparent 66%),
+    linear-gradient(180deg, rgba(12, 8, 3, 0.38), transparent 42%, rgba(12, 8, 3, 0.34));
   background-attachment: fixed;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
 
 .app {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(180deg, rgba(55, 40, 16, 0.06), rgba(37, 25, 7, 0.12));
+  background: linear-gradient(180deg, rgba(37, 25, 9, 0.12), rgba(20, 13, 5, 0.26));
 }
 
 /* One continuous mesh sits behind every part of the interface. */
@@ -45,10 +47,12 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.92;
+  opacity: 1;
   background-image:
-    repeating-linear-gradient(30deg, transparent 0 76px, rgba(232, 211, 170, 0.32) 76px 77px),
-    repeating-linear-gradient(150deg, transparent 0 76px, rgba(232, 211, 170, 0.32) 76px 77px);
+    repeating-linear-gradient(30deg, transparent 0 37px, rgba(255, 255, 255, 0.24) 37px 38px),
+    repeating-linear-gradient(150deg, transparent 0 37px, rgba(255, 255, 255, 0.24) 37px 38px);
+  -webkit-mask-image: radial-gradient(78% 78% at 50% 46%, #000 18%, rgba(0, 0, 0, 0.55) 58%, transparent 100%);
+  mask-image: radial-gradient(78% 78% at 50% 46%, #000 18%, rgba(0, 0, 0, 0.55) 58%, transparent 100%);
 }
 
 .app::after {
@@ -84,7 +88,7 @@ body {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #77613a transparent;
+  scrollbar-color: #594426 transparent;
 }
 
 .rail::-webkit-scrollbar {
@@ -93,11 +97,11 @@ body {
 
 .rail::-webkit-scrollbar-thumb {
   border-radius: 99px;
-  background: #77613a;
+  background: #594426;
 }
 
 .sidebar {
-  background: linear-gradient(180deg, rgba(45, 31, 10, 0.9), rgba(54, 39, 14, 0.94));
+  background: linear-gradient(180deg, rgba(31, 21, 8, 0.96), rgba(39, 27, 10, 0.97));
   border-right-color: rgba(221, 196, 151, 0.27);
   box-shadow: 7px 0 28px -23px rgba(8, 5, 1, 0.9);
 }
@@ -114,7 +118,7 @@ body {
 }
 
 .side-collapse {
-  background: linear-gradient(145deg, #503b19, #33230c);
+  background: linear-gradient(145deg, #42300f, #291b0a);
   border-color: rgba(226, 191, 125, 0.22);
 }
 
@@ -156,7 +160,7 @@ body {
 }
 
 .card {
-  background: rgba(48, 34, 13, 0.93);
+  background: rgba(37, 26, 10, 0.96);
   border-color: rgba(214, 189, 142, 0.25);
   box-shadow: var(--shadow);
 }
@@ -169,26 +173,34 @@ body {
 .btn-ghost,
 .icon-btn {
   color: var(--ink);
-  background: rgba(58, 42, 16, 0.84);
+  background: rgba(43, 30, 11, 0.92);
   border-color: rgba(214, 189, 142, 0.32);
 }
 
 .btn-ghost:hover:not(:disabled),
-.icon-btn:hover {
-  background: rgba(103, 77, 32, 0.62);
+.icon-btn:hover:not(:disabled) {
+  background: rgba(76, 55, 20, 0.72);
   border-color: rgba(233, 202, 147, 0.58);
+}
+
+.icon-btn:disabled,
+.icon-btn:disabled:hover {
+  opacity: 0.34;
+  cursor: default;
+  background: rgba(43, 30, 11, 0.92);
+  border-color: rgba(214, 189, 142, 0.32);
 }
 
 .stats-card {
   width: min(385px, 39vw);
-  background: rgba(48, 34, 13, 0.9);
+  background: rgba(37, 26, 10, 0.95);
   border-color: rgba(214, 189, 142, 0.26);
   backdrop-filter: blur(8px);
 }
 
 .stats-icon {
   color: #c4dce0;
-  background: rgba(42, 31, 12, 0.85);
+  background: rgba(32, 22, 8, 0.92);
   border-color: rgba(214, 189, 142, 0.25);
 }
 
@@ -249,7 +261,7 @@ body {
 
 .stage-chip {
   color: #e8dfc8;
-  background: rgba(43, 31, 11, 0.9);
+  background: rgba(33, 23, 8, 0.96);
   border-color: rgba(226, 198, 146, 0.34);
 }
 
@@ -267,7 +279,7 @@ body {
 
 .hover-chip {
   color: #e9dfc9;
-  background: rgba(38, 29, 13, 0.94);
+  background: rgba(29, 21, 8, 0.97);
   border: 1px solid rgba(226, 198, 146, 0.35);
 }
 
@@ -286,7 +298,7 @@ body {
 
 .callout {
   color: #e9dfc7;
-  background: rgba(43, 31, 11, 0.96);
+  background: rgba(32, 22, 8, 0.98);
   border-color: rgba(222, 197, 151, 0.42);
   box-shadow: 0 12px 24px -15px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 238, 199, 0.08) inset;
 }
@@ -300,13 +312,13 @@ body {
 }
 
 .callout.is-selected {
-  background: rgba(53, 39, 14, 0.98);
+  background: rgba(42, 30, 10, 0.99);
   border-color: var(--amber);
 }
 
 .viewbar {
   bottom: -10px;
-  background: rgba(43, 31, 11, 0.94);
+  background: rgba(32, 22, 8, 0.97);
   border-color: rgba(222, 197, 151, 0.42);
   box-shadow: 0 15px 30px -17px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 238, 199, 0.08) inset;
 }
@@ -357,11 +369,11 @@ body {
 }
 
 .info-body {
-  scrollbar-color: #77613a transparent;
+  scrollbar-color: #594426 transparent;
 }
 
 .info-body::-webkit-scrollbar-thumb {
-  background: #77613a;
+  background: #594426;
 }
 
 .info-title,
@@ -481,13 +493,13 @@ button.chip:hover {
 
 .lesson {
   color: var(--ink);
-  background: rgba(47, 34, 13, 0.94);
+  background: rgba(35, 25, 10, 0.97);
   border-color: rgba(214, 189, 142, 0.25);
   box-shadow: 0 1px 0 rgba(255, 238, 199, 0.06) inset, 0 9px 20px -15px rgba(0, 0, 0, 0.86);
 }
 
 .lesson:hover {
-  background: rgba(62, 46, 17, 0.98);
+  background: rgba(48, 34, 12, 0.99);
   border-color: rgba(223, 194, 137, 0.55);
 }
 
@@ -522,7 +534,7 @@ button.chip:hover {
 }
 
 .drawer {
-  background: #30220d;
+  background: #261a0b;
   border-color: rgba(214, 189, 142, 0.25);
 }
 
@@ -533,7 +545,7 @@ button.chip:hover {
 
 .drawer-item:hover,
 .drawer-item.is-active {
-  background: rgba(74, 55, 21, 0.78);
+  background: rgba(52, 37, 14, 0.86);
 }
 
 .drawer-title,
@@ -569,7 +581,7 @@ button.chip:hover {
 .sim-cfg-btn,
 .sim-preset {
   color: #d8c9a8;
-  background: rgba(57, 42, 16, 0.94);
+  background: rgba(39, 28, 10, 0.97);
   border-color: rgba(214, 189, 142, 0.26);
 }
 
@@ -638,7 +650,7 @@ button.chip:hover {
 }
 
 .source-item {
-  background: rgba(57, 42, 16, 0.74);
+  background: rgba(39, 28, 10, 0.86);
 }
 
 .tag-mini {
@@ -648,7 +660,7 @@ button.chip:hover {
 
 .modal {
   color: var(--ink);
-  background: #30220d;
+  background: #261a0b;
   border-color: rgba(214, 189, 142, 0.28);
 }
 
@@ -676,12 +688,12 @@ button.chip:hover {
 
 @media (max-width: 1080px) {
   .sidebar {
-    background: rgba(44, 32, 12, 0.96);
+    background: rgba(31, 22, 8, 0.98);
     border-top-color: rgba(214, 189, 142, 0.25);
   }
 
   .main {
-    background: linear-gradient(180deg, rgba(49, 36, 14, 0.14), rgba(49, 36, 14, 0.32));
+    background: linear-gradient(180deg, rgba(34, 24, 9, 0.2), rgba(24, 16, 6, 0.4));
   }
 }
 

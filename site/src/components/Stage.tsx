@@ -237,7 +237,7 @@ export function Stage(props: Props) {
     if (routePoints.length === 0) return { dist: '0', time: '0' };
     const d = Math.round(routeDistanceM(routePoints));
     const s = routeTimeS(routePoints);
-    const t = s < 10 ? s.toFixed(1).replace('.', lang === 'es' ? ',' : '.') : String(Math.round(s));
+    const t = s < 10 ? s.toFixed(1).replace('.', lang === 'ru' ? ',' : '.') : String(Math.round(s));
     return { dist: String(d), time: t };
   }, [routePoints, lang]);
 
@@ -382,11 +382,11 @@ export function Stage(props: Props) {
   // ---------------------------------------------------------------- which callouts are visible
   const shownIds = useMemo<PartId[]>(() => {
     if (!labels || size.w === 0 || routeMode) return [];
-    if (docked) return selectedPart ? [selectedPart] : [];
+    if (docked) return selectedPart ? [selectedPart] : baseParts.slice(0, 2);
     if (selectedPart) return [selectedPart];
     if (!wide) {
       if (hoveredPart && !baseParts.includes(hoveredPart)) return [hoveredPart, ...baseParts].slice(0, 2);
-      return baseParts.slice(0, 2);
+      return baseParts;
     }
     const ids = [...baseParts];
     if (hoveredPart && !ids.includes(hoveredPart) && ids.length < 4) ids.push(hoveredPart);
@@ -666,12 +666,6 @@ export function Stage(props: Props) {
               {flowLabel}
             </span>
           )}
-          {explode > 0.05 && (
-            <span className="stage-chip chip-explode">
-              <Icon name="explode" size={13} />
-              {t.explodeLabel}
-            </span>
-          )}
         </div>
       )}
 
@@ -711,7 +705,7 @@ export function Stage(props: Props) {
           />
         ))}
 
-        {shownIds.map((id) => {
+        {shownIds.map((id, index) => {
           const part = PARTS[id];
           const pt = part.text[lang];
           const isSel = selectedPart === id;
@@ -725,7 +719,7 @@ export function Stage(props: Props) {
                 calloutEls.current[id] = el;
               }}
               className={`callout ${isSel ? 'is-selected' : ''} ${isHover ? 'is-hover' : ''} ${docked ? 'is-dock' : ''}`}
-              style={{ width: cardW, ['--part' as string]: part.color }}
+              style={{ width: cardW, ['--part' as string]: part.color, ['--dock-offset' as string]: `${index * 58}px` }}
               onClick={() => {
                 live.current.onHoverPart(null);
                 live.current.onSelectPart(id);
@@ -753,7 +747,7 @@ export function Stage(props: Props) {
 
       {/* view toolbar */}
       {!routeMode && (
-      <div className="viewbar" role="toolbar" aria-label={lang === 'ru' ? 'Управление видом' : 'Controles de vista'}>
+      <div className="viewbar" role="toolbar" aria-label={lang === 'ru' ? 'Управление видом' : 'View controls'}>
         <button type="button" className="vb-btn" title={t.viewLeft} aria-label={t.viewLeft} onClick={() => sceneRef.current?.rotateBy(-Math.PI / 12)}>
           <Icon name="rotateLeft" size={17} />
         </button>
@@ -825,38 +819,43 @@ export function Stage(props: Props) {
       )}
 
       {/* route mode HUD + actions */}
-      {routeMode && (
+      {routeMode && !routePlaying && (
         <div className="route-hud" role="group" aria-label={t.routeTitle}>
-          <div className="route-hud-kicker">
-            {t.routeKicker}
-            {routePlaying && <span className="route-live">{t.routeLive}</span>}
-          </div>
-          <h2 className="route-hud-title">{t.routeTitle}</h2>
-          <p className="route-hud-hint">{routePoints.length >= ROUTE.maxPoints ? t.routeFull : t.routeHint}</p>
-          <div className="route-hud-stats" aria-live="polite">
-            <div className="route-stat">
-              <span className="route-stat-label">{t.routeStatPoints}</span>
-              <span className="route-stat-val">
-                {routePoints.length}
-                <small> / {ROUTE.maxPoints}</small>
+          <div className="route-hud-row">
+            <span className="route-hud-title">{t.routeTitle}</span>
+            <div className="route-hud-stats" aria-live="polite">
+              <span className="route-stat">
+                <span className="route-stat-label">{t.routeStatPoints}</span>
+                <span className="route-stat-val">
+                  {routePoints.length}
+                  <small> / {ROUTE.maxPoints}</small>
+                </span>
               </span>
-            </div>
-            <div className="route-stat">
-              <span className="route-stat-label">{t.routeStatDist}</span>
-              <span className="route-stat-val">
-                {routeStats.dist}
-                <small> {t.routeUnitM}</small>
+              <span className="route-stat">
+                <span className="route-stat-label">{t.routeStatDist}</span>
+                <span className="route-stat-val">
+                  {routeStats.dist}
+                  <small> {t.routeUnitM}</small>
+                </span>
               </span>
-            </div>
-            <div className="route-stat">
-              <span className="route-stat-label">{t.routeStatTime}</span>
-              <span className="route-stat-val">
-                {routeStats.time}
-                <small> {t.routeUnitS}</small>
+              <span className="route-stat">
+                <span className="route-stat-label">{t.routeStatTime}</span>
+                <span className="route-stat-val">
+                  {routeStats.time}
+                  <small> {t.routeUnitS}</small>
+                </span>
               </span>
             </div>
           </div>
-          <p className="route-hud-note">{t.routeNote}</p>
+          <p className="route-hud-hint" title={t.routeNote}>
+            {routePoints.length >= ROUTE.maxPoints ? t.routeFull : t.routeHint}
+          </p>
+        </div>
+      )}
+
+      {routeMode && routePlaying && (
+        <div className="route-live" role="status">
+          {t.routeLive}
         </div>
       )}
 

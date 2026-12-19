@@ -430,7 +430,7 @@ export function batteryLabelTexture(): THREE.CanvasTexture {
   g.fillStyle = 'rgba(246,239,225,0.6)';
   g.font = '500 20px "JetBrains Mono", ui-monospace, monospace';
   g.fillText('CHARGE UNDER SUPERVISION · 1C MAX', 34, 458);
-  g.fillText('STORE AT 3.8V / CELL · 0–45 °C', 34, 486);
+  g.fillText('STORE AT 3.8V / CELL · 0-45 °C', 34, 486);
 
   // warning triangle
   g.fillStyle = '#e0a13a';
@@ -761,19 +761,19 @@ export function gpsPatchTexture(): THREE.CanvasTexture {
   return finish(c, { aniso: 4 });
 }
 
-/** Soft dark radial mat that grounds the drone on the workbench background. */
+/** Soft white radial mat that grounds the drone on the workbench background. */
 export function workbenchMatTexture(): THREE.CanvasTexture {
   const S = 512;
   const [c, g] = canvas(S, S);
   const grad = g.createRadialGradient(256, 256, 20, 256, 256, 252);
-  grad.addColorStop(0, 'rgba(24,17,10,0.62)');
-  grad.addColorStop(0.55, 'rgba(24,17,10,0.5)');
-  grad.addColorStop(0.82, 'rgba(24,17,10,0.22)');
-  grad.addColorStop(1, 'rgba(24,17,10,0)');
+  grad.addColorStop(0, 'rgba(255,255,255,0.16)');
+  grad.addColorStop(0.55, 'rgba(255,255,255,0.09)');
+  grad.addColorStop(0.82, 'rgba(255,255,255,0.03)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = grad;
   g.fillRect(0, 0, S, S);
   // faint stitched ring
-  g.strokeStyle = 'rgba(224,167,68,0.14)';
+  g.strokeStyle = 'rgba(255,255,255,0.2)';
   g.lineWidth = 2;
   g.setLineDash([6, 10]);
   g.beginPath();

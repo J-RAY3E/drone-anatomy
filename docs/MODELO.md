@@ -1,166 +1,159 @@
-# Modelo 3D: análisis de brechas frente al referente y plan de enriquecimiento
+# 3D-модель, сцена и интерфейс
 
-**Proyecto:** «Анатомия дрона» / «Anatomía del dron» — Track 02 «Анатомия беспилотной системы»
-**Curso:** «Защита и действия человека в условиях чрезвычайных ситуаций», ИТМО, 2026–2027
-**Referente visual:** `https://learn-arduino-red.vercel.app` (captura: `/tmp/opencode/ref-loaded.png`, 18.12.2026)
-**Alcance:** modelo procedural del cuadricóptero FPV 5″ en `site/src/three/` (geometría, materiales, escena, modo ruta) y su puesta en escena en `site/src/components/Stage.tsx`, `site/src/styles/route.css` y `site/src/three/DroneScene.ts`.
-**Documento de trabajo en español.** Los textos del sitio y la presentación se entregan en ruso.
-
----
-
-## 1. Objetivo y método
-
-El ТЗ pide una **сцена 3D / exploded view / animación con explicaciones** que permita entender la anatomía de una plataforma no tripulada sin narración. El modelo no es un fin decorativo: cada pieza debe ser reconocible, seleccionable y explicable.
-
-Este documento:
-
-1. descompone qué hace visualmente fuerte al referente;
-2. inventaría el modelo base (geometría, materiales, escena, interacción);
-3. identifica brechas concretas y su impacto didáctico/visual;
-4. registra el plan de mejora y los invariantes que no se pueden romper;
-5. fija presupuesto de rendimiento y criterios de aceptación verificables.
-
-La comparación se hizo sobre capturas reales de ambos sitios a 1512×900 (referente: `ref-loaded.png`; nuestro estado base: `deck-overview-clean.png`, `deck-exploded.png`, `guide-fixed.png`, `deck-cg.png`).
+**Проект:** «Анатомия дрона», тема «Анатомия беспилотной системы»
+**Курс:** «Защита и действия человека в условиях чрезвычайных ситуаций», ИТМО, 2026/27
+**Трек:** 02 «Беспилотники и БПЛА»
+**Ориентир:** `https://learn-arduino-red.vercel.app`, сравнение по снимкам 1512×900
+**Область:** процедурная 3D-модель квадрокоптера FPV 5″ в `site/src/three/`, сцена и интерфейс в `site/src/components/`, `site/src/styles/`, `site/src/sim/`
 
 ---
 
-## 2. Qué hace fuerte al referente (y qué no se copia)
+## 1. Задача и метод
 
-| Recurso del referente | Por qué funciona | Decisión en nuestro proyecto |
+По заданию нужен наглядный учебный проект, который показывает основные компоненты выбранной беспилотной платформы и их функции. Модель здесь не декоративная: каждую деталь можно выбрать, объяснить её роль и связи, а затем проверить последствия настроек в симуляторе.
+
+Работа шла в три шага:
+
+1. Разобрать, что делает ориентир Learn Arduino понятным и удобным.
+2. Собрать собственный объект: FPV-квадрокоптер 5″ в X-компоновке с 12 узлами.
+3. Связать модель с главами, карточками, путеводителем, симулятором и режимом маршрута.
+
+Сравнение проводилось по реальным снимкам обоих сайтов при 1512×900. Для проверки вёрстки использовались также 1366×768, 1280×720 и мобильный размер 390×844.
+
+---
+
+## 2. Что взято из ориентира и что не копировалось
+
+| Приём в Learn Arduino | Почему работает | Решение в проекте |
 |---|---|---|
-| Tablero Arduino con densidad alta de componentes pequeños (pines, chips, condensadores, tornillos, serigrafía) | La vista cercana premia la inspección: siempre hay un detalle nuevo que mirar | **Adoptar:** subir densidad de detalle en motor, stack, batería, cables y tornillería |
-| Materiales con contraste claro (PCB azul oscuro, metal, plásticos, serigrafía blanca) y luz direccional con sombras | El objeto se lee escultórico, no como un bloque de color | **Adoptar:** materiales más oscuros/contrastados, mejor esquema de luces y sombra de contacto |
-| Tarjetas flotantes grandes con icono enmarcado, título condensado y 2 líneas | Jerarquía clarísima; se leen sin acercarse | **Adoptar con límite:** tarjetas compactas (ya hay solucionador de colisiones) pero con mejor jerarquía icono/título |
-| Miniaturas ilustradas por lección (objetos 3D junto al título) | La tira de lecciones se siente un índice visual, no una lista | **Adoptar:** tiles con más riqueza gráfica (sin bitmaps pesados) |
-| Trazas de circuito y marcas técnicas en el fondo | Da contexto temático y profundidad sin competir con el objeto | **Adoptar:** decoración de fondo sutil (traces/retícula) con `pointer-events: none` |
-| Tarjeta «Try it yourself» con código | Conecta teoría y práctica | **No aplica:** el equivalente es el simulador v2 de configuración + diagnóstico |
-| Estética papel crema | Identidad del referente | **No copiar:** identidad propia de banco técnico oscuro (madera/marrón, turquesa y ámbar) |
-| Modelo estático (órbita) | Suficiente para una placa | **Superar:** despiece animado, flujos, simulación con vuelco |
+| Один крупный объект в центре сцены | Внимание сосредоточено на устройстве, а не на странице | Взято: в центре процедурный FPV-квадрокоптер 5″ |
+| Короткая теория перед практикой | Пользователь сначала понимает смысл, потом проверяет | Взято: карточка детали, затем путеводитель и симулятор |
+| Шаги от простого к сложному | Нет перегрузки текстом с первого экрана | Взято: маршрут деталь, функция, связи, главы, проверка |
+| Выноски с линиями к узлам | Можно читать сцену без обязательного клика | Взято: 12 подписей с решением пересечений |
+| Миниатюры уроков и прогресс | Видно, что уже пройдено | Взято: 8 глав, счётчик изученных деталей, localStorage |
+| Светлый «бумажный» стиль и уроки по Arduino | Узнаваемая подача референса | Не копируется: своя тёмная тема ИТМО и тема «Кофе» |
+| Код, тексты и иллюстрации | Контент референса | Не копируется: весь код, тексты и 3D-сцена собственные |
+
+Совпадает только общий подход: учить через один понятный объект. Все 12 деталей, 8 глав, 13 источников, 3D-геометрия и тексты сделаны для этого проекта.
 
 ---
 
-## 3. Inventario del modelo base (v0, antes de la iteración)
+## 3. Устройство 3D-модели
 
-Todo es procedural (sin GLTF ni assets externos). En la v0 eran `buildDrone.ts` (~680 líneas), `textures.ts` (~200 líneas), `DroneScene.ts` (~800 líneas). **Estado final v1:** `buildDrone.ts` 1 118 líneas + `modelKit.ts` 274 líneas (helpers de tornillería, cables, PCBs, pegatinas), `textures.ts` 25,8 KB (carbono, PCB, etiqueta LiPo, pantalla, lente, parche GNSS, mantel de banco de trabajo) y `routeLayer.ts` (rejilla cenital, waypoints y ruta). El inventario siguiente describe la v0 y se conserva como línea base de la comparación.
+Модель полностью процедурная, без GLTF, OBJ и внешних файлов. Она собирается кодом в `buildDrone.ts` с помощниками из `modelKit.ts`, текстуры рисуются на canvas в `textures.ts`.
 
-### 3.1 Piezas y geometría
-
-| Pieza | Grupos/objetos | Geometría base | Despiece (dir, dist) |
-|---|---|---|---|
-| `frame` (рама) | `frameBase`, `frameTop` | Placa inferior 0.98×1.5, 4 brazos con tiras de acento, 4 postes + arandelas, jaula de cámara, placa superior 0.86×1.12 con 4 tornillos | `frameTop` sube 0.42 |
-| `motor` (×4) | 4 clones de plantilla | Base, «devanado» de cobre, campana turquesa 0.2, tapa, 6 cajas oscuras como «ventanas», eje | Radial 0.58 |
-| `prop` (×4) | 4 grupos | Cubo, 3 palas (geometría propia), tuerca + cono; pares CW/CCW en ámbar/turquesa | Radial 1.0 |
-| `battery` | Grupo + etiqueta | Caja 0.78×0.3×1.32, etiqueta impresa, 2 correas, cables rojo/negro, conector XT60 | Atrás/arriba 1.6 |
-| `esc` | Grupo | PCB 0.66×0.66, 4 MOSFET, 2 condensadores, pads dorados, 12 cables de fase cortos | Abajo 0.7 |
-| `fc` | Grupo | PCB 0.56×0.56, 4 gomas, MCU+escudo, IMU, barómetro, fila de pines, USB-C | Arriba 0.9 |
-| `camera` | Grupo + `camTilt` | Cuerpo 0.3×0.28×0.24, aro, lente con emisivo azul, cristal, soporte | Adelante 0.92 |
-| `vtx` | Grupo | PCB 0.34×0.42, disipador con 5 aletas, chip, conector, mástil + cápsula de antena | Atrás 0.95 |
-| `receiver` | Grupo | PCB 0.24×0.18, chip+escudo, 2 antenas dipolo con punta turquesa | Atrás/izq. 0.72 |
-| `gps` | Grupo | Base carbono, mástil 0.5, módulo 0.175, parche cerámico, acento | Arriba/atrás 1.0 |
-| `payload` | Grupo + `payloadTilt` | Cámara de acción 0.52×0.36×0.3, pantalla trasera, lente, soporte TPU | Arriba/adelante 1.12 |
-| `buzzer` | Grupo | Cilindro 0.062 con tapa y orificio; tiras LED en los brazos comparten `ledMaterial` | Abajo/atrás 0.5 |
-
-### 3.2 Texturas y materiales
-
-- Texturas procedurales en canvas: `carbonTexture` (twill), `pcbTexture(label, base, accent)` (ESC/FC/VTX), `batteryLabelTexture`, `glowTexture`, `ringTexture`, `softShadowTexture`.
-- Materiales `MeshStandardMaterial`; algunos con `emissive` base guardado en `userData` para resaltar.
-- Escena: `ACESFilmicToneMapping` (exposición 1.02), `RoomEnvironment` (intensidad 0.6), hemisférica + key direccional con sombras 2048 + fill azulada + rim turquesa, plano `ShadowMaterial` (opacidad 0.16) y blob shadow 4.6×4.6.
-
-### 3.3 Interacción y animación existentes
-
-- Órbita (`OrbitControls`), WASD/QE, zoom, reset, 4 poses de capítulo + `FREE_POSE`/`EXPLODED_POSE`.
-- Despiece animado con `damp` (excepto `reducedMotion`, que salta al valor).
-- Simulador v2: `stepFlight()` compartido; altura 16 м → 1.28 unidades; pivote de inclinación en y=0.36; vuelco de morro/cola, hélices, LEDs, blob shadow.
-- Flujos de energía (ámbar) y señal (turquesa) con sprites aditivos.
-- Resaltado: solo pieza seleccionada (ámbar, emisivo 0.42–0.64 + pulso) o hover (turquesa, 0.55·0.6); **sin selección no hay tinte turquesa/azul**.
-- Anclas: 12 objetos vacíos hijos del objeto anfitrión de cada pieza; `getAnchors()` proyecta a pantalla; `Stage.tsx` resuelve colisiones de callouts.
-
----
-
-## 4. Matriz de brechas (diagnóstico)
-
-Severidad: **A** = afecta la percepción de calidad o la lectura; **B** = mejora notable; **C** = detalle fino.
-
-| # | Dimensión | Referente | Nuestro modelo base (v0) | Sev. | Acción |
-|---|---|---|---|---|---|
-| G1 | Materiales | Contraste fuerte entre PCB oscuro, metal, plásticos; reflexiones creíbles | Marco y brazos se leen como plástico azul-gris; el tejido de carbono casi no se percibe a distancia de escena; campanas turquesa uniformes; batería bloque azul claro | A | Tejido de carbono más marcado (twill + clearcoat/rugosidad), campanas grafito/anodizado con aro de acento, metales más metálicos, PCB más oscuras con serigrafía legible |
-| G2 | Iluminación y sombra | Luz clave cálida + sombras claras; el objeto «pesa» | Luz relativamente plana; sombra de contacto tenue; poco rim/key | A | Reequilibrar key/fill/rim, reforzar sombra de contacto, añadir plataforma/sombra suave y contraste cálido-frío |
-| G3 | Densidad de detalle | Decenas de componentes pequeños, tornillos, pines, serigrafía | Falta tornillería visible, ventanas reales de campana (hoy cajas oscuras), cables entre módulos, conectores, etiquetas pequeñas | A | Añadir tornillos/standoffs, ranuras/ventanas en campana, cables curvos (ESC↔FC, FC↔cámara/VTX/RX), conectores, etiquetas y detalles de hélice |
-| G4 | Batería | — | Caja + etiqueta plana; cables y XT60 básicos | B | Etiqueta más rica (texto/estructura), correas con hebilla, cable de balance, envoltura con brillo |
-| G5 | Hélices y motores | — | Palas estilizadas; raíz y cubo simples | B | Mejor silueta/brillo de pala, cubo con tornillos, tuerca nyloc, devanado de cobre visible |
-| G6 | Micromanimación de selección | — | Solo cambio de emisivo + anillo; sin gesto de confirmación | B | «Pop» suave al seleccionar (escala relativa con retorno) + pulso de emisivo; hover más suave; `prefers-reduced-motion` desactiva el pop |
-| G7 | Encuadre / presencia | El tablero ocupa la mayor parte del lienzo | El dron ocupa ~35 % del ancho del escenario; mucho aire alrededor | B | No romper el solucionador de callouts: ajustar como máximo pose por defecto si el test sigue en 0 solapamientos; priorizar detalle sobre zoom |
-| G8 | Fondo del escenario | Trazas de circuito, marcas, papel con textura | Rejilla diagonal repetitiva, sin trazas ni marco técnico | B | Decoración CSS/escena sutil: trazas en esquinas, viñeta, marco existente; sin bloquear el raycast |
-| G9 | Tarjetas de lección | Miniaturas ilustradas grandes | Tiles de icono planos | B | Tiles con fondo esquemático por capítulo, número y estado visitado |
-| G10 | Callouts | Tarjetas grandes, icono enmarcado, jerarquía | Tarjetas oscuras compactas y legibles pero con jerarquía menor | C | No cambiar tamaño (invariante de colisiones); refinar contraste/icono si no altera geometría |
-| G11 | Modo ruta | No existe | No existe en v0 | B | **Implementado:** rejilla cenital en perspectiva, waypoints numerados 1…10 (clic añade/quita), ruta origen→puntos→origen, vuelo simulado y salida limpia (§7) |
-| G12 | Rendimiento | — | Sin medición registrada | — | Presupuestar y medir con `renderer.info` (§6) |
-
----
-
-## 5. Plan de mejora y estado
-
-### 5.1 Invariantes que no se pueden romper
-
-1. **Sin selección no hay resaltado azul/turquesa** en el modelo (solo selección ámbar y hover).
-2. **Callouts:** 0 solapamientos y 0 tarjetas fuera del escenario en 1512×900, 1280×800 y 1024×768 (`/tmp/opencode/test-callouts.mjs`). Cualquier cambio de anclas o tamaño de tarjeta exige re-ejecutarlo.
-3. **Despiece:** `explode` y `applyExplode()` siguen funcionando por pieza; la selección/micromanimación no debe dejar transforms sucios.
-4. **Simulador:** `stepFlight` compartido; vuelco de morro/cola, altura, LEDs y shadow siguen funcionando (CG adelantado → «УПАЛ» / «Авария: дрон упал на нос»).
-5. **`prefers-reduced-motion`:** sin pop/pulso animado; despiece y cámara instantáneos.
-6. **API de `DroneScene`:** métodos públicos usados por `Stage.tsx` sin cambios de firma.
-7. **WebGL/SwiftShader:** la escena debe cargar sin errores de consola y renderizar estable en Chromium con SwiftShader.
-
-### 5.2 Estado de ejecución
-
-> Actualizar esta tabla al cerrar cada iteración.
-
-| Bloque | Estado | Notas |
+| Деталь | Что есть в модели | Разнесение |
 |---|---|---|
-| G1 Materiales | Implementado y verificado | Carbono con tejido y cantos laminados, estátores anodizados, PCB oscuras con serigrafía, LiPo con envoltura/etiquetas; sin azul/turquesa en idle (`now-home.png`) |
-| G2 Iluminación | Implementado y verificado | Rig cálido de estudio (key 2.8, fill 0.68, rims turquesa/ámbar, hemi, env 0.85), `PCFShadowMap`, mantel de banco de trabajo (oculto en modo ruta) |
-| G3 Detalle geométrico | Implementado y verificado | Tornillos/standoffs, campanas con ventanas, cables entre módulos, conectores, antenas, cámara de acción, GPS, zumbador (`modelKit.ts`) |
-| G4–G5 Batería/hélices/motores | Implementado y verificado | LiPo con correas/XT60/balance, palas de policarbonato ahumado con puntas de color y torsión, motores con bobinado visible |
-| G6 Micromanimación selección | Implementado y verificado | Hover ámbar 0.55 con desvanecimiento; selección con pulso + pop de escala 7.5 % ease-back (~1,15 s) compuesto con despiece; `reducedMotion` desactiva el pop; sin restos tras cambios rápidos |
-| G7–G8 Encuadre/fondo | Parcial deliberado | G8: retícula/trazas de circuito y viñeta en CSS (`pointer-events:none`), mantel 3D; G7: no se forzó zoom para no romper el solucionador de callouts (0/0 en 3 anchos) |
-| G9–G10 Tiles/callouts | Implementado / límite consciente | G9: tiles con miniatura esquemática, número y estado; G10: tarjetas compactas sin cambiar tamaño; chip de hover reubicado abajo (`bottom:62px`) para no tapar callouts (0 solapamientos) |
-| G11 Modo ruta | Implementado y verificado | `routeLayer.ts` + `Stage.tsx` + `route.css`; botón `Маршрут`/`Ruta` o tecla `M`, 12 м/с didácticos, Escape sale y restaura cámara/callouts; ver §7 |
-| G12 Rendimiento | Medido dentro de presupuesto | 285 draw calls, 99 110 triángulos renderizados (58 412 únicos), 171 mallas, 19 texturas, 10 programas, 136 geometrías — frente a <600 / <350 000 (§6) |
+| `frame` | Нижняя и верхняя пластины, 4 луча, стойки, винты, площадка камеры | Верхняя пластина вверх |
+| `motor`, 4 шт. | Корпус, обмотки меди, анодированный колокол с окнами, ось | Радиально от центра |
+| `prop`, 4 шт. | Ступица, 3 лопасти своей геометрии, гайка, пары CW и CCW | Радиально наружу |
+| `battery` | LiPo 6S с обёрткой и этикеткой, две стяжки, кабели, разъём XT60 | Назад и вверх |
+| `esc` | Плата 4-в-1, MOSFET, конденсаторы, контактные площадки, фазные провода | Вниз |
+| `fc` | Плата, демпферы, микроконтроллер, IMU, барометр, гребёнка, USB-C | Вверх |
+| `camera` | Корпус FPV-камеры, кольцо, линза, стекло, кронштейн с наклоном | Вперёд |
+| `vtx` | Плата, радиатор, чип, разъём, мачта и капсула антенны | Назад |
+| `receiver` | Плата, чип, два дипольных уса антенн | Назад и влево |
+| `gps` | Основание, мачта, модуль, керамическая антенна, акцент | Вверх и назад |
+| `payload` | Экшн-камера, задний экран, линза, крепление | Вверх и вперёд |
+| `buzzer` | Цилиндрический звуковой маяк и светодиодные полосы на лучах | Вниз и назад |
+
+### Материалы, свет и фон
+
+- Текстуры процедурные: углеволокно с рисунком твил, печатные платы с шелкографией, этикетка LiPo, свечение линзы и светодиодов, кольцо выделения, мягкая тень.
+- Материалы на `MeshStandardMaterial`, у подсвечиваемых деталей сохранён базовый `emissive`, чтобы возвращать исходный вид после снятия выделения.
+- Сцена: `ACESFilmicToneMapping`, окружение `RoomEnvironment`, тёплый ключевой свет с тенями 2048×2048, заполняющий свет, контровой свет и полусферный свет. Под моделью мягкая тень и поверхность рабочего стола; в режиме маршрута она скрывается.
+- Углеволокно, анодированный металл, медь обмоток и тёмные платы дают контраст, чтобы модель читалась не как одноцветный блок.
+- DPR ограничен значением 2, тени `PCFShadowMap`, без тяжёлого постпроцессинга.
+
+### Выделение и микродинамика
+
+- Без выбора детали на модели нет синего или бирюзового подсвечивания.
+- При наведении деталь подсвечивается мягким тёплым светом, при выборе остаётся янтарное свечение.
+- При выборе срабатывает короткий масштабный «поп» вокруг якоря детали и пульсация свечения. Они совмещаются с разнесением, чтобы трансформации не накапливались при быстрых кликах.
+- При `prefers-reduced-motion` пульсация и «поп» отключаются, камера и разнесение переходят сразу.
+
+### Выноски и коллизии
+
+У каждой детали есть пустой объект-якорь. `DroneScene` проецирует якоря на экран, а `Stage.tsx` расставляет карточки-выноски с SVG-линиями и разводит их, если карточки пересекаются или выходят за сцену. На мобильном показываются только 2 компактные выноски, остальные доступны через карточки и список деталей. Текущая проверка даёт 0 пересечений и 0 выходов за границы сцены на 1512×900, 1366×768, 1280×720 и 390×844.
 
 ---
 
-## 6. Presupuesto de rendimiento y verificación
+## 4. Связь сцены с интерфейсом
 
-- Objetivo orientativo: **< 350 000 triángulos** y **< 600 draw calls** en la escena completa; DPR limitado a 2; sin postprocesado pesado.
-- **Medición final** (`/tmp/opencode/model-metrics.mjs`, Playwright Chromium + SwiftShader, tras ~7 s de carga): **285 draw calls**, **99 110 triángulos** renderizados (**58 412** únicos en mallas), **171 mallas**, 19 texturas, 10 programas, 136 geometrías, 117 objetos que proyectan sombra. Dentro del presupuesto con margen amplio; no hizo falta fusionar ni instanciar.
-- Pruebas de aceptación:
-  - `npm --prefix site run typecheck` y `npm --prefix site run build` sin errores.
-  - Consola sin errores en Chromium (SwiftShader).
-  - Capturas 1512×900: reposo, despiece (`x`), pieza seleccionada, simulación ЦТ вперёд, modo ruta (`/tmp/opencode/deck-*.png`, `route-flight.png`).
-  - `node /tmp/opencode/test-callouts.mjs` → 0/0/0 solapamientos y 0 fuera en 1512×900, 1280×800 y 1024×768.
-  - `node /tmp/opencode/check-rail.mjs` → `.info-card` ~328 px, popover de parámetros dentro del rail, cierre con clic fuera.
-  - `node /tmp/opencode/diag-sizes.mjs` → en 1366×768 y 1280×720 `.info-card` = 300 px (cuerpo 206 px) con 5 pestañas y texto visibles; `.rail` 510/462 px con `scrollHeight` 651 px; 1440×900 y 1512×900 sin cambios (328 px); 0 errores.
-  - `node /tmp/opencode/test-sim.mjs` → ЦТ вперёд «УПАЛ», motor débil «НЕ ВЗЛЕТАЕТ», normal «В ВОЗДУХЕ» / «В ВОЗДУХЕ» ES, 0 errores.
-  - `node /tmp/opencode/test-route.mjs` → entrar/salir (botón, `M`, Escape), añadir/quitar puntos, persistencia, vuelo completo, capítulo sale del modo, modal con prioridad de Escape, ES, reduced-motion ~60 ms.
-  - `prefers-reduced-motion: reduce` → sin animación de pop/pulso; despiece, cámara y ruta instantáneos o de 60 ms.
+- **8 глав.** Каждая глава задаёт камеру, степень разнесения, активные детали и поток. При смене главы сцена перестраивается, а карточка главы открывает три вкладки: «Контекст», «Принципы», «Факты».
+- **Карточка детали.** Три вкладки: «Роль», «В системе», «Данные и практика». В третьей вкладке лежат качественные ориентиры и путеводитель «Путь: от нуля до практики» из 4 уровней: 0 «Смысл», 1 «Механизм», 2 «Риски», 3 «Практика». Тексты на русском и английском.
+- **Языки.** Основной русский, английский переключается кнопкой. Переведены меню, карточки, главы, путеводитель, симулятор, маршрут и источники.
+- **Темы.** Основная тема ИТМО: тёмный фон `#111827`, фиолетовый `#973ef1`, голубой `#79a8ff`, жёлтый `#ffba33`. В настройках остаётся вторая тема «Кофе».
+- **Стартовый и финальный диалог.** При первом открытии показывается учебный маршрут из 4 шагов, после прохождения глав появляется итоговый диалог. Закрывается кнопкой, не блокирует сайт навсегда.
+- **Состояние.** Выбранная деталь, глава, язык, тема, прогресс, подписи и настройки симулятора хранятся в localStorage. При загрузке симулятор всегда обезоружен.
+- **Подвал.** Кнопка «Источники», счётчик 13 источников и плашка автора `Jean Carlo` со ссылкой на репозиторий.
 
 ---
 
-## 7. Modo ruta (implementado)
+## 5. Симулятор в 3D-сцене
 
-Objetivo didáctico: mostrar la diferencia entre **pilotar** (cap. 6) y **navegar por waypoints** (cap. 5) usando GNSS/rumbo, y visualizar por qué la geometría de la ruta y la autonomía importan.
+Физика вынесена в `site/src/sim/model.ts` и используется одновременно панелью `SimCard` и сценой. Поэтому высота, наклон и опрокидывание в 3D совпадают с телеметрией и диагностикой.
 
-1. **Entrada:** botón «Маршрут» / «Ruta» en la barra de vistas o tecla `M` (`Escape` también sale). En modo ruta se ocultan callouts, líderes, viewbar y chip de hover; se bloquean atajos de escena (`x`, `l`) y la selección por raycast.
-2. **Cámara:** vista cenital en perspectiva (`pos ≈ [0, 7.2, 0.01]`, `target [0, 0, 0]`); al salir `Stage` restaura la pose de cámara previa (la restauración vive en `Stage`, no dentro de `DroneScene.setRouteMode`).
-3. **Rejilla:** `routeLayer.ts` dibuja un plano cenital con cuadrícula técnica (1 celda = 5 м simulados; área ±3,1 × ±2,6 unidades) y la ruta origen → puntos → origen; el mantel del banco de trabajo se oculta.
-4. **Waypoints:** clic en la rejilla añade un punto numerado 1…10; clic a <0,2 unidades de un punto existente lo elimina (alternar); botón «Точка»/«Punto» en la barra añade un punto de ejemplo si hay hueco; botón «Очистить» borra. Distancia y tiempo estimado se calculan con velocidad de crucero didáctica de **12 м/с** (≈43 km/h, plausible para un 5″ pero simplificada y marcada como vuelo simulado). Los puntos se conservan al salir y volver a entrar (estado de `Stage`).
-5. **Vuelo:** botón «Лететь» anima el dron a lo largo de la ruta con orientación al rumbo y altura simulada; «Стоп» cancela; al terminar vuelve a la pose base y notifica `onRouteDone`. Con `reducedMotion`, el vuelo se completa de forma instantánea (callback a los ~60 ms, sin interpolación larga).
-6. **Textos RU/ES:** cadenas en `site/src/data/ui.ts` (HUD, barra, estados, nota de velocidad 12 м/с).
-7. **QA:** `test-route.mjs` cubre escritorio, `M`/Escape, modal, cambio de capítulo, ES y reduced-motion; `mobile` sin desbordes; 0 errores de consola.
+- 6 параметров: число ячеек 4S или 6S, ёмкость, максимальная тяга мотора, масса, центровка, шаг винта.
+- 6 пресетов: норма, ЦТ вперёд, ЦТ назад, слабый мотор, перегруз, батарея 4S.
+- Высота модели: до 16 м, в сцене это 1,28 единицы. Шаг интегрирования общий для панели и сцены.
+- При опасной центровке корпус наклоняется вокруг центра масс. За порогом ±11 % дрон клюёт носом или хвостом, опирается на землю, винты останавливаются, светодиоды переходят в красный.
+- Светодиоды меняют цвет по напряжению и состоянию, тень отделяется от корпуса с высотой. После исправления центровки или снятия с охраны модель возвращается в исходное положение.
+- Числа и формулы модели описаны в `docs/FUENTES.md`. В интерфейсе есть пометка «упрощённая модель» и предупреждение, что это не расчёт реального полёта.
 
 ---
 
-## 8. Próximos pasos
+## 6. Режим маршрута
 
-1. Revisión nativa de textos RU/ES y sustitución de marcadores `[ФИО, ИСУ]`/`[URL]` antes de enviar.
-2. Ampliaciones opcionales fuera del alcance actual: quiz de comprobación, versión EN completa, modo presentación a pantalla completa y motion-clip de 60–90 s.
-3. Re-medir rendimiento si se añade geometría nueva y re-ejecutar `test-callouts.mjs`, `test-route.mjs` y `test-sim.mjs`.
+Режим маршрута показывает разницу между пилотированием и полётом по точкам с опорой на GNSS и курс.
+
+- Вход: кнопка «Маршрут» в панели видов или клавиша `M`. Выход: кнопка «Выйти», `M`, `Escape` или выбор главы.
+- В режиме маршрута скрываются выноски, линии, панель видов и подсказка наведения; выбор детали кликом отключается.
+- Камера переходит в верхний вид с перспективой. Поверхность стола скрывается, появляется техническая сетка: одна клетка равна 5 м, подписи осей и сторон света.
+- До 10 точек. Клик по сетке ставит точку, повторный клик рядом удаляет её. Кнопка «Точка» добавляет точку из свободной позиции, «Очистить» удаляет все.
+- Расстояние и время считаются по учебной крейсерской скорости 12 м/с, около 43 км/ч. Это правдоподобный, но упрощённый ориентир для класса 5″, он подписан в интерфейсе.
+- Кнопка «Лететь» запускает полёт по маршруту с разворотом по курсу и изменением высоты. «Стоп» останавливает. По завершении полёт возвращается в исходную позу.
+- Точки сохраняются при выходе и повторном входе в режим в рамках страницы.
+- При `prefers-reduced-motion` полёт завершается почти сразу, без длинной анимации, и вызывает тот же обработчик завершения.
+- Тексты режима есть на русском и английском.
+
+---
+
+## 7. Проверка и производительность
+
+### Вёрстка и доступность
+
+- `npm --prefix site run typecheck` и `npm --prefix site run build` проходят без ошибок.
+- Playwright на 1512×900, 1366×768, 1280×720 и 390×844: горизонтальной прокрутки нет, ошибок в консоли 0, пересечений выносок 0, выходов карточек за сцену 0.
+- На низких ноутбуках 1366×768 и 1280×720 правая колонка с карточкой прокручивается, поэтому все три вкладки и текст детали доступны без уменьшения шрифта.
+- На 390×844 сцена и карточки читаются, ширина документа не превышает экран.
+- Кнопки имеют `aria-label`, вкладки имеют роли `tab` и `tablist`, статусы используют `role="status"`, у 3D-сцены есть текстовое описание, фокус с клавиатуры видим.
+- При `prefers-reduced-motion` отключаются пульсации, «поп» выбора, длинные переходы камеры и анимация полёта по маршруту.
+
+### Бюджет и измерение
+
+Ориентир: не более 600 draw calls и 350 000 треугольников на полную сцену. Измерение в Chromium со SwiftShader через `renderer.info`:
+
+- 285 draw calls;
+- 99 110 треугольников отрисовано, 58 412 уникальных треугольников геометрии;
+- 171 сетка, 136 геометрий, 19 текстур, 10 шейдерных программ, 117 объектов с тенью.
+
+Запас по бюджету большой, оптимизация уровня объединения или инстансинга не потребовалась.
+
+### Ответы на типичные проблемы
+
+- Модель собирается без внешних файлов и шрифтов из сети, сайт работает после статической сборки.
+- Если WebGL недоступен, выводится текстовое сообщение с объяснением, контент и источники остаются доступны.
+- Названия и тексты вынесены в `parts.ts`, `chapters.ts`, `sources.ts`, `ui.ts`, `sim/strings.ts`, поэтому правка контента не требует изменения геометрии.
+- Состояние симулятора при перезагрузке очищается от `armed: true`, поэтому дрон не остаётся «вооружённым» после обновления страницы.
+
+---
+
+## 8. Ограничения и дальнейшие шаги
+
+- Симулятор не считает полноценную динамику: нет связанного движения четырёх моторов по осям, ветра и реальной аэродинамики. Это учебная модель связей между тягой, массой, напряжением и центровкой.
+- Модель 3D стилизована, это не фотограмметрия и не точная копия конкретной рамы.
+- Нет реального полёта, аккаунтов, серверной части и аналитики. Сайт полностью статический.
+- Впереди по смыслу проекта: короткий тест по деталям для самопроверки, короткий видеоразбор полёта и новые сценарии в симуляторе. Эти пункты совпадают с последним слайдом презентации.
+
+Дальше при изменении геометрии или интерфейса нужно повторять проверку коллизий выносок, замер `renderer.info` и сценарии симулятора и маршрута, чтобы не выйти за бюджет и не сломать адаптив.

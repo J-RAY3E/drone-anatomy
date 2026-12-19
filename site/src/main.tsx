@@ -14,5 +14,6 @@ import '@fontsource/jetbrains-mono/700.css';
 import './styles/app.css';
 import App from './App';
 import './styles/reference-ui.css';
+import './styles/theme-itmo.css';
 
 createRoot(document.getElementById('root')!).render(<App />);

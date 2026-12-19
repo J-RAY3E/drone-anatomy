@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Brand } from './components/Brand';
+import { CourseModal } from './components/CourseModal';
 import { Drawer } from './components/Drawer';
 import { InfoCard } from './components/InfoCard';
+import { Icon } from './components/Icon';
 import { Lessons } from './components/Lessons';
 import { Sidebar, type DrawerKind } from './components/Sidebar';
 import { SimCard } from './components/SimCard';
@@ -10,7 +12,7 @@ import { Stage, type StageHandle } from './components/Stage';
 import { StatsCard } from './components/StatsCard';
 import { CHAPTERS } from './data/chapters';
 import { PART_ORDER, PARTS } from './data/parts';
-import type { FlowMode, Lang, PartId } from './data/types';
+import type { FlowMode, Lang, PartId, Theme } from './data/types';
 import { UI } from './data/ui';
 import { SIM_DEFAULTS, sanitizeConfig, type SimConfig } from './sim/model';
 import { EXPLODED_POSE } from './three/DroneScene';
@@ -19,9 +21,10 @@ const LS = {
   lang: 'da_lang',
   explored: 'da_explored',
   visited: 'da_visited',
-  labels: 'da_labels',
+  labels: 'da_labels_v2',
   reduce: 'da_reduce',
   sim: 'da_sim',
+  theme: 'da_theme',
 };
 
 function read(key: string): string | null {
@@ -61,13 +64,14 @@ const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
 const FLOW_ORDER: FlowMode[] = ['off', 'power', 'signal'];
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>(() => (read(LS.lang) === 'es' ? 'es' : 'ru'));
+  const [lang, setLang] = useState<Lang>(() => (read(LS.lang) === 'en' ? 'en' : 'ru'));
   const [chapterId, setChapterId] = useState<string>('intro');
   const [selectedPart, setSelectedPart] = useState<PartId | null>(null);
   const [hoveredPart, setHoveredPart] = useState<PartId | null>(null);
   const [explode, setExplode] = useState<number>(CHAPTERS[0].preset.explode);
   const [flow, setFlow] = useState<FlowMode>(CHAPTERS[0].preset.flow);
   const [labels, setLabels] = useState<boolean>(() => readBool(LS.labels, true));
+  const [theme, setTheme] = useState<Theme>(() => (read(LS.theme) === 'coffee' ? 'coffee' : 'itmo'));
   const [reduceMotion, setReduceMotion] = useState<boolean>(() => {
     const saved = read(LS.reduce);
     if (saved === '1') return true;
@@ -91,6 +95,8 @@ export default function App() {
   });
   const [drawer, setDrawer] = useState<DrawerKind>(null);
   const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [courseModal, setCourseModal] = useState<'welcome' | 'complete' | null>('welcome');
+  const [simOpen, setSimOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [simFlash, setSimFlash] = useState(false);
 
@@ -109,12 +115,13 @@ export default function App() {
     document.title =
       lang === 'ru'
         ? 'Анатомия дрона: интерактивный 3D-справочник'
-        : 'Anatomía del dron: guía 3D interactiva';
+        : 'Drone anatomy: interactive 3D guide';
   }, [lang]);
 
   useEffect(() => write(LS.explored, JSON.stringify(explored)), [explored]);
   useEffect(() => write(LS.visited, JSON.stringify(visited)), [visited]);
   useEffect(() => write(LS.labels, labels ? '1' : '0'), [labels]);
+  useEffect(() => write(LS.theme, theme), [theme]);
   useEffect(() => write(LS.reduce, reduceMotion ? '1' : '0'), [reduceMotion]);
   useEffect(() => write(LS.sim, JSON.stringify(sim)), [sim]);
 
@@ -131,6 +138,7 @@ export default function App() {
     if (!ch) return;
     setChapterId(id);
     setSelectedPart(null);
+    setSimOpen(false);
     setHoveredPart(null);
     setExplode(ch.preset.explode);
     setFlow(ch.preset.flow);
@@ -145,6 +153,7 @@ export default function App() {
 
   const selectPart = useCallback((id: PartId | null) => {
     setSelectedPart(id);
+    setSimOpen(false);
     if (id) {
       setExplored((prev) => (prev.includes(id) ? prev : [...prev, id]));
     }
@@ -168,8 +177,16 @@ export default function App() {
 
   const nextChapter = useCallback(() => {
     if (chapterIdx < CHAPTERS.length - 1) goChapter(CHAPTERS[chapterIdx + 1].id);
-    else goChapter('intro');
-  }, [chapterIdx, goChapter]);
+    else {
+      const firstUnvisited = CHAPTERS.find((item) => !visited.includes(item.id));
+      if (firstUnvisited) goChapter(firstUnvisited.id);
+      else {
+        setSelectedPart(null);
+        setSimOpen(false);
+        setCourseModal('complete');
+      }
+    }
+  }, [chapterIdx, goChapter, visited]);
 
   const selectPartByOffset = useCallback(
     (offset: number) => {
@@ -184,19 +201,30 @@ export default function App() {
     setSim((prev) => (prev.armed ? { ...prev, armed: false, throttle: 0 } : { ...prev, armed: true }));
   }, []);
 
-  const focusSim = useCallback(() => {
-    simRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+  const toggleSim = useCallback(() => setSimOpen((v) => !v), []);
+
+  // The simulator is a dedicated panel in the rail: open it from the sidebar,
+  // bring it into view on narrow screens, and never keep a hidden armed state.
+  useEffect(() => {
+    if (!simOpen) {
+      setSim((prev) => (prev.armed ? { ...prev, armed: false, throttle: 0 } : prev));
+      return;
+    }
+    const raf = requestAnimationFrame(() => {
+      simRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+    });
     setSimFlash(true);
     if (flashTimer.current) window.clearTimeout(flashTimer.current);
     flashTimer.current = window.setTimeout(() => setSimFlash(false), 1400);
-  }, [reduceMotion]);
+    return () => cancelAnimationFrame(raf);
+  }, [simOpen, reduceMotion]);
 
   const resetProgress = useCallback(() => {
     setExplored([]);
     setVisited([chapterId]);
   }, [chapterId]);
 
-  const toggleLang = useCallback(() => setLang((l) => (l === 'ru' ? 'es' : 'ru')), []);
+  const toggleLang = useCallback(() => setLang((l) => (l === 'ru' ? 'en' : 'ru')), []);
 
   // ------------------------------------------------------------- global shortcuts
   useEffect(() => {
@@ -206,12 +234,14 @@ export default function App() {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       if (e.key === 'Escape') {
+        if (courseModal) return;
         if (sourcesOpen) setSourcesOpen(false);
         else if (drawer) setDrawer(null);
+        else if (simOpen) setSimOpen(false);
         else if (selectedPart) setSelectedPart(null);
         return;
       }
-      if (sourcesOpen || drawer) return;
+      if (sourcesOpen || drawer || courseModal) return;
       const k = e.key.toLowerCase();
       if (k === 'x') {
         e.preventDefault();
@@ -226,20 +256,19 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [sourcesOpen, drawer, selectedPart, toggleExploded, cycleFlow, toggleLabels]);
+  }, [sourcesOpen, drawer, simOpen, selectedPart, courseModal, toggleExploded, cycleFlow, toggleLabels]);
 
   return (
-    <div className={`app ${reduceMotion ? 'reduce-motion' : ''}`}>
+    <div className={`app ${reduceMotion ? 'reduce-motion' : ''}`} data-theme={theme}>
       <Sidebar
         lang={lang}
         activeDrawer={drawer}
+        simOpen={simOpen}
         onHome={() => goChapter('intro')}
-        onToggleLang={toggleLang}
         onOpenChapters={() => setDrawer(drawer === 'chapters' ? null : 'chapters')}
         onOpenParts={() => setDrawer(drawer === 'parts' ? null : 'parts')}
-        onFocusSim={focusSim}
+        onFocusSim={toggleSim}
         onOpenSettings={() => setDrawer(drawer === 'settings' ? null : 'settings')}
-        onOpenSources={() => setSourcesOpen(true)}
       />
 
       <div className="main">
@@ -271,26 +300,40 @@ export default function App() {
             onReady={() => setReady(true)}
           />
 
-          <aside className="rail" aria-label={lang === 'ru' ? 'Сведения и симулятор' : 'Información y simulador'}>
-            <InfoCard
-              key={selectedPart ?? chapter.id}
-              lang={lang}
-              part={selectedPart ? PARTS[selectedPart] : null}
-              chapter={chapter}
-              chapterIdx={chapterIdx}
-              chapterCount={CHAPTERS.length}
-              explored={explored}
-              onSelectPart={selectPart}
-              onBackToChapter={() => setSelectedPart(null)}
-              onPrevChapter={prevChapter}
-              onNextChapter={nextChapter}
-              onPrevPart={() => selectPartByOffset(-1)}
-              onNextPart={() => selectPartByOffset(1)}
-              onOpenSources={() => setSourcesOpen(true)}
-            />
-            <div ref={simRef} className={`sim-wrap ${simFlash ? 'is-flash' : ''}`}>
-              <SimCard lang={lang} config={sim} onChange={setSim} onToggleArm={toggleArm} />
-            </div>
+          <aside
+            className="rail"
+            aria-label={
+              lang === 'ru'
+                ? simOpen
+                  ? 'Симулятор'
+                  : 'Сведения'
+                : simOpen
+                  ? 'Simulator'
+                  : 'Info'
+            }
+          >
+            {simOpen ? (
+              <div ref={simRef} className={`sim-wrap sim-panel ${simFlash ? 'is-flash' : ''}`}>
+                <SimCard lang={lang} config={sim} onChange={setSim} onToggleArm={toggleArm} />
+              </div>
+            ) : (
+              <InfoCard
+                key={selectedPart ?? chapter.id}
+                lang={lang}
+                part={selectedPart ? PARTS[selectedPart] : null}
+                chapter={chapter}
+                chapterIdx={chapterIdx}
+                chapterCount={CHAPTERS.length}
+                explored={explored}
+                onSelectPart={selectPart}
+                onBackToChapter={() => setSelectedPart(null)}
+                onPrevChapter={prevChapter}
+                onNextChapter={nextChapter}
+                onPrevPart={() => selectPartByOffset(-1)}
+                onNextPart={() => selectPartByOffset(1)}
+                onOpenSources={() => setSourcesOpen(true)}
+              />
+            )}
           </aside>
         </div>
 
@@ -302,6 +345,16 @@ export default function App() {
             <button type="button" className="foot-link" onClick={() => setSourcesOpen(true)}>
               {t.sourcesBtn}
             </button>
+            <a
+              className="foot-author"
+              href="https://github.com/J-RAY3E/drone-anatomy"
+              target="_blank"
+              rel="noopener noreferrer"
+              title={lang === 'ru' ? 'Автор проекта на GitHub' : 'Project author on GitHub'}
+            >
+              <Icon name="git" size={13} />
+              <span>Jean Carlo</span>
+            </a>
             <span className="mono foot-credit">{t.footCredit}</span>
           </span>
         </footer>
@@ -318,18 +371,30 @@ export default function App() {
           selectedPart={selectedPart}
           labels={labels}
           reduceMotion={reduceMotion}
+          theme={theme}
           onClose={() => setDrawer(null)}
           onSelectChapter={goChapter}
           onSelectPart={(id) => selectPart(id)}
           onLang={setLang}
           onLabels={setLabels}
           onReduceMotion={setReduceMotion}
+          onTheme={setTheme}
           onResetProgress={resetProgress}
           onOpenSources={() => setSourcesOpen(true)}
         />
       )}
 
       <SourcesModal open={sourcesOpen} lang={lang} onClose={() => setSourcesOpen(false)} />
+      {courseModal && (
+        <CourseModal
+          mode={courseModal}
+          lang={lang}
+          onAction={() => {
+            if (courseModal === 'complete') goChapter('intro');
+            setCourseModal(null);
+          }}
+        />
+      )}
     </div>
   );
 }

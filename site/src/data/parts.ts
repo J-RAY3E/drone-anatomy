@@ -20,7 +20,7 @@ export const PARTS: Record<PartId, Part> = {
     id: 'frame',
     icon: 'frame',
     color: '#157f7d',
-    tag: 'X-рама',
+    tag: { ru: 'X-рама', en: 'X frame' },
     anchor: [0.62, 0.2, 0.62],
     callout: { x: 61, y: 81, w: 196, from: 'top' },
     text: {
@@ -35,10 +35,10 @@ export const PARTS: Record<PartId, Part> = {
         connections:
           'К лучам крепятся моторы, а между нижней и верхней пластинами на стойках стоит «стек» из ESC и полётного контроллера. Сверху на ремнях закреплён аккумулятор, спереди в защитной клетке стоит FPV-камера.',
         specs: [
-          { label: 'Компоновка', value: 'X-рама' },
+          { label: 'База класса 5″', value: '220-240 мм' },
+          { label: 'Толщина лучей', value: '5-6 мм' },
+          { label: 'Масса рамы', value: '80-130 г' },
           { label: 'Материал', value: 'углеволокно' },
-          { label: 'Назначение', value: 'несущая основа' },
-          { label: 'Проверка', value: 'лучи и крепёж' },
         ],
         note:
           'Трещины в углеволокне появляются у моторов и стоек. Осматривайте лучи и крепёж перед каждым полётом: треснувший луч может сломаться в воздухе.',
@@ -51,7 +51,7 @@ export const PARTS: Record<PartId, Part> = {
           {
             title: 'Как это работает',
             text:
-              'Жёсткость углеволокна сохраняет геометрию: лучи почти не гнутся, моторы остаются в одной плоскости, и тяга идёт строго вниз. Вибрации от винтов уходят в раму и гасятся мягким креплением полётного контроллера. Чем жёстче рама, тем чище сигнал гироскопа.',
+              'Жёсткая рама помогает сохранять геометрию, а уровень вибраций зависит также от винтов, моторов и способа крепления контроллера.',
           },
           {
             title: 'Что ломается и типичные ошибки',
@@ -61,48 +61,48 @@ export const PARTS: Record<PartId, Part> = {
           {
             title: 'Практика: выбор и обслуживание',
             text:
-              'Для пятидюймового дрона выбирайте раму в компоновке X с запасом места под электронику и креплением под камеру. После краша проверяйте винты и лучи, треснувшую деталь меняйте, а не выпрямляйте, и фиксируйте резьбовые соединения синим фиксатором.',
+              'Для пятидюймового дрона выбирайте раму в компоновке X с креплениями под нужную электронику и камеру. Размеры и масса в карточке служат ориентиром для класса, а не спецификацией конкретной рамы. После удара осмотрите лучи и крепёж; повреждённый луч замените, а момент затяжки проверьте по документации рамы.',
           },
         ],
       },
-      es: {
-        name: 'Chasis',
-        nameFull: 'Chasis estructural',
-        short: 'Estructura que sostiene todo y fija la geometría',
+      en: {
+        name: 'Frame',
+        nameFull: 'Structural frame',
+        short: 'Structure that holds everything and sets the geometry',
         overview:
-          'El chasis es el esqueleto del cuadricóptero. En los drones FPV se fabrica en fibra de carbono: es rígida, ligera y amortigua parte de las vibraciones. La configuración X hace que los cuatro brazos salgan en diagonal y que los motores queden en las esquinas de un cuadrado.',
+          'The frame is the skeleton of the quadcopter. FPV drones use carbon fibre: it is rigid, light and damps part of the vibrations. The X layout sends the four arms out diagonally, placing the motors at the corners of a square.',
         role:
-          'El chasis sostiene motores, electrónica y batería, y mantiene su posición relativa bajo carga. De su rigidez depende la precisión con la que el giróscopo percibe el movimiento. Las vibraciones de motores y hélices son el principal enemigo de la estabilidad.',
+          'The frame holds the motors, electronics and battery, and keeps their relative position under load. Its stiffness determines how accurately the gyroscope senses movement. Vibrations from motors and propellers are the main enemy of stability.',
         connections:
-          'En los brazos van los motores y, entre las placas inferior y superior, sobre separadores, se monta la torre de ESC y controladora de vuelo. Arriba, sujeta con correas, va la batería; delante, en su caja, la cámara FPV.',
+          'The motors mount on the arms, and between the bottom and top plates, on standoffs, sits the stack with the ESC and flight controller. On top, held by straps, goes the battery; at the front, in its cage, sits the FPV camera.',
         specs: [
-          { label: 'Configuración', value: 'X' },
-          { label: 'Material', value: 'fibra de carbono' },
-          { label: 'Función', value: 'base estructural' },
-          { label: 'Revisión', value: 'brazos y tornillería' },
+          { label: 'Layout', value: 'X' },
+          { label: 'Material', value: 'carbon fibre' },
+          { label: 'Purpose', value: 'structural base' },
+          { label: 'Check', value: 'arms and fasteners' },
         ],
         note:
-          'Las grietas en el carbono aparecen junto a motores y separadores. Revisa brazos y tornillería antes de cada vuelo: un brazo agrietado se rompe en el aire.',
+          'Carbon cracks appear next to the motors and standoffs. Check the arms and fasteners before every flight: a cracked arm can snap in the air.',
         guide: [
           {
-            title: 'Para qué sirve',
+            title: 'Why it matters',
             text:
-              'El chasis es el bastidor y el parachoques: fija la posición de los motores, separa las hélices para que no se toquen y se lleva el golpe en cada caída. De su diseño depende dónde queda la batería y si hay sitio para la electrónica y la cámara.',
+              'The frame is the chassis and the bumper: it fixes the motor positions, keeps the propellers apart so they do not touch, and takes the impact of every crash. Its design determines where the battery sits and whether there is room for the electronics and camera.',
           },
           {
-            title: 'Cómo funciona',
+            title: 'How it works',
             text:
-              'La rigidez del carbono conserva la geometría: los brazos apenas flexionan, los motores siguen en un mismo plano y el empuje va recto hacia abajo. Las vibraciones de las hélices llegan al chasis y las absorbe el montaje blando de la controladora. Cuanto más rígido es el conjunto, más limpia es la señal del giróscopo.',
+              'The stiffness of carbon keeps the geometry: the arms barely flex, the motors stay in one plane and thrust points straight down. Propeller vibrations reach the frame and are absorbed by the soft mounting of the flight controller. The stiffer the assembly, the cleaner the gyroscope signal.',
           },
           {
-            title: 'Qué falla y errores típicos',
+            title: 'What fails and typical mistakes',
             text:
-              'Lo típico son grietas en los brazos junto a los motores y en los agujeros de los separadores, sobre todo tras un aterrizaje duro. Revisa el carbono a contraluz. Errores de montaje: tornillos de motor apretados de más, falta de fijatornillos o batería descentrada; el dron se cae a un lado.',
+              'Cracks usually appear on the arms next to the motors and at the standoff holes, especially after a hard landing. Check the carbon against the light. Assembly mistakes: overtightened motor screws, missing threadlocker or an off-centre battery; the drone then dips to one side.',
           },
           {
-            title: 'Práctica: elección y mantenimiento',
+            title: 'Practice: choosing and maintenance',
             text:
-              'Para un dron de cinco pulgadas elige un chasis en X con sitio para la electrónica y soporte para la cámara. Revisa la tornillería tras cada golpe, sustituye el brazo dañado en vez de enderezarlo y monta los tornillos con fijador azul.',
+              'For a 5-inch drone, pick an X frame with room for the electronics and a camera mount. Check the fasteners after every impact, replace a damaged arm instead of bending it back, and fit screws with blue threadlocker.',
           },
         ],
       },
@@ -113,7 +113,7 @@ export const PARTS: Record<PartId, Part> = {
     id: 'motor',
     icon: 'motor',
     color: '#157f7d',
-    tag: '×4',
+    tag: { ru: '×4', en: '×4' },
     anchor: [0.86, 0.38, 0.86],
     callout: { x: 78, y: 3, w: 190, from: 'bottom' },
     text: {
@@ -124,13 +124,13 @@ export const PARTS: Record<PartId, Part> = {
         overview:
           'На квадрокоптере четыре бесколлекторных мотора. У них нет щёток: обмотки статора неподвижны, а колокол с постоянными магнитами вращается снаружи. Поочерёдно подаёт ток на обмотки электронный регулятор оборотов, ESC.',
         role:
-          'Мотор раскручивает винт. Его главная характеристика KV показывает, сколько оборотов в минуту мотор даёт на каждом вольте без нагрузки. Чем выше KV, тем быстрее крутится винт, но тем больше ток и нагрев. Под нагрузкой обороты всегда ниже расчётных.',
+          'Мотор раскручивает винт. KV приблизительно показывает число оборотов в минуту на вольт без нагрузки. Само по себе более высокое KV не означает больший ток: ток и нагрев зависят также от напряжения, винта, режима и нагрузки.',
         connections:
           'Питание приходит от ESC по трём фазным проводам. Направление вращения меняют перестановкой любых двух проводов.',
         specs: [
           { label: 'Тип', value: 'бесколлекторный' },
-          { label: 'Питание', value: 'три фазы от ESC' },
-          { label: 'Характеристика', value: 'KV' },
+          { label: 'Статор класса 5″', value: 'типичный размер 2207' },
+          { label: 'KV для 6S', value: '1750-1950, ориентир' },
           { label: 'Износ', value: 'подшипники и вал' },
         ],
         note:
@@ -144,7 +144,7 @@ export const PARTS: Record<PartId, Part> = {
           {
             title: 'Как это работает',
             text:
-              'ESC по очереди подаёт ток на три обмотки, и вращающееся поле статора увлекает за собой колокол с магнитами. KV показывает обороты на вольт без нагрузки, поэтому более высокое напряжение и большее KV дают более высокие обороты. С винтом обороты падают, а ток растёт.',
+              'ESC по очереди подаёт ток на три обмотки, и вращающееся поле статора увлекает за собой колокол с магнитами. KV приблизительно показывает обороты на вольт без нагрузки. Под винтом мотор вращается медленнее и потребляет больше тока, чем на холостом ходу; фактические обороты, тяга и ток зависят от напряжения, винта и режима.',
           },
           {
             title: 'Что ломается и типичные ошибки',
@@ -154,48 +154,48 @@ export const PARTS: Record<PartId, Part> = {
           {
             title: 'Практика: выбор и обслуживание',
             text:
-              'Мотор подбирают под напряжение и винт. Для спокойных и грузоподъёмных конфигураций обычно берут более низкое KV, для скорости и резкости повыше. Меняйте подшипники при люфте, не заливайте смазку в колокол и очищайте мотор от песка после полётов.',
+              'Мотор подбирают совместно с напряжением батареи и винтом. Значения 2207 и 1750-1950 KV в карточке относятся к типичным ориентирам 5″ FPV на 6S, а не ко всем моторам. Проверяйте таблицы производителя для конкретной пары «мотор и винт».',
           },
         ],
       },
-      es: {
+      en: {
         name: 'Motor',
-        nameFull: 'Motor brushless',
-        short: 'Convierte electricidad en par y empuje',
+        nameFull: 'Brushless motor',
+        short: 'Turns electricity into torque and thrust',
         overview:
-          'El cuadricóptero lleva cuatro motores brushless de rotor externo. No tienen escobillas: los devanados del estátor están fijos y la campana con imanes gira por fuera. El ESC se encarga de conmutar la corriente por las fases.',
+          'A quadcopter carries four brushless outrunner motors. They have no brushes: the stator windings are fixed and the bell with magnets spins on the outside. The ESC switches current through the phases.',
         role:
-          'El motor hace girar la hélice. Su dato clave es el KV, que indica las vueltas por minuto por cada voltio sin carga. A más KV, más vueltas y más consumo; con hélice montada las vueltas siempre son menores.',
+          'The motor spins the propeller. Its key figure is KV, the no-load revolutions per minute per volt. Higher KV means more rpm and more current draw; with a propeller fitted, rpm is always lower.',
         connections:
-          'Recibe alimentación del ESC por tres cables de fase. El sentido de giro se invierte intercambiando dos cables cualesquiera.',
+          'It gets power from the ESC through three phase wires. The direction of rotation reverses by swapping any two wires.',
         specs: [
-          { label: 'Tipo', value: 'brushless' },
-          { label: 'Alimentación', value: 'tres fases del ESC' },
-          { label: 'Dato clave', value: 'KV' },
-          { label: 'Desgaste', value: 'rodamientos y eje' },
+          { label: 'Type', value: 'brushless' },
+          { label: 'Supply', value: 'three ESC phases' },
+          { label: 'Key figure', value: 'KV' },
+          { label: 'Wear', value: 'bearings and shaft' },
         ],
         note:
-          'Un motor que se calienta suele estar sobrecargado por la hélice o tener un rodamiento gastado. No toques la campana al aterrizar: quema.',
+          'A motor that runs hot is usually overloaded by its propeller or has a worn bearing. Do not touch the bell after landing: it burns.',
         guide: [
           {
-            title: 'Para qué sirve',
+            title: 'Why it matters',
             text:
-              'Los cuatro motores generan todo el empuje del dron. Cada uno mueve su hélice y, en conjunto, permiten tanto flotar como frenar en seco, salir de un picado o aguantar el viento. El margen de empuje debe superar varias veces el peso del aparato.',
+              'The four motors produce all of the drone thrust. Each one drives its propeller and together they let the craft hover, brake hard, pull out of a dive or hold against the wind. Thrust margin must be several times the weight of the craft.',
           },
           {
-            title: 'Cómo funciona',
+            title: 'How it works',
             text:
-              'El ESC alimenta por turnos las tres bobinas y el campo del estátor arrastra la campana con imanes. El KV indica las vueltas por voltio sin carga, así que más tensión y más KV dan más vueltas. Con hélice, las vueltas bajan y la corriente sube.',
+              'The ESC feeds the three coils in turn and the stator field drags round the bell with magnets. KV gives revolutions per volt with no load, so more voltage and higher KV mean more rpm. With a propeller fitted, rpm drops and current rises.',
           },
           {
-            title: 'Qué falla y errores típicos',
+            title: 'What fails and typical mistakes',
             text:
-              'Un motor que se calienta y empuja menos suele tener un rodamiento gastado, el eje doblado o una hélice demasiado exigente. Chasquidos y holgura en la campana delatan el rodamiento; tirones al acelerar, un tornillo flojo o una fase cambiada. Tras un golpe, gira la campana a mano.',
+              'A motor that gets hot and produces less thrust often has a worn bearing, a bent shaft or a propeller that is too demanding. Clicking and play in the bell point to the bearing; twitching under throttle, to a loose screw or a swapped phase. After an impact, turn the bell by hand.',
           },
           {
-            title: 'Práctica: elección y mantenimiento',
+            title: 'Practice: choosing and maintenance',
             text:
-              'El motor se elige para la tensión y la hélice previstas. Para configuraciones suaves y de carga suele ir un KV más bajo; para velocidad y respuesta, más alto. Cambia los rodamientos cuando haya holgura, no metas grasa en la campana y limpia el motor tras volar en arena.',
+              'Choose the motor for the planned voltage and propeller. Smooth, load-carrying setups usually use lower KV; speed and response, higher KV. Replace bearings when there is play, do not pack grease into the bell, and clean the motor after flying in sand.',
           },
         ],
       },
@@ -206,7 +206,7 @@ export const PARTS: Record<PartId, Part> = {
     id: 'prop',
     icon: 'prop',
     color: '#157f7d',
-    tag: '3 лопасти',
+    tag: { ru: '3 лопасти', en: '3 blades' },
     anchor: [-0.66, 0.46, 0.56],
     callout: { x: 1, y: 3, w: 196, from: 'bottom' },
     text: {
@@ -217,14 +217,14 @@ export const PARTS: Record<PartId, Part> = {
         overview:
           'Воздушный винт похож на маленькое крыло, закрученное вокруг ступицы. Вращаясь, он создаёт разрежение над лопастями и отбрасывает воздух вниз, а по третьему закону Ньютона дрон получает тягу вверх.',
         role:
-          'Характер винта определяют диаметр и шаг. Шаг показывает, насколько далеко винт продвинулся бы за один оборот в идеальной среде. Трёхлопастные винты дают больше тяги и отзывчивости, но расходуют больше энергии, чем двухлопастные.',
+          'Основные параметры винта: диаметр, шаг и число лопастей. Шаг показывает условное продвижение за оборот в идеальной среде. При одинаковых диаметре и шаге трёхлопастный винт обычно сильнее нагружает мотор, чем двухлопастный; точный эффект зависит от профиля и всей силовой установки.',
         connections:
           'Винт крепится гайкой на валу мотора. Диагонально противоположные винты вращаются в одну сторону и имеют одинаковый шаг: пара CW и пара CCW компенсируют реактивный момент.',
         specs: [
+          { label: 'Диаметр класса 5″', value: 'около 5,1″' },
           { label: 'Тип', value: 'трёхлопастный винт' },
           { label: 'Пара', value: 'CW и CCW по диагонали' },
-          { label: 'Крепление', value: 'гайка на валу' },
-          { label: 'Расходник', value: 'меняют после краша' },
+          { label: 'Шаг', value: 'зависит от модели винта' },
         ],
         note:
           'Перепутанный винт считается частой ошибкой новичка: дрон не взлетит или опрокинется. Берегите пальцы: на рабочих оборотах лопасти опасны.',
@@ -237,7 +237,7 @@ export const PARTS: Record<PartId, Part> = {
           {
             title: 'Как это работает',
             text:
-              'Каждая лопасть работает как маленькое крыло: она загоняет воздух вниз и создаёт разрежение сверху. Шаг определяет, сколько воздуха винт захватывает за оборот. Три лопасти дают больше тяги и отклика, но сильнее нагружают мотор и быстрее сажают батарею.',
+              'Каждая лопасть создаёт поток воздуха вниз и тягу вверх. Шаг и профиль влияют на нагрузку и поток. При одинаковом диаметре и шаге три лопасти обычно сильнее нагружают мотор, чем две; результат также зависит от формы винта, оборотов и мотора.',
           },
           {
             title: 'Что ломается и типичные ошибки',
@@ -247,48 +247,48 @@ export const PARTS: Record<PartId, Part> = {
           {
             title: 'Практика: выбор и обслуживание',
             text:
-              'Винты подбирают под мотор и стиль полёта: высокий шаг даёт скорость и резкость, низкий плавность и экономию. Затягивайте гайку рукой, держите запасные комплекты и не смешивайте модели, иначе дрон будет разбалансирован.',
+              'Винт подбирают под мотор, батарею и требуемый режим. Диаметр 5,1″ в карточке служит ориентиром класса 5″, а шаг нужно сверять с конкретной моделью. Перед полётом проверьте маркировку CW/CCW, состояние лопастей и рекомендации производителя мотора.',
           },
         ],
       },
-      es: {
-        name: 'Hélice',
-        nameFull: 'Hélice de paso fijo',
-        short: 'Empuja el aire hacia abajo y hace subir el dron',
+      en: {
+        name: 'Propeller',
+        nameFull: 'Fixed-pitch propeller',
+        short: 'Pushes air down and lifts the drone',
         overview:
-          'La hélice se parece a un ala pequeña retorcida alrededor del buje. Al girar crea baja presión sobre las palas y lanza el aire hacia abajo; por la tercera ley de Newton el dron recibe un empuje hacia arriba.',
+          'A propeller is like a small wing twisted around the hub. As it spins it creates low pressure above the blades and throws air downward; by the third law of motion the drone receives upward thrust.',
         role:
-          'Su carácter lo definen el diámetro y el paso. El paso indica cuánto avanzaría la hélice en una vuelta en condiciones ideales. Las hélices de tres palas dan más empuje y respuesta, pero gastan más energía que las de dos.',
+          'Its character is set by diameter and pitch. Pitch is how far the propeller would advance in one turn under ideal conditions. Three-blade propellers give more thrust and response, but use more energy than two-blade ones.',
         connections:
-          'Se fija con una tuerca al eje del motor. Las hélices diagonalmente opuestas giran en el mismo sentido y comparten paso: una pareja CW y otra CCW compensan el par reactivo.',
+          'It attaches to the motor shaft with a nut. Diagonally opposite propellers spin the same way and share pitch: one CW pair and one CCW pair cancel reactive torque.',
         specs: [
-          { label: 'Tipo', value: 'hélice de tres palas' },
-          { label: 'Pareja', value: 'CW y CCW en diagonal' },
-          { label: 'Fijación', value: 'tuerca en el eje' },
-          { label: 'Consumible', value: 'se cambia tras cada golpe' },
+          { label: 'Type', value: 'three-blade propeller' },
+          { label: 'Pairs', value: 'CW and CCW on the diagonal' },
+          { label: 'Mounting', value: 'nut on the shaft' },
+          { label: 'Consumable', value: 'replaced after every impact' },
         ],
         note:
-          'Montar una hélice invertida es un error típico: el dron no despega o vuelca. Cuidado con los dedos: a régimen de vuelo las palas cortan.',
+          'Fitting a propeller upside down is a classic mistake: the drone will not take off or flips over. Watch your fingers: at flight rpm the blades cut.',
         guide: [
           {
-            title: 'Para qué sirve',
+            title: 'Why it matters',
             text:
-              'La hélice convierte las revoluciones del motor en empuje. Cuatro hélices sostienen el dron y lo aceleran en una fracción de segundo. Es la pieza más barata y la que más se rompe, así que se cambia sin dudar tras cada golpe.',
+              'The propeller turns motor rpm into thrust. Four propellers hold the drone up and accelerate it in a fraction of a second. It is the cheapest part and the one that breaks most often, so replace it without hesitation after every impact.',
           },
           {
-            title: 'Cómo funciona',
+            title: 'How it works',
             text:
-              'Cada pala funciona como un ala pequeña: empuja el aire hacia abajo y genera baja presión arriba. El paso determina cuánto aire mueve por vuelta. Tres palas dan más empuje y respuesta, pero cargan más el motor y consumen antes la batería.',
+              'Each blade works like a small wing: it pushes air down and creates low pressure above. Pitch determines how much air it moves per turn. Three blades give more thrust and response, but load the motor more and drain the battery sooner.',
           },
           {
-            title: 'Qué falla y errores típicos',
+            title: 'What fails and typical mistakes',
             text:
-              'Si se confunde el sentido de giro o la diagonal, el dron no despega o vuelca al instante. Una hélice dañada produce vibraciones, silbido agudo y deriva en el OSD. Revisa bordes y puntas después de cada aterrizaje.',
+              'If the spin direction or the diagonal is mixed up, the drone will not take off or flips at once. A damaged propeller causes vibrations, a high-pitched whine and drift on the OSD. Check edges and tips after every landing.',
           },
           {
-            title: 'Práctica: elección y mantenimiento',
+            title: 'Practice: choosing and maintenance',
             text:
-              'Las hélices se eligen según el motor y el estilo de vuelo: más paso da velocidad y contundencia; menos paso, suavidad y autonomía. Aprieta la tuerca con la mano, guarda repuestos y no mezcles modelos, o el dron quedará desequilibrado.',
+              'Choose propellers to match the motor and flight style: more pitch gives speed and punch; less pitch, smoothness and longer flight time. Tighten the nut by hand, keep spares and do not mix models, or the drone will be out of balance.',
           },
         ],
       },
@@ -299,7 +299,7 @@ export const PARTS: Record<PartId, Part> = {
     id: 'battery',
     icon: 'battery',
     color: '#d98b20',
-    tag: 'LiPo 6S',
+    tag: { ru: 'LiPo 6S', en: 'LiPo 6S' },
     anchor: [0, 0.83, -0.15],
     callout: { x: 51, y: 2, w: 196, from: 'bottom' },
     text: {
@@ -308,19 +308,19 @@ export const PARTS: Record<PartId, Part> = {
         nameFull: 'Литий-полимерная батарея (LiPo)',
         short: 'Энергия для моторов и всей электроники',
         overview:
-          'Аккумулятор занимает первое место по массе и запасу энергии среди элементов дрона. В FPV используют литий-полимерные батареи из последовательных ячеек. Маркировка 6S означает, что внутри шесть банок, соединённых последовательно: их напряжение складывается.',
+          'В типичном FPV-квадрокоптере аккумулятор заметно влияет на массу и время полёта. LiPo-батарея состоит из ячеек; маркировка 6S означает шесть ячеек, соединённых последовательно. Значение 6S относится к выбранному примеру сборки, а не ко всем FPV-дронам.',
         role:
-          'Ёмкость определяет запас энергии и примерное время полёта, а токоотдача показывает, какой ток батарея отдаёт без сильной просадки напряжения. Масса аккумулятора становится главным компромиссом между временем полёта и управляемостью.',
+          'Ёмкость в мА·ч показывает электрический заряд, а запас энергии зависит также от напряжения и выражается в Вт·ч. Время полёта зависит от нагрузки и расхода тока. Масса батареи влияет на запас тяги, центровку и управляемость.',
         connections:
           'Через разъём XT60 питание идёт на ESC, от него к моторам, а через встроенный стабилизатор на полётный контроллер, камеру и VTX.',
         specs: [
           { label: 'Тип', value: 'LiPo 6S' },
-          { label: 'Роль', value: 'питание всей системы' },
+          { label: 'Ёмкость примера', value: 'около 1300 мА·ч' },
+          { label: 'Напряжение примера', value: '22,2 В номинал, 25,2 В полный заряд' },
           { label: 'Разъём', value: 'XT60' },
-          { label: 'Безопасность', value: 'заряд и хранение' },
         ],
         note:
-          'LiPo пожароопасен. Не разряжайте его ниже безопасного порога, не заряжайте повреждённую батарею, не оставляйте на солнце и не храните полностью заряженным. Заряжайте в огнестойком мешке и под присмотром, а храните при напряжении хранения.',
+          'Повреждённую или вздутую батарею нельзя заряжать или использовать. Заряжайте исправную LiPo балансирным зарядным устройством, под наблюдением и по инструкции производителя. Огнестойкий чехол не заменяет присмотр и безопасное место зарядки.',
         guide: [
           {
             title: 'Зачем это нужно',
@@ -330,7 +330,7 @@ export const PARTS: Record<PartId, Part> = {
           {
             title: 'Как это работает',
             text:
-              'Каждая ячейка LiPo имеет номинальное напряжение и максимальное напряжение при полном заряде. В последовательной сборке эти значения складываются. Токоотдача показывает, какой ток батарея способна отдать без просадки. В полёте напряжение падает, и OSD предупреждает пилота.',
+              'Для LiPo типичны около 3,7 В на ячейку при номинальном напряжении и до 4,2 В при полном заряде. В батарее 6S напряжения ячеек складываются. Допустимые напряжение хранения и нижний предел разряда сверяйте с документацией конкретной батареи; под нагрузкой напряжение проседает.',
           },
           {
             title: 'Что ломается и типичные ошибки',
@@ -340,48 +340,48 @@ export const PARTS: Record<PartId, Part> = {
           {
             title: 'Практика: выбор и обслуживание',
             text:
-              'Выбирайте батарею под класс дрона и нужный запас энергии, близкую по массе к остальной сборке. Заряжайте током не выше рекомендованного, храните при напряжении хранения, проверяйте разбег напряжений между ячейками и утилизируйте вздутые аккумуляторы.',
+              'Для примера 5″ FPV используется LiPo 6S около 1300 мА·ч; это ориентир, а не универсальная рекомендация. Сверяйте число ячеек, допустимый ток и зарядный режим с ESC, мотором и паспортом батареи. Проверяйте напряжение ячеек и выводите повреждённую батарею из эксплуатации.',
           },
         ],
       },
-      es: {
-        name: 'Batería',
-        nameFull: 'Batería de polímero de litio (LiPo)',
-        short: 'Energía para los motores y toda la electrónica',
+      en: {
+        name: 'Battery',
+        nameFull: 'Lithium polymer battery (LiPo)',
+        short: 'Power for the motors and all the electronics',
         overview:
-          'La batería es el elemento más pesado y con más energía del dron. En FPV se usan baterías de polímero de litio formadas por celdas en serie. La etiqueta 6S indica seis celdas conectadas en serie: sus tensiones se suman.',
+          'The battery is the heaviest and most energy-dense part of the drone. FPV uses lithium polymer batteries built from cells in series. The 6S label means six cells connected in series: their voltages add up.',
         role:
-          'La capacidad marca la energía disponible y la autonomía aproximada, mientras que la tasa de descarga indica cuánta corriente puede entregar sin que caiga la tensión. El peso de la batería es el gran compromiso entre tiempo de vuelo y agilidad.',
+          'Capacity sets the available energy and approximate flight time, while the discharge rating says how much current it can deliver without voltage sag. Battery weight is the big trade-off between flight time and agility.',
         connections:
-          'A través del conector XT60 alimenta el ESC, de ahí pasa a los motores y, mediante el regulador integrado, a la controladora de vuelo, la cámara y el VTX.',
+          'Through the XT60 connector it powers the ESC, and from there the motors; via the onboard regulator it also supplies the flight controller, camera and VTX.',
         specs: [
-          { label: 'Tipo', value: 'LiPo 6S' },
-          { label: 'Función', value: 'alimenta todo el sistema' },
-          { label: 'Conector', value: 'XT60' },
-          { label: 'Seguridad', value: 'carga y almacenaje' },
+          { label: 'Type', value: 'LiPo 6S' },
+          { label: 'Function', value: 'powers the whole system' },
+          { label: 'Connector', value: 'XT60' },
+          { label: 'Safety', value: 'charging and storage' },
         ],
         note:
-          'Las LiPo son inflamables. No las descargues por debajo del límite seguro, no cargues una batería dañada, no las dejes al sol ni guardes una carga completa. Carga en bolsa ignífuga y vigilada, y guarda siempre a tensión de almacenaje.',
+          'LiPo packs are flammable. Do not discharge below the safe limit, do not charge a damaged battery, do not leave it in the sun or store it fully charged. Charge in a fireproof bag under supervision and always store at storage voltage.',
         guide: [
           {
-            title: 'Para qué sirve',
+            title: 'Why it matters',
             text:
-              'La batería es el depósito de combustible del dron. De su capacidad depende la autonomía y, de su peso y colocación, el centrado y el comportamiento del aparato. Mover un poco la batería cambia el equilibrio de forma notable.',
+              'The battery is the fuel tank of the drone. Capacity determines flight time, and its weight and position determine balance and behaviour. Moving the battery a little changes the trim noticeably.',
           },
           {
-            title: 'Cómo funciona',
+            title: 'How it works',
             text:
-              'Cada celda LiPo tiene una tensión nominal y una tensión máxima con carga completa. En una batería en serie estas tensiones se suman. La tasa de descarga indica cuánta corriente puede dar sin hundirse. Durante el vuelo la tensión baja y el OSD avisa al piloto.',
+              'Each LiPo cell has a nominal voltage and a maximum voltage when fully charged. In a series battery these voltages add up. The discharge rating says how much current it can deliver without collapsing. In flight the voltage falls and the OSD warns the pilot.',
           },
           {
-            title: 'Qué falla y errores típicos',
+            title: 'What fails and typical mistakes',
             text:
-              'Lo que mata una LiPo es la descarga profunda, cargar una batería hinchada, guardarla llena o calentarla al sol. Una celda cansada se hunde más al acelerar y pierde capacidad. Una batería hinchada o dañada se retira de inmediato y no se vuelve a probar.',
+              'What kills a LiPo is deep discharge, charging a swollen battery, storing it full or heating it in the sun. A tired cell sags more under throttle and loses capacity. A swollen or damaged battery is retired at once and never tested again.',
           },
           {
-            title: 'Práctica: elección y mantenimiento',
+            title: 'Practice: choosing and maintenance',
             text:
-              'Elige una batería adecuada a la clase del dron y a la autonomía que buscas, con un peso parecido al del resto del conjunto. Carga con la corriente recomendada, guarda a tensión de almacenaje, revisa que las celdas no se desvíen y recicla las baterías hinchadas.',
+              'Choose a battery suited to the drone class and the flight time you want, with a weight close to the rest of the setup. Charge at the recommended current, store at storage voltage, check that the cells stay balanced and recycle swollen batteries.',
           },
         ],
       },
@@ -392,7 +392,7 @@ export const PARTS: Record<PartId, Part> = {
     id: 'esc',
     icon: 'esc',
     color: '#d98b20',
-    tag: '4 в 1',
+    tag: { ru: '4 в 1', en: '4-in-1' },
     anchor: [0.24, 0.235, 0.24],
     callout: { x: 19, y: 80, w: 190, from: 'top' },
     text: {
@@ -403,7 +403,7 @@ export const PARTS: Record<PartId, Part> = {
         overview:
           'Бесколлекторному мотору нужно поочерёдно подавать ток на три обмотки. Этим занимается электронный регулятор оборотов, ESC. На квадрокоптерах чаще всего ставят плату 4 в 1, где четыре регулятора объединены на одной плате.',
         role:
-          'ESC принимает цифровую команду от полётного контроллера и с высокой частотой переключает фазы. Чем выше частота переключения и удачнее прошивка, тем плавнее и отзывчивее работает мотор.',
+          'ESC получает от полётного контроллера команду на обороты по протоколу, например DShot, и электронно коммутирует фазы бесколлекторного мотора. Частота передачи команд и частота переключения силовых ключей различаются; увеличение частоты не гарантирует более плавную работу или меньшие потери.',
         connections:
           'На вход приходят питание от аккумулятора и сигнал от полётного контроллера. На выходе три фазы на каждый из четырёх моторов.',
         specs: [
@@ -413,7 +413,7 @@ export const PARTS: Record<PartId, Part> = {
           { label: 'Протокол', value: 'DShot' },
         ],
         note:
-          'ESC греется во время работы, и это нормально. Дым, запах горелого или вздутый конденсатор требуют немедленной замены. Входной конденсатор гасит выбросы напряжения.',
+          'Нагрев зависит от нагрузки и конструкции ESC. Необычно сильный нагрев, дым, запах гари или повреждённый конденсатор требуют прекратить использование и проверить плату по инструкции производителя. Входной конденсатор сглаживает часть пульсаций питания.',
         guide: [
           {
             title: 'Зачем это нужно',
@@ -423,7 +423,7 @@ export const PARTS: Record<PartId, Part> = {
           {
             title: 'Как это работает',
             text:
-              'ESC превращает постоянное напряжение батареи в три переключаемые фазы. По протоколу DShot полётный контроллер передаёт цифровое значение, а прошивка регулятора рассчитывает моменты переключения. Чем выше частота, тем плавнее вращение и меньше потерь.',
+              'Полётный контроллер передаёт ESC команду по DShot или другому поддерживаемому протоколу. Силовые ключи ESC поочерёдно коммутируют фазы мотора. Скорость обмена командами не равна частоте коммутации силовых ключей, а повышение последней может увеличить потери и нагрев.',
           },
           {
             title: 'Что ломается и типичные ошибки',
@@ -437,44 +437,44 @@ export const PARTS: Record<PartId, Part> = {
           },
         ],
       },
-      es: {
+      en: {
         name: 'ESC',
-        nameFull: 'Reguladores de velocidad (ESC)',
-        short: 'Conmuta la corriente en las fases del motor por orden de la FC',
+        nameFull: 'Electronic speed controllers (ESC)',
+        short: 'Switches current through the motor phases on command from the FC',
         overview:
-          'Un motor brushless necesita corriente alterna en sus tres devanados. De eso se encarga el regulador electrónico de velocidad, ESC. En cuadricópteros se usa una placa 4 en 1 con cuatro reguladores en un solo circuito.',
+          'A brushless motor needs alternating current in its three windings. The electronic speed controller, ESC, takes care of that. Quadcopters use a 4-in-1 board with four controllers on a single board.',
         role:
-          'El ESC recibe la orden digital de la controladora de vuelo y conmuta las fases a gran frecuencia. A mayor frecuencia y mejor firmware, más suave y reactiva es la respuesta del motor.',
+          'The ESC receives the digital command from the flight controller and switches the phases at high frequency. Higher frequency and better firmware make the motor response smoother and more responsive.',
         connections:
-          'Entrada: alimentación de la batería y señal de la controladora. Salida: tres fases a cada uno de los cuatro motores.',
+          'Input: power from the battery and signal from the flight controller. Output: three phases to each of the four motors.',
         specs: [
-          { label: 'Tipo', value: 'ESC 4 en 1' },
-          { label: 'Entrada', value: 'alimentación y señal de FC' },
-          { label: 'Salida', value: 'tres fases por motor' },
-          { label: 'Protocolo', value: 'DShot' },
+          { label: 'Type', value: '4-in-1 ESC' },
+          { label: 'Input', value: 'power and FC signal' },
+          { label: 'Output', value: 'three phases per motor' },
+          { label: 'Protocol', value: 'DShot' },
         ],
         note:
-          'Que el ESC se caliente es normal. Humo, olor a quemado o un condensador hinchado exigen sustituirlo. El condensador de entrada absorbe picos de tensión.',
+          'An ESC running warm is normal. Smoke, a burnt smell or a swollen capacitor means it must be replaced. The input capacitor absorbs voltage spikes.',
         guide: [
           {
-            title: 'Para qué sirve',
+            title: 'Why it matters',
             text:
-              'El ESC es el músculo entre el cerebro y los motores. Recibe la orden de la controladora y entrega a cada motor la corriente que necesita. Sin él la controladora solo podría mandar señales, pero los motores no girarían.',
+              'The ESC is the muscle between the brain and the motors. It receives the command from the flight controller and delivers to each motor the current it needs. Without it the flight controller could only send signals, but the motors would not turn.',
           },
           {
-            title: 'Cómo funciona',
+            title: 'How it works',
             text:
-              'El ESC convierte la tensión fija de la batería en tres fases conmutadas. Con DShot la controladora envía un valor digital y el firmware del regulador calcula los tiempos de conmutación. A más frecuencia, giro más suave y menores pérdidas.',
+              'The ESC converts the fixed battery voltage into three switched phases. With DShot the flight controller sends a digital value and the ESC firmware calculates the switching times. Higher frequency means smoother rotation and lower losses.',
           },
           {
-            title: 'Qué falla y errores típicos',
+            title: 'What fails and typical mistakes',
             text:
-              'Humo, olor a quemado o un condensador hinchado tras un golpe significan que el ESC está muerto y se sustituye, no se repara. Síntomas previos: un motor que arranca tarde, tirones al acelerar o la placa caliente sin carga. Revisa también las soldaduras de las fases: un contacto frío imita la misma avería.',
+              'Smoke, a burnt smell or a swollen capacitor after an impact mean the ESC is dead and is replaced, not repaired. Earlier signs: a motor that starts late, twitching under throttle or a board that is hot with no load. Also check the phase solder joints: a cold joint mimics the same fault.',
           },
           {
-            title: 'Práctica: elección y mantenimiento',
+            title: 'Practice: choosing and maintenance',
             text:
-              'Elige un ESC con margen de corriente para tus motores y hélices. Suelda el condensador lo más cerca posible de los pads de alimentación, usa estaño de calidad y comprueba la orientación de la placa antes de conectar la batería.',
+              'Choose an ESC with current headroom for your motors and propellers. Solder the capacitor as close as possible to the power pads, use good quality solder and check the board orientation before connecting the battery.',
           },
         ],
       },
@@ -485,7 +485,7 @@ export const PARTS: Record<PartId, Part> = {
     id: 'fc',
     icon: 'fc',
     color: '#157f7d',
-    tag: 'PID · IMU',
+    tag: { ru: 'PID · IMU', en: 'PID · IMU' },
     anchor: [0, 0.34, 0.02],
     callout: { x: 23, y: 2, w: 196, from: 'bottom' },
     text: {
@@ -494,9 +494,9 @@ export const PARTS: Record<PartId, Part> = {
         nameFull: 'Полётный контроллер (FC)',
         short: 'Мозг дрона: читает датчики и стабилизирует аппарат',
         overview:
-          'Полётный контроллер (FC) представляет собой плату с микроконтроллером и инерциальным измерительным модулем IMU. Он делает квадрокоптер устойчивым: сравнивает желаемое положение с реальным и распределяет тягу между моторами.',
+          'Полётный контроллер (FC) представляет собой плату с микроконтроллером и инерциальным измерительным модулем (IMU). В режиме стабилизации он сравнивает заданное и измеренное положение и распределяет команды между моторами. В режиме Acro управление строится вокруг заданной угловой скорости, поэтому аппарат сам не выравнивается.',
         role:
-          'IMU измеряет угловую скорость гироскопом и ускорение акселерометром много раз в секунду. Контроллер сравнивает эти данные с командой пилота, применяет ПИД-регулятор и через мод-микс увеличивает газ на одних моторах и уменьшает на других.',
+          'IMU измеряет угловую скорость гироскопом и ускорение акселерометром. Контроллер сопоставляет измерения с командой пилота и рассчитывает коррекцию с помощью ПИД-регулятора (пропорционально-интегрально-дифференциального). Смеситель моторов распределяет эту коррекцию между ESC.',
         connections:
           'Получает команды приёмника, данные IMU, барометра и GNSS, управляет ESC по DShot, а также отдаёт телеметрию и OSD на видеопередатчик.',
         specs: [
@@ -511,12 +511,12 @@ export const PARTS: Record<PartId, Part> = {
           {
             title: 'Зачем это нужно',
             text:
-              'Полётный контроллер работает как автопилот, который делает управляемой неустойчивую платформу. Вы двигаете стиками, а он сотни раз в секунду переводит это движение в команды четырём моторам. Ещё он ведёт OSD, failsafe, режимы полёта и телеметрию.',
+              'Полётный контроллер обрабатывает команды пилота и датчиков, затем обновляет команды моторам. В режиме стабилизации он помогает удерживать заданное положение; в Acro он управляет угловой скоростью без автоматического выравнивания. Набор режимов, OSD и failsafe зависит от прошивки и настройки.',
           },
           {
             title: 'Как это работает',
             text:
-              'IMU измеряет угловую скорость и ускорение. Контроллер сравнивает желаемое положение с реальным и считает ПИД: пропорциональная часть исправляет ошибку, интегральная убирает дрейф, дифференциальная гасит перерегулирование. Результат распределяется по моторам и уходит на ESC.',
+              'IMU измеряет угловую скорость и ускорение. ПИД-регулятор сопоставляет измерения с заданием: пропорциональная часть реагирует на текущую ошибку, интегральная учитывает накопленную ошибку, дифференциальная помогает реагировать на её изменение. Смеситель распределяет команды между моторами, а ESC управляют их фазами.',
           },
           {
             title: 'Что ломается и типичные ошибки',
@@ -526,48 +526,48 @@ export const PARTS: Record<PartId, Part> = {
           {
             title: 'Практика: выбор и обслуживание',
             text:
-              'Выбирайте плату с нужными интерфейсами для приёмника, ESC и GPS. Ставьте её на мягкие стойки, настраивайте failsafe и режимы полёта, а после настройки сохраняйте копию конфигурации, чтобы быстро перенести её на новую плату.',
+              'Выбирайте плату с совместимыми интерфейсами для приёмника, ESC и датчиков. Крепите её способом, рекомендованным производителем, настройте failsafe и нужные режимы, а после настройки сохраните резервную копию конфигурации.',
           },
         ],
       },
-      es: {
-        name: 'Controladora de vuelo',
-        nameFull: 'Controladora de vuelo (FC)',
-        short: 'El cerebro: lee sensores y estabiliza el dron',
+      en: {
+        name: 'Flight controller',
+        nameFull: 'Flight controller (FC)',
+        short: 'The brain: reads sensors and keeps the drone stable',
         overview:
-          'La controladora de vuelo (FC) es una placa con microcontrolador y una unidad de medida inercial IMU. Gracias a ella el cuadricóptero es estable: compara la actitud deseada con la real y reparte el empuje entre los motores.',
+          'The flight controller (FC) is a board with a microcontroller and an inertial measurement unit (IMU). It is what makes the quadcopter stable: it compares the desired attitude with the actual one and shares thrust among the motors.',
         role:
-          'La IMU mide la velocidad angular con un giróscopo y la aceleración con un acelerómetro muchas veces por segundo. La controladora compara esos datos con la orden del piloto, aplica un PID y, mediante la mezcla de motores, sube el gas de unos y lo baja de otros.',
+          'The IMU measures angular rate with a gyroscope and acceleration with an accelerometer many times per second. The controller compares that data with the pilot command, applies a PID loop and, through motor mixing, raises some motors and lowers others.',
         connections:
-          'Recibe órdenes del receptor y datos de la IMU, el barómetro y el GNSS, manda consignas al ESC por DShot y envía telemetría y OSD al videotransmisor.',
+          'It receives commands from the receiver and data from the IMU, barometer and GNSS, sends setpoints to the ESC over DShot, and passes telemetry and OSD to the video transmitter.',
         specs: [
-          { label: 'Base', value: 'microcontrolador e IMU' },
-          { label: 'Función', value: 'estabilización y control' },
-          { label: 'Conexiones', value: 'receptor, ESC, sensores' },
+          { label: 'Core', value: 'microcontroller and IMU' },
+          { label: 'Function', value: 'stabilisation and control' },
+          { label: 'Connections', value: 'receiver, ESC, sensors' },
           { label: 'Firmware', value: 'Betaflight, ArduPilot, PX4' },
         ],
         note:
-          'Configura siempre sin hélices: un error de mezcla o de sentido de giro en la mesa es peligroso para las manos. Protege la placa de humedad y calor.',
+          'Always configure with the propellers removed: a wrong motor mix or spin direction on the bench can hurt your hands. Protect the board from moisture and heat.',
         guide: [
           {
-            title: 'Para qué sirve',
+            title: 'Why it matters',
             text:
-              'La controladora de vuelo es el piloto automático que vuelve manejable una plataforma inestable. Mueves los sticks y ella traduce ese movimiento en órdenes a cuatro motores cientos de veces por segundo. También gestiona el OSD, el failsafe, los modos de vuelo y la telemetría.',
+              'The flight controller is the autopilot that makes an unstable platform controllable. You move the sticks and it translates that movement into commands to four motors hundreds of times per second. It also handles the OSD, failsafe, flight modes and telemetry.',
           },
           {
-            title: 'Cómo funciona',
+            title: 'How it works',
             text:
-              'La IMU mide velocidad angular y aceleración. La controladora compara la actitud deseada con la real y calcula el PID: la parte proporcional corrige el error, la integral elimina la deriva y la derivativa frena el exceso. El resultado se reparte entre los motores y sale hacia el ESC.',
+              'The IMU measures angular rate and acceleration. The flight controller compares the desired attitude with the actual one and calculates the PID loop: the proportional part corrects the error, the integral part removes drift and the derivative part damps overshoot. The result is shared among the motors and sent to the ESC.',
           },
           {
-            title: 'Qué falla y errores típicos',
+            title: 'What fails and typical mistakes',
             text:
-              'Errores clásicos: controladora montada rígida y vibrando, mezcla de motores mal configurada, hélice girando al revés o PID demasiado alto. Síntomas: el dron cabecea, gira solo o vuelca al armar. Antes de volar revisa la pestaña de motores en el configurador.',
+              'Classic mistakes: flight controller mounted rigidly and vibrating, motor mix configured wrongly, a propeller spinning backwards or PID gains too high. Symptoms: the drone nods, yaws on its own or flips when armed. Before flying, check the motors tab in the configurator.',
           },
           {
-            title: 'Práctica: elección y mantenimiento',
+            title: 'Practice: choosing and maintenance',
             text:
-              'Elige una placa con las conexiones necesarias para receptor, ESC y GPS. Móntala sobre separadores de goma, configura failsafe y modos de vuelo y guarda una copia de la configuración para pasarla rápido a una placa nueva.',
+              'Choose a board with the connections you need for receiver, ESC and GPS. Mount it on rubber standoffs, configure failsafe and flight modes, and keep a backup of the configuration so you can move to a new board quickly.',
           },
         ],
       },
@@ -578,25 +578,25 @@ export const PARTS: Record<PartId, Part> = {
     id: 'camera',
     icon: 'camera',
     color: '#157f7d',
-    tag: 'FPV',
+    tag: { ru: 'FPV', en: 'FPV' },
     anchor: [0, 0.32, 0.78],
     callout: { x: 80, y: 43, w: 186, from: 'left' },
     text: {
       ru: {
         name: 'FPV-камера',
         nameFull: 'FPV-камера',
-        short: 'Глаза пилота: низкая задержка важнее разрешения',
+        short: 'Передаёт пилоту бортовое изображение; задержка зависит от видеосистемы',
         overview:
-          'FPV-камера передаёт пилоту картинку с борта в очки или на экран. Для управления важно не разрешение, а минимальная задержка: пилот должен видеть мир почти без запаздывания.',
+          'FPV-камера передаёт изображение с борта на очки или экран. Для управления важны задержка и обзор, но их значения зависят от камеры и всей видеосистемы; разрешение тоже влияет на видимые детали.',
         role:
-          'Объектив с большим углом обзора и матрица формируют изображение. Поверх него полётный контроллер накладывает OSD: напряжение, ток, время и другую телеметрию. Аналоговые камеры обычно дают меньшую задержку, цифровые более чёткую картинку.',
+          'Матрица и объектив формируют изображение. В аналоговой системе OSD обычно добавляет полётный контроллер, а в цифровой путь наложения данных зависит от видеосистемы. Аналоговый и цифровой варианты могут различаться задержкой и чёткостью; сравнивайте конкретные модели и режимы.',
         connections:
-          'Камера передаёт видео на VTX, тот отправляет его через антенну на очки или монитор пилота. Питание камера получает от платы или видеопередатчика.',
+          'Камера передаёт видео на видеопередатчик или цифровой воздушный блок. Питание подаётся от полётного контроллера или совместимого видеоблока. Куда именно добавляется OSD, зависит от аналоговой или цифровой системы.',
         specs: [
           { label: 'Тип', value: 'FPV-камера' },
-          { label: 'Выход', value: 'видео на VTX' },
-          { label: 'Функция', value: 'картинка пилоту и OSD' },
-          { label: 'Требование', value: 'низкая задержка' },
+          { label: 'Передача', value: 'аналоговая или цифровая' },
+          { label: 'Связь', value: 'видеопередатчик или воздушный блок' },
+          { label: 'Параметры', value: 'зависят от модели и режима' },
         ],
         note:
           'Камера не стабилизирует дрон, она только показывает мир. Для плавной съёмки нужен отдельный подвес или цифровая стабилизация.',
@@ -609,7 +609,7 @@ export const PARTS: Record<PartId, Part> = {
           {
             title: 'Как это работает',
             text:
-              'Матрица ловит свет, а объектив с большим углом обзора раскладывает его на кадр. Сигнал уходит на VTX аналоговым или цифровым, а полётный контроллер добавляет OSD с напряжением, током и временем. Каждая лишняя миллисекунда задержки заметна при облёте препятствий.',
+              'Матрица фиксирует свет, затем изображение поступает в совместимый видеопередатчик. В аналоговой системе контроллер обычно добавляет OSD до передачи; в цифровой обработка зависит от оборудования. Сравнивайте задержку только в одинаковых режимах работы.',
           },
           {
             title: 'Что ломается и типичные ошибки',
@@ -619,48 +619,48 @@ export const PARTS: Record<PartId, Part> = {
           {
             title: 'Практика: выбор и обслуживание',
             text:
-              'Для быстрых полётов выбирайте камеру с минимальной задержкой и широким углом, для более плавных кадров объектив поуже. Протирайте оптику микрофиброй, фиксируйте разъём каплей клея и проверяйте OSD перед взлётом.',
+              'При выборе сопоставьте угол обзора, задержку, разрешение и совместимость с видеопередатчиком. Ориентируйтесь на характеристики конкретной камеры и системы. Протирайте оптику мягкой салфеткой и проверяйте изображение и OSD до полёта.',
           },
         ],
       },
-      es: {
-        name: 'Cámara FPV',
-        nameFull: 'Cámara FPV',
-        short: 'Los ojos del piloto: la latencia importa más que la resolución',
+      en: {
+        name: 'FPV camera',
+        nameFull: 'FPV camera',
+        short: 'The pilot eyes: latency matters more than resolution',
         overview:
-          'La cámara FPV envía al piloto la imagen del dron a unas gafas o a una pantalla. Para pilotar importa poco la resolución y mucho la latencia: el piloto debe ver el entorno casi sin retraso.',
+          'The FPV camera sends the drone view to the pilot goggles or a screen. For piloting, resolution matters little and latency matters a lot: the pilot has to see the surroundings with almost no delay.',
         role:
-          'Un objetivo de gran angular y el sensor forman la imagen. Sobre ella la controladora superpone el OSD con tensión, corriente, tiempo y otra telemetría. Las cámaras analógicas suelen ofrecer menos latencia y las digitales una imagen más nítida.',
+          'A wide-angle lens and the sensor form the image. The flight controller overlays the OSD with voltage, current, time and other telemetry. Analogue cameras usually offer lower latency, while digital ones give a sharper image.',
         connections:
-          'La cámara manda el vídeo al VTX, que lo envía por la antena a las gafas o al monitor del piloto. Se alimenta desde la placa o desde el videotransmisor.',
+          'The camera sends video to the VTX, which transmits it from the antenna to the pilot goggles or monitor. It is powered from the board or from the video transmitter.',
         specs: [
-          { label: 'Tipo', value: 'cámara FPV' },
-          { label: 'Salida', value: 'vídeo al VTX' },
-          { label: 'Función', value: 'imagen al piloto y OSD' },
-          { label: 'Requisito', value: 'baja latencia' },
+          { label: 'Type', value: 'FPV camera' },
+          { label: 'Output', value: 'video to VTX' },
+          { label: 'Function', value: 'image to the pilot and OSD' },
+          { label: 'Requirement', value: 'low latency' },
         ],
         note:
-          'La cámara no estabiliza el dron: solo muestra el mundo. Para grabaciones suaves hace falta un gimbal o estabilización digital.',
+          'The camera does not stabilise the drone: it only shows the world. Smooth footage needs a gimbal or digital stabilisation.',
         guide: [
           {
-            title: 'Para qué sirve',
+            title: 'Why it matters',
             text:
-              'La cámara FPV es la ventana del piloto al aire. Sin ella el dron vuela a ciegas. No busca imagen de cine sino una latencia mínima y un gran angular para ver los obstáculos y calcular distancias a tiempo.',
+              'The FPV camera is the window through which the pilot sees the air. Without it the drone flies blind. It is not after cinema looks but minimum latency and a wide angle to spot obstacles and judge distances in time.',
           },
           {
-            title: 'Cómo funciona',
+            title: 'How it works',
             text:
-              'El sensor capta la luz y el objetivo de gran angular la reparte en el encuadre. La señal sale hacia el VTX en analógico o digital, y la controladora añade el OSD con tensión, corriente y tiempo. Cada milisegundo extra de retardo se nota al esquivar un obstáculo.',
+              'The sensor captures light and the wide-angle lens spreads it across the frame. The signal leaves for the VTX in analogue or digital form, and the flight controller adds the OSD with voltage, current and time. Every extra millisecond of delay shows when dodging an obstacle.',
           },
           {
-            title: 'Qué falla y errores típicos',
+            title: 'What fails and typical mistakes',
             text:
-              'Imagen oscura o con bandas: objetivo sucio, sensor dañado o alimentación sucia. Imagen congelada: cable de vídeo flojo o VTX mal configurado. Tras un golpe comprueba que el objetivo no se haya descentrado y que ningún pin del conector esté doblado.',
+              'A dark image or one with bands: dirty lens, damaged sensor or noisy power. A frozen image: loose video wire or VTX set up wrongly. After an impact, check that the lens has not shifted and that no connector pin is bent.',
           },
           {
-            title: 'Práctica: elección y mantenimiento',
+            title: 'Practice: choosing and maintenance',
             text:
-              'Para vuelo rápido elige una cámara con poca latencia y gran angular; para planos más suaves, un objetivo más cerrado. Limpia la óptica con microfibra, fija el conector con una gota de pegamento y comprueba el OSD antes de despegar.',
+              'For fast flight choose a camera with low latency and a wide angle; for smoother shots, a narrower lens. Clean the optics with a microfibre cloth, secure the connector with a drop of glue and check the OSD before takeoff.',
           },
         ],
       },
@@ -671,89 +671,89 @@ export const PARTS: Record<PartId, Part> = {
     id: 'vtx',
     icon: 'vtx',
     color: '#157f7d',
-    tag: '5,8 ГГц',
+    tag: { ru: '5,8 ГГц', en: '5.8 GHz' },
     anchor: [0, 0.86, -0.95],
     callout: { x: 1, y: 46, w: 188, from: 'right' },
     text: {
       ru: {
         name: 'VTX и антенна',
         nameFull: 'Видеопередатчик и антенна',
-        short: 'Отправляет видео на землю по каналу 5,8 ГГц',
+        short: 'Передаёт видеосигнал с борта на наземный приёмник',
         overview:
-          'Видеопередатчик (VTX) отправляет сигнал с камеры на землю. На любительских FPV-дронах он работает в диапазоне 5,8 ГГц: этот диапазон меньше забит помехами, но хуже проходит сквозь препятствия.',
+          'Видеопередатчик (VTX) отправляет сигнал с камеры на наземный приёмник. Во многих FPV-системах используют диапазон 5,8 ГГц, но доступный диапазон зависит от оборудования и региона. Качество связи меняется из-за препятствий, помех, антенн и мощности.',
         role:
-          'Мощность передатчика выбирают из баланса между дальностью, нагревом и помехами другим пилотам. Антенны с круговой поляризацией уменьшают влияние отражений. Со штатной антенной сигнал уходит на сотни метров, с направленной на земле значительно дальше.',
+          'Передатчик модулирует видеосигнал и подаёт его на антенну. Дальность нельзя задать одним числом: она зависит от мощности, антенн, приёмника, препятствий, помех и действующих в регионе правил. Антенны с круговой поляризацией могут уменьшать влияние некоторых отражений.',
         connections:
           'На вход приходят видео с камеры, OSD от полётного контроллера и питание. Выходом служит антенна, а на земле сигнал принимают очки или монитор с видеоприёмником.',
         specs: [
-          { label: 'Диапазон', value: '5,8 ГГц' },
+          { label: 'Диапазон', value: 'часто 5,8 ГГц, зависит от системы' },
           { label: 'Вход', value: 'видео и OSD' },
           { label: 'Выход', value: 'антенна' },
-          { label: 'Правило', value: 'не включать без антенны' },
+          { label: 'Мощность', value: 'по паспорту оборудования и правилам региона' },
         ],
         note:
-          'Не включайте VTX без антенны: отражённая мощность быстро выводит передатчик из строя и перегревает его. Проверяйте канал и мощность до старта.',
+          'Передача без антенны или эквивалента нагрузки может повредить некоторые VTX. Следуйте инструкции именно к своей модели; перед включением проверьте антенну, канал и допустимую мощность.',
         guide: [
           {
             title: 'Зачем это нужно',
             text:
-              'VTX служит передатчиком, который несёт картинку с камеры в очки пилота. Без него камера бесполезна. В диапазоне 5,8 ГГц сигнал уверенно принимается на открытой местности, но легко теряется за препятствиями и при сильных помехах.',
+              'VTX передаёт видеосигнал на совместимые очки или монитор. Диапазон 5,8 ГГц распространён в FPV, но не универсален. На качество приёма влияют оборудование, прямая видимость, препятствия и помехи.',
           },
           {
             title: 'Как это работает',
             text:
-              'VTX модулирует видео на несущей 5,8 ГГц и отдаёт сигнал антенне. Мощность делят между дальностью, нагревом и помехами другим пилотам. Круговая поляризация уменьшает отражения, а антенна и приёмник должны быть согласованы по направлению вращения.',
+              'VTX модулирует видео на выбранной несущей частоте и передаёт его через антенну. Канал, мощность и тип антенны должны соответствовать системе и местным правилам. Для круговой поляризации согласуйте поляризацию передающей и приёмной антенн.',
           },
           {
             title: 'Что ломается и типичные ошибки',
             text:
-              'Никогда не включайте VTX без антенны: отражённая мощность сжигает его за секунды. Снег на малой дистанции говорит о плохом контакте антенны или перепутанной поляризации. Сильный нагрев означает высокую мощность без обдува. После удара проверьте разъём антенны.',
+              'Потеря изображения может быть связана с разъёмом, антенной, помехами или настройкой канала. Сильный нагрев требует проверки режима работы и требований производителя. Не передавайте сигнал без антенны или нагрузки, если этого требует инструкция VTX.',
           },
           {
             title: 'Практика: выбор и обслуживание',
             text:
-              'Новичку хватает минимальной мощности: меньше нагрева и помех. Повышайте мощность только на открытой местности. Ставьте антенну подальше от углеволокна, согласуйте канал с другими пилотами и используйте гибкий переходник, чтобы не вырвать разъём с платы.',
+              'Выбирайте мощность в пределах паспорта устройства и местных правил. Размещайте антенну согласно инструкции производителя и проверяйте соединитель после удара. Не указывайте дальность без конкретной системы и условий измерения.',
           },
         ],
       },
-      es: {
-        name: 'VTX y antena',
-        nameFull: 'Videotransmisor y antena',
-        short: 'Envía el vídeo a tierra en la banda de 5,8 GHz',
+      en: {
+        name: 'VTX and antenna',
+        nameFull: 'Video transmitter and antenna',
+        short: 'Sends video to the ground on the 5.8 GHz band',
         overview:
-          'El videotransmisor (VTX) manda la señal de la cámara a tierra. En drones FPV de aficionado trabaja en la banda de 5,8 GHz: está menos saturada, pero atraviesa mal los obstáculos.',
+          'The video transmitter (VTX) sends the camera signal to the ground. Hobby FPV drones use the 5.8 GHz band: it is less crowded, but it passes poorly through obstacles.',
         role:
-          'La potencia se elige equilibrando alcance, calor y molestias a otros pilotos. Las antenas de polarización circular reducen el efecto de los reflejos. Con una antena sencilla el alcance es de cientos de metros; con una direccional en tierra, mucho mayor.',
+          'Power is chosen by balancing range, heat and interference with other pilots. Circularly polarised antennas reduce the effect of reflections. With a simple antenna the range is a few hundred metres; with a directional antenna on the ground, much more.',
         connections:
-          'Entrada: vídeo de la cámara, OSD de la controladora y alimentación. Salida: antena. En tierra reciben la señal las gafas o un monitor con receptor de vídeo.',
+          'Input: video from the camera, OSD from the flight controller and power. Output: antenna. On the ground the signal is received by goggles or a monitor with a video receiver.',
         specs: [
-          { label: 'Banda', value: '5,8 GHz' },
-          { label: 'Entrada', value: 'vídeo y OSD' },
-          { label: 'Salida', value: 'antena' },
-          { label: 'Regla', value: 'no encender sin antena' },
+          { label: 'Band', value: '5.8 GHz' },
+          { label: 'Input', value: 'video and OSD' },
+          { label: 'Output', value: 'antenna' },
+          { label: 'Rule', value: 'never power up without an antenna' },
         ],
         note:
-          'No enciendas el VTX sin antena: la potencia reflejada lo daña y lo sobrecalienta. Comprueba canal y potencia antes de despegar.',
+          'Never power up the VTX without an antenna: reflected power damages it and overheats it. Check channel and power before takeoff.',
         guide: [
           {
-            title: 'Para qué sirve',
+            title: 'Why it matters',
             text:
-              'El VTX es el emisor que lleva la imagen de la cámara a las gafas del piloto. Sin él la cámara no sirve de nada. En 5,8 GHz la señal se recibe bien en campo abierto, pero se pierde con facilidad detrás de obstáculos o con interferencias.',
+              'The VTX is the transmitter that carries the camera image to the pilot goggles. Without it the camera is useless. At 5.8 GHz the signal is received well in open fields, but is easily lost behind obstacles or when there is interference.',
           },
           {
-            title: 'Cómo funciona',
+            title: 'How it works',
             text:
-              'El VTX modula el vídeo en una portadora de 5,8 GHz y lo entrega a la antena. La potencia se reparte entre alcance, calor y molestias a otros pilotos. La polarización circular reduce los reflejos, y antena y receptor deben coincidir en el sentido de giro.',
+              'The VTX modulates the video onto a 5.8 GHz carrier and feeds it to the antenna. Power is shared between range, heat and interference with other pilots. Circular polarisation reduces reflections, and antenna and receiver must match in rotation sense.',
           },
           {
-            title: 'Qué falla y errores típicos',
+            title: 'What fails and typical mistakes',
             text:
-              'Nunca enciendas el VTX sin antena: la potencia reflejada lo quema en segundos. La imagen con nieve a poca distancia indica un mal contacto de antena o polarización cambiada. Un calentamiento excesivo delata potencia alta sin ventilación. Revisa el conector tras cada golpe.',
+              'Never power up the VTX without an antenna: reflected power burns it out in seconds. Snowy video at short range points to a bad antenna contact or the wrong polarisation. Excessive heat reveals high power without ventilation. Check the connector after every impact.',
           },
           {
-            title: 'Práctica: elección y mantenimiento',
+            title: 'Practice: choosing and maintenance',
             text:
-              'Para empezar basta la potencia mínima: calienta menos y molesta menos. Sube la potencia solo en campo abierto. Monta la antena lejos del carbono, acuerda el canal con los demás pilotos y usa un latiguillo flexible para no arrancar el conector de la placa.',
+              'To start with, the lowest power is enough: it heats less and interferes less. Raise power only in open fields. Mount the antenna away from carbon, agree a channel with other pilots and use a flexible extension so the board connector does not get torn off.',
           },
         ],
       },
@@ -764,89 +764,88 @@ export const PARTS: Record<PartId, Part> = {
     id: 'receiver',
     icon: 'receiver',
     color: '#157f7d',
-    tag: '2,4 ГГц',
+    tag: { ru: 'радиоканал', en: '2.4 GHz' },
     anchor: [-0.5, 0.31, -0.62],
     callout: { x: 2, y: 63, w: 188, from: 'right' },
     text: {
       ru: {
         name: 'Приёмник',
         nameFull: 'Приёмник радиосигнала (RX)',
-        short: 'Ловит команды с пульта и запускает failsafe',
+        short: 'Принимает команды пульта; действие при потере связи задаёт failsafe',
         overview:
-          'Приёмник (RX) образует приёмную часть радиоканала управления. Он ловит сигнал с наземного пульта в диапазоне 2,4 ГГц или 868/915 МГц и превращает его в команды, понятные полётному контроллеру.',
+          'Приёмник (RX) принимает радиокоманды и передаёт их полётному контроллеру. Рабочая полоса зависит от системы: встречаются 2,4 ГГц и субгигагерцевые варианты, например 868 или 915 МГц. Допустимый домен частот зависит от региона и оборудования.',
         role:
-          'Современные протоколы, такие как ExpressLRS и Crossfire, передают стики по цифровому каналу с высокой частотой обновления и двусторонней телеметрией. При потере связи приёмник перестаёт слать команды, и полётный контроллер переходит в заранее настроенный failsafe: сбрасывает газ или запускает возврат домой.',
+          'ExpressLRS и Crossfire служат примерами цифровых систем радиоуправления; частота обновления и телеметрия зависят от протокола и режима. При потере связи полётный контроллер выполняет настроенный failsafe. Он может остановить моторы, перейти к посадке или выполнить GPS Rescue, если функция поддерживается, настроена и получает надёжные данные GNSS.',
         connections:
-          'Пульт передаёт сигнал по радиоканалу на приёмник, а тот подключается к полётному контроллеру по UART по протоколу CRSF или SBUS. Антенны разносят под прямым углом, чтобы уменьшить слепые зоны.',
+          'Пульт передаёт радиосигнал на приёмник. Тот подключается к полётному контроллеру по поддерживаемому интерфейсу, например UART с CRSF или SBUS. Размещение и ориентацию антенн выбирают по инструкции конкретного приёмника.',
         specs: [
-          { label: 'Диапазон', value: '2,4 ГГц' },
-          { label: 'Протокол', value: 'CRSF / SBUS' },
-          { label: 'Связь', value: 'UART с FC' },
-          { label: 'Функция', value: 'телеметрия и failsafe' },
+          { label: 'Частота', value: '2,4 или субгигагерцевый диапазон' },
+          { label: 'Домен', value: 'выбирается по региону и системе' },
+          { label: 'Интерфейс', value: 'UART: CRSF или SBUS' },
         ],
         note:
-          'Настройте failsafe до первого взлёта и проверьте его на земле без винтов: при пропадании сигнала дрон не должен улетать.',
+          'До полёта выясните, какое действие настроено при потере связи, и проверьте конфигурацию без винтов по инструкции прошивки. Не считайте возврат домой автоматической функцией приёмника.',
         guide: [
           {
             title: 'Зачем это нужно',
             text:
-              'Приёмник можно назвать невидимой нитью между пультом и дроном. Он передаёт движения стиков на борт и возвращает телеметрию: напряжение, уровень сигнала, координаты. Без него дрон не знает, чего вы хотите, поэтому радиоканал и failsafe критически важны.',
+              'Приёмник передаёт команды пульта на борт. Некоторые системы также возвращают телеметрию, если это поддерживают передатчик, приёмник и настройки. Полётный контроллер использует выбранный failsafe при длительной потере связи.',
           },
           {
             title: 'Как это работает',
             text:
-              'Приёмник принимает пакеты в своём диапазоне и превращает их в каналы управления. Протоколы вроде ExpressLRS обновляются с высокой частотой и перестраиваются по частоте, обходя помехи. Если пакеты пропадают дольше заданного времени, срабатывает failsafe.',
+              'Приёмник декодирует пакеты радиосистемы и передаёт каналы управления контроллеру. Частота пакетов и способы работы с помехами зависят от протокола и выбранного режима. Если связь теряется дольше заданного времени, контроллер запускает настроенный failsafe.',
           },
           {
             title: 'Что ломается и типичные ошибки',
             text:
-              'Низкий уровень сигнала и провалы случаются, когда антенны закрыты углеволокном или батареей либо приёмник стоит вплотную к видеопередатчику. Неверный failsafe приводит к тому, что при потере связи дрон продолжает тянуть газ. Проверьте на земле без винтов, что при выключении пульта газ сбрасывается.',
+              'Провалы связи возможны, если антенны экранированы рамой или батареей, повреждены либо размещены рядом с источником помех. Последствие потери сигнала определяется конфигурацией failsafe. Проверьте выбранное действие на земле без винтов и не предполагайте, что моторы всегда остановятся или дрон вернётся домой.',
           },
           {
             title: 'Практика: выбор и обслуживание',
             text:
-              'Выбирайте протокол под свой пульт, сейчас чаще всего это ExpressLRS. Разносите антенны под прямым углом и подальше от силовых проводов, держите прошивки передатчика и приёмника одной версии. Крепите приёмник стяжкой или скотчем, а не россыпью на плате.',
+              'Подберите приёмник к системе пульта и выберите разрешённый для региона домен частот. Следуйте инструкции производителя по антеннам и прошивке; передатчик и приёмник должны быть совместимы. Надёжно закрепите приёмник и проверьте действие failsafe до полёта.',
           },
         ],
       },
-      es: {
-        name: 'Receptor',
-        nameFull: 'Receptor de radio (RX)',
-        short: 'Recibe las órdenes del mando y activa el failsafe',
+      en: {
+        name: 'Receiver',
+        nameFull: 'Radio receiver (RX)',
+        short: 'Receives commands from the transmitter and triggers failsafe',
         overview:
-          'El receptor (RX) es la parte receptora del enlace de control. Capta la señal del mando en la banda de 2,4 GHz o en 868/915 MHz y la convierte en órdenes que entiende la controladora de vuelo.',
+          'The receiver (RX) is the receiving end of the control link. It picks up the transmitter signal on the 2.4 GHz band or at 868/915 MHz and turns it into commands the flight controller understands.',
         role:
-          'Los protocolos actuales como ExpressLRS y Crossfire envían los sticks por un canal digital con alta tasa de refresco y telemetría bidireccional. Si se pierde el enlace, el receptor deja de enviar órdenes y la controladora ejecuta el failsafe configurado: corte de gas o regreso a casa.',
+          'Modern protocols such as ExpressLRS and Crossfire send stick inputs over a digital channel with a high refresh rate and two-way telemetry. If the link is lost, the receiver stops sending commands and the flight controller runs the configured failsafe: cut throttle or return home.',
         connections:
-          'El mando transmite por radio al receptor, y este se conecta a la controladora por UART con el protocolo CRSF o SBUS. Las antenas se colocan en ángulo recto para reducir zonas ciegas.',
+          'The transmitter sends by radio to the receiver, and the receiver connects to the flight controller over UART using CRSF or SBUS. Antennas are mounted at right angles to reduce blind spots.',
         specs: [
-          { label: 'Banda', value: '2,4 GHz' },
-          { label: 'Protocolo', value: 'CRSF / SBUS' },
-          { label: 'Conexión', value: 'UART con la FC' },
-          { label: 'Función', value: 'telemetría y failsafe' },
+          { label: 'Band', value: '2.4 GHz' },
+          { label: 'Protocol', value: 'CRSF / SBUS' },
+          { label: 'Connection', value: 'UART to the FC' },
+          { label: 'Function', value: 'telemetry and failsafe' },
         ],
         note:
-          'Configura y prueba el failsafe antes del primer despegue, en el suelo y sin hélices: si se pierde la señal, el dron no debe escaparse.',
+          'Set up and test failsafe before the first takeoff, on the ground and without propellers: if the signal is lost, the drone must not fly away.',
         guide: [
           {
-            title: 'Para qué sirve',
+            title: 'Why it matters',
             text:
-              'El receptor es el hilo invisible entre el mando y el dron. Lleva los movimientos de los sticks a bordo y devuelve telemetría: tensión, nivel de señal y coordenadas. Sin él el dron no sabe qué quieres hacer, así que el enlace y el failsafe son críticos.',
+              'The receiver is the invisible thread between transmitter and drone. It carries stick movements on board and sends telemetry back: voltage, signal level and coordinates. Without it the drone does not know what you want it to do, so the link and failsafe are critical.',
           },
           {
-            title: 'Cómo funciona',
+            title: 'How it works',
             text:
-              'El receptor recibe paquetes en su banda y los convierte en canales de control. Protocolos como ExpressLRS se actualizan a gran frecuencia y saltan de canal para esquivar interferencias. Si los paquetes faltan durante más tiempo del previsto, entra el failsafe.',
+              'The receiver picks up packets in its band and turns them into control channels. Protocols such as ExpressLRS refresh at high rate and hop channels to dodge interference. If packets are missing for longer than expected, failsafe takes over.',
           },
           {
-            title: 'Qué falla y errores típicos',
+            title: 'What fails and typical mistakes',
             text:
-              'Un nivel de señal bajo y los cortes aparecen cuando las antenas quedan tapadas por el carbono o la batería, o cuando el receptor está pegado al videotransmisor. Un failsafe mal configurado hace que el dron siga acelerando al perder la señal. Comprueba en el suelo y sin hélices que al apagar el mando se corta el gas.',
+              'A low signal level and dropouts appear when the antennas are blocked by carbon or the battery, or when the receiver sits next to the video transmitter. A badly configured failsafe lets the drone keep accelerating when the signal is lost. On the ground and without propellers, check that switching off the transmitter cuts throttle.',
           },
           {
-            title: 'Práctica: elección y mantenimiento',
+            title: 'Practice: choosing and maintenance',
             text:
-              'Elige el protocolo de tu mando, hoy lo habitual es ExpressLRS. Separa las antenas en ángulo recto y lejos de los cables de potencia, y mantén emisor y receptor en la misma versión de firmware. Fija el receptor con una brida o cinta, nunca suelto sobre la placa.',
+              'Choose the protocol that matches your transmitter; today ExpressLRS is the usual choice. Keep antennas at right angles and away from power wires, and keep transmitter and receiver on the same firmware version. Secure the receiver with a zip tie or tape, never loose on the board.',
           },
         ],
       },
@@ -857,89 +856,89 @@ export const PARTS: Record<PartId, Part> = {
     id: 'gps',
     icon: 'gps',
     color: '#157f7d',
-    tag: 'GNSS + компас',
+    tag: { ru: 'GNSS + компас', en: 'GNSS + compass' },
     anchor: [0, 1.06, -0.55],
     callout: { x: 1, y: 29, w: 188, from: 'right' },
     text: {
       ru: {
         name: 'GNSS-модуль',
-        nameFull: 'GNSS-модуль с компасом',
-        short: 'Координаты и курс для возврата домой',
+        nameFull: 'GNSS-модуль, иногда с компасом',
+        short: 'Оценивает положение и скорость; функции навигации зависят от настройки',
         overview:
-          'GNSS-модуль определяет координаты и скорость по сигналам спутников нескольких систем: GPS, ГЛОНАСС, Galileo и BeiDou. В него часто встроен магнитометр-компас, который измеряет курс по магнитному полю Земли.',
+          'GNSS-приёмник вычисляет положение и скорость по сигналам спутниковых систем. Поддерживаемые системы зависят от модели: некоторые модули принимают GPS, ГЛОНАСС, Galileo и BeiDou. Компас-магнитометр может быть встроен, но есть не в каждом модуле.',
         role:
-          'Сам по себе GNSS не стабилизирует дрон: для равновесия хватает IMU. GNSS нужен для навигации: удержания точки, возврата домой, режима спасения и записи трека. Точность зависит от условий приёма и обычно составляет несколько метров.',
+          'GNSS сам по себе не стабилизирует дрон. Он даёт полётному контроллеру оценку положения и скорости; удержание точки или возврат возможны только при поддержке и правильной настройке прошивки, исправном датчике и надёжном спутниковом решении. Точность зависит от модели и условий приёма.',
         connections:
-          'Модуль подключается к полётному контроллеру по UART, а компас по I²C. Антенна должна смотреть в небо, поэтому модуль ставят на мачту подальше от силовых проводов и видеопередатчика.',
+          'Данные GNSS обычно передаются полётному контроллеру по UART. Если у модуля есть компас, для него может использоваться I²C. Интерфейсы зависят от модели. Антенну размещают по инструкции, с обзором неба и подальше от источников помех.',
         specs: [
-          { label: 'Системы', value: 'GPS, ГЛОНАСС, Galileo, BeiDou' },
-          { label: 'Связь', value: 'UART и I²C' },
-          { label: 'Функция', value: 'навигация и возврат домой' },
+          { label: 'Системы', value: 'зависят от модели приёмника' },
+          { label: 'Интерфейсы', value: 'обычно UART; компас может использовать I²C' },
+          { label: 'Функция', value: 'оценка положения и скорости' },
           { label: 'Установка', value: 'мачта, открытое небо' },
         ],
         note:
-          'Спутники плохо ловятся в помещении и плотной застройке. Несколько минут холодного старта под открытым небом считаются нормой, а не поломкой.',
+          'Качество и время получения спутникового решения зависят от приёмника, антенны и условий обзора неба. Не считайте один и тот же срок холодного старта или точность универсальными для всех модулей.',
         guide: [
           {
             title: 'Зачем это нужно',
             text:
-              'GNSS не обязателен для простого визуального полёта, но без него нет возврата домой. Модуль запоминает точку старта и позволяет дрону вернуться, если пилот потерял ориентацию. Ещё он записывает трек и показывает скорость с высотой в OSD.',
+              'GNSS не нужен для каждого визуального полёта. Возврат домой или GPS Rescue возможны только при поддержке прошивки, корректной настройке, установленной точке старта и надёжном фиксе; эту функцию нужно проверять отдельно и не считать гарантированной.',
           },
           {
             title: 'Как это работает',
             text:
-              'Модуль слушает спутники нескольких систем и вычисляет позицию, скорость и высоту. Компас измеряет курс по магнитному полю Земли. Полётный контроллер совмещает данные GNSS, барометра и IMU, чтобы понимать, где находится аппарат и куда он движется.',
+              'Приёмник обрабатывает сигналы поддерживаемых спутниковых систем и оценивает положение и скорость. Если в модуле установлен компас, он измеряет магнитное поле. Полётный контроллер объединяет доступные данные GNSS, IMU и других датчиков согласно своей прошивке.',
           },
           {
             title: 'Что ломается и типичные ошибки',
             text:
-              'Если фикса нет, антенна закрыта, дрон находится в помещении или идёт холодный старт. Компас сбивается рядом с силовыми проводами, моторами и магнитами. Ошибки монтажа: модуль стоит вплотную к видеопередатчику или антенна смотрит в углерод. Без фикса режим возврата не работает.',
+              'Спутникового решения может не быть при закрытой антенне, внутри здания, при плохом обзоре неба или во время запуска. Если компас установлен, на него могут влиять силовые провода, моторы и магниты. Без требуемого фикса режим GPS-возврата обычно недоступен или не сможет работать штатно.',
           },
           {
             title: 'Практика: выбор и обслуживание',
             text:
-              'Ставьте GNSS на мачту, антенной в небо, а компас подальше от токовых дорожек. Калибруйте компас на улице, вдали от металла, и дожидайтесь устойчивого фикса спутников перед ARM. Не летайте в помещении и у плотной застройки в расчёте на возврат домой.',
+              'Размещайте антенну и модуль по документации производителя. Калибруйте компас только если он есть и этого требует выбранная прошивка. Перед использованием навигационного режима проверьте фиксацию позиции и работу функции в безопасных условиях; не полагайтесь на неё в помещении или при плохом приёме.',
           },
         ],
       },
-      es: {
-        name: 'Módulo GNSS',
-        nameFull: 'Módulo GNSS con brújula',
-        short: 'Posición y rumbo para el regreso a casa',
+      en: {
+        name: 'GNSS module',
+        nameFull: 'GNSS module with compass',
+        short: 'Position and heading for return to home',
         overview:
-          'El módulo GNSS calcula posición y velocidad a partir de las señales de varios sistemas de satélites: GPS, GLONASS, Galileo y BeiDou. Suele incorporar un magnetómetro-brújula que mide el rumbo gracias al campo magnético terrestre.',
+          'The GNSS module works out position and speed from the signals of several satellite systems: GPS, GLONASS, Galileo and BeiDou. It usually includes a magnetometer compass that measures heading using the Earth magnetic field.',
         role:
-          'El GNSS por sí solo no estabiliza el dron: para el equilibrio basta la IMU. Sirve para navegar: mantener posición, regresar a casa, usar el modo rescate y registrar la ruta. La precisión depende de las condiciones de recepción y suele ser de unos pocos metros.',
+          'GNSS on its own does not stabilise the drone: the IMU is enough for balance. It is used for navigation: holding position, returning home, rescue mode and logging the route. Accuracy depends on reception conditions and is usually a few metres.',
         connections:
-          'Se conecta a la controladora por UART y la brújula por I²C. La antena debe mirar al cielo, así que el módulo va en un mástil lejos de cables de potencia y del videotransmisor.',
+          'It connects to the flight controller over UART and the compass over I²C. The antenna must face the sky, so the module sits on a mast away from power wires and the video transmitter.',
         specs: [
-          { label: 'Sistemas', value: 'GPS, GLONASS, Galileo, BeiDou' },
-          { label: 'Conexión', value: 'UART e I²C' },
-          { label: 'Función', value: 'navegación y regreso a casa' },
-          { label: 'Montaje', value: 'mástil, cielo abierto' },
+          { label: 'Systems', value: 'GPS, GLONASS, Galileo, BeiDou' },
+          { label: 'Connection', value: 'UART and I²C' },
+          { label: 'Function', value: 'navigation and return to home' },
+          { label: 'Mounting', value: 'mast, open sky' },
         ],
         note:
-          'Los satélites se captan mal en interiores y zonas densas. Unos minutos de arranque en frío a cielo abierto son normales, no una avería.',
+          'Satellites are received poorly indoors and in dense areas. A few minutes of cold start under open sky is normal, not a fault.',
         guide: [
           {
-            title: 'Para qué sirve',
+            title: 'Why it matters',
             text:
-              'El GNSS no es imprescindible para un vuelo visual sencillo, pero sin él no hay regreso a casa. El módulo guarda el punto de despegue y permite que el dron vuelva si el piloto pierde la orientación. También registra la ruta y muestra velocidad y altura en el OSD.',
+              'GNSS is not essential for simple visual flight, but without it there is no return to home. The module stores the takeoff point and lets the drone come back if the pilot loses orientation. It also logs the route and shows speed and altitude on the OSD.',
           },
           {
-            title: 'Cómo funciona',
+            title: 'How it works',
             text:
-              'El módulo escucha satélites de varias constelaciones y calcula posición, velocidad y altura. La brújula mide el rumbo con el campo magnético terrestre. La controladora combina GNSS, barómetro e IMU para saber dónde está y hacia dónde se mueve.',
+              'The module listens to satellites from several constellations and calculates position, speed and altitude. The compass measures heading from the Earth magnetic field. The flight controller combines GNSS, barometer and IMU to know where it is and where it is moving.',
           },
           {
-            title: 'Qué falla y errores típicos',
+            title: 'What fails and typical mistakes',
             text:
-              'Sin fix la antena está tapada, el dron está bajo techo o acaba de arrancar en frío. La brújula se vuelve loca cerca de cables de potencia, motores o imanes. Errores de montaje: módulo pegado al videotransmisor o antena mirando al carbono. Sin fix el modo de regreso no funciona.',
+              'Without a fix, the antenna is blocked, the drone is under a roof or it has just started cold. The compass goes wild near power wires, motors or magnets. Mounting mistakes: module stuck next to the video transmitter or antenna facing carbon. Without a fix the return mode does not work.',
           },
           {
-            title: 'Práctica: elección y mantenimiento',
+            title: 'Practice: choosing and maintenance',
             text:
-              'Monta el GNSS en un mástil con la antena al cielo y la brújula lejos de las pistas de corriente. Calibra la brújula al aire libre y lejos del metal, y espera un fix estable antes de armar. No cuentes con el regreso a casa en interiores ni entre edificios.',
+              'Mount the GNSS on a mast with the antenna facing the sky and the compass away from power leads. Calibrate the compass outdoors and away from metal, and wait for a stable fix before arming. Do not rely on return to home indoors or between buildings.',
           },
         ],
       },
@@ -950,7 +949,7 @@ export const PARTS: Record<PartId, Part> = {
     id: 'payload',
     icon: 'payload',
     color: '#d98b20',
-    tag: 'экшн-камера',
+    tag: { ru: 'экшн-камера', en: 'action camera' },
     anchor: [0, 0.78, 0.74],
     callout: { x: 80, y: 26, w: 186, from: 'left' },
     text: {
@@ -961,7 +960,7 @@ export const PARTS: Record<PartId, Part> = {
         overview:
           'Полезная нагрузка включает всё, что дрон несёт для выполнения задачи помимо собственных систем: экшн-камеру, подвес, тепловизор или сбрасываемый груз. На FPV-дроне это чаще всего компактная камера на верхней пластине.',
         role:
-          'Нагрузка увеличивает массу и смещает центр тяжести. Каждый лишний грамм требует больше тяги, а смещение массы приходится компенсировать внимательнее пилоту и регулятору. Крепление должно быть надёжным: в манёврах дрон испытывает заметные перегрузки.',
+          'Нагрузка увеличивает массу, поэтому для удержания аппарата требуется больше суммарной тяги и уменьшается запас тяги. Если её центр тяжести смещён относительно рамы, меняется баланс сил и момент, который должен компенсировать контроллер. Результат зависит от массы, положения и крепления нагрузки.',
         connections:
           'Механически нагрузка крепится к раме: TPU-держателем, винтами или ремнями. Экшн-камера обычно автономна и питается от своего аккумулятора, а нагрузка с передачей данных подключается к полётному контроллеру или отдельному радиоканалу.',
         specs: [
@@ -981,7 +980,7 @@ export const PARTS: Record<PartId, Part> = {
           {
             title: 'Как это работает',
             text:
-              'Каждый грамм нагрузки снижает запас тяги, поэтому грузоподъёмность всегда ограничена. Масса сверху поднимает центр тяжести: дрон становится более маятниковым и чувствительным к вибрациям. Жёсткий держатель не даёт колебаниям усиливаться и портить видео.',
+              'Дополнительная масса уменьшает запас тяги относительно веса аппарата. Смещение центра тяжести создаёт дисбаланс и требует от моторов разной тяги для его компенсации; влияние зависит от расположения нагрузки и настройки контроллера. Масса и крепление также меняют инерцию аппарата.',
           },
           {
             title: 'Что ломается и типичные ошибки',
@@ -995,44 +994,44 @@ export const PARTS: Record<PartId, Part> = {
           },
         ],
       },
-      es: {
-        name: 'Carga útil',
-        nameFull: 'Carga útil: cámara de acción',
-        short: 'Aquello para lo que vuela el dron: cámara o sensor',
+      en: {
+        name: 'Payload',
+        nameFull: 'Payload: action camera',
+        short: 'What the drone flies for: camera or sensor',
         overview:
-          'La carga útil es todo lo que el dron transporta para cumplir su misión además de sus propios sistemas: cámara de acción, gimbal, cámara térmica o carga liberable. En un dron FPV suele ser una cámara compacta sobre la placa superior.',
+          'The payload is everything the drone carries to do its job besides its own systems: action camera, gimbal, thermal camera or release mechanism. On an FPV drone it is usually a compact camera on the top plate.',
         role:
-          'La carga aumenta la masa y desplaza el centro de gravedad. Cada gramo extra pide más empuje y el desequilibrio exige más atención al piloto y al regulador. La sujeción debe ser firme: en las maniobras el dron soporta aceleraciones notables.',
+          'Payload adds mass and shifts the centre of gravity. Every extra gram demands more thrust, and imbalance calls for more attention from the pilot and the controller. It must be held firmly: in manoeuvres the drone faces significant accelerations.',
         connections:
-          'Se fija al chasis con soporte TPU, tornillos o correas. La cámara de acción suele ser autónoma y usar su propia batería; una carga con transmisión de datos se conecta a la controladora o a un canal de radio aparte.',
+          'It mounts to the frame with a TPU mount, screws or straps. An action camera is usually self-contained and uses its own battery; a payload that sends data connects to the flight controller or to a separate radio channel.',
         specs: [
-          { label: 'Tipo', value: 'cámara de acción o sensor' },
-          { label: 'Fijación', value: 'TPU o tornillos' },
-          { label: 'Alimentación', value: 'autónoma' },
-          { label: 'Efecto', value: 'masa y centro de masas' },
+          { label: 'Type', value: 'action camera or sensor' },
+          { label: 'Mount', value: 'TPU or screws' },
+          { label: 'Power', value: 'self-contained' },
+          { label: 'Effect', value: 'mass and centre of gravity' },
         ],
         note:
-          'Antes de volar, comprueba que la carga no toque las hélices ni tape la cámara FPV o las antenas GNSS.',
+          'Before flying, check that the payload does not touch the propellers or block the FPV camera or the GNSS antenna.',
         guide: [
           {
-            title: 'Para qué sirve',
+            title: 'Why it matters',
             text:
-              'La carga útil es aquello por lo que vuela el dron: una cámara para grabar la ruta, una cámara térmica o un paquete. En un FPV de cinco pulgadas suele ser una action cam sobre la placa superior, y su montaje decide si la imagen sale limpia o vibrada.',
+              'The payload is what the drone flies for: a camera to film the route, a thermal camera or a parcel. On a 5-inch FPV drone it is usually an action camera on the top plate, and how it is mounted decides whether the footage comes out clean or shaky.',
           },
           {
-            title: 'Cómo funciona',
+            title: 'How it works',
             text:
-              'Cada gramo extra recorta margen de empuje, así que la capacidad de carga siempre es limitada. La masa arriba sube el centro de gravedad y vuelve el dron más pendular y sensible a las vibraciones. Un soporte rígido evita que las oscilaciones se amplifiquen y estropeen el vídeo.',
+              'Every extra gram cuts into thrust margin, so payload capacity is always limited. Mass up high raises the centre of gravity and makes the drone more pendular and sensitive to vibration. A rigid mount stops oscillations from building up and spoiling the video.',
           },
           {
-            title: 'Qué falla y errores típicos',
+            title: 'What fails and typical mistakes',
             text:
-              'La imagen temblorosa o con «jello» aparece por un soporte flojo o una cámara suelta. Con exceso de carga el dron se vuelve perezoso, gasta antes la batería y sale peor de un picado. Errores: tapar la antena GNSS o la cámara FPV, o montar la cámara sin el ángulo adecuado y perder el horizonte al inclinarse.',
+              'Shaky or «jello» footage comes from a loose mount or an unsecured camera. With too much payload the drone becomes sluggish, drains the battery sooner and pulls out of a dive worse. Mistakes: covering the GNSS antenna or the FPV camera, or mounting the camera at the wrong angle and losing the horizon when tilting.',
           },
           {
-            title: 'Práctica: elección y mantenimiento',
+            title: 'Practice: choosing and maintenance',
             text:
-              'Elige una cámara ligera y un soporte rígido con suficientes paredes o una jaula atornillada. Ajusta el ángulo de inclinación a tu estilo de vuelo. Equilibra el dron moviendo la batería y revisa los tornillos tras cada aterrizaje.',
+              'Choose a light camera and a rigid mount with enough walls or a bolted cage. Set the tilt angle to your flying style. Balance the drone by moving the battery and check the screws after every landing.',
           },
         ],
       },
@@ -1043,89 +1042,89 @@ export const PARTS: Record<PartId, Part> = {
     id: 'buzzer',
     icon: 'buzzer',
     color: '#d98b20',
-    tag: 'маяк',
+    tag: { ru: 'маяк', en: 'beeper' },
     anchor: [0.24, 0.54, -0.46],
     callout: { x: 81, y: 60, w: 184, from: 'left' },
     text: {
       ru: {
-        name: 'Бузер и LED',
+        name: 'Звуковой маяк и светодиоды',
         nameFull: 'Бузер и светодиодная индикация',
-        short: 'Звук и свет: найти дрон и видеть статус',
+        short: 'Звуковой маяк помогает найти аппарат, светодиоды показывают его состояние',
         overview:
-          'Пьезо-бузер и светодиодная лента служат простой, но важной обратной связью. Бузер пищит по команде полётного контроллера, а светодиоды показывают состояние дрона и помогают заметить его в траве.',
+          'Звуковой маяк и светодиоды дают два разных вида обратной связи. Бузер может помочь найти аппарат после посадки или падения, а светодиоды показывают выбранную индикацию и помогают заметить дрон. Их функции зависят от модели и настроек прошивки.',
         role:
-          'По звуку дрон находят после падения, а писк предупреждает о низком заряде батареи. Светодиоды делают аппарат заметнее в сумерках и при съёмке с земли. Питаются они от низковольтной линии полётного контроллера.',
+          'Бузер издаёт звуковые сигналы по команде контроллера или собственного маяка. Светодиоды отображают заданные состояния или цвета. Они не заменяют OSD, радиоканал или сертифицированные навигационные огни.',
         connections:
-          'Управляются с полётного контроллера: бузер через транзисторный ключ или встроенный драйвер, светодиоды через отдельный пин.',
+          'Подключаются к совместимым выходам контроллера. Для бузера может требоваться драйвер, а адресные светодиоды используют отдельную линию данных; схема зависит от платы и конкретных компонентов.',
         specs: [
-          { label: 'Состав', value: 'бузер и светодиоды' },
-          { label: 'Питание', value: 'низковольтная линия' },
-          { label: 'Управление', value: 'пин полётного контроллера' },
-          { label: 'Функция', value: 'поиск и индикация' },
+          { label: 'Звуковой элемент', value: 'тип и ток зависят от модели' },
+          { label: 'Светодиоды', value: 'обычные или адресные' },
+          { label: 'Подключение', value: 'совместимые выходы контроллера' },
+          { label: 'Функция', value: 'поиск и индикация состояния' },
         ],
         note:
-          'Бузер потребляет заметный ток, поэтому его не подключают напрямую к слабому пину без ключевого транзистора. Настройте звуковой маяк в прошивке, чтобы найти дрон по писку.',
+          'Перед подключением сверяйте напряжение и ток бузера со спецификацией выхода контроллера. Если прямое подключение превышает допустимую нагрузку выхода, используйте рекомендованный драйвер.',
         guide: [
           {
             title: 'Зачем это нужно',
             text:
-              'Бузер и светодиоды служат страховкой дрона. После падения в высокую траву именно писк помогает его найти, а ночью свет показывает, где аппарат. Ещё они предупреждают о низком заряде, когда смотреть в OSD некогда.',
+              'Звуковой маяк помогает найти аппарат, если он остановился вне поля зрения. Светодиоды дают визуальную индикацию, если они установлены и настроены. Конкретные предупреждения задаются прошивкой и оборудованием.',
           },
           {
             title: 'Как это работает',
             text:
-              'Полётный контроллер включает бузер отдельным пином, обычно через транзистор, потому что пьезоэлементу нужно больше тока, чем даёт пин. Адресные светодиоды вроде WS2812 соединяются в цепочку, и контроллер передаёт цвет и яркость по одному проводу. В Betaflight их настраивают как beeper и LED strip.',
+              'Контроллер включает бузер через выход, рассчитанный на его напряжение и ток; если мощности выхода недостаточно, может понадобиться драйвер. Адресные светодиоды, например WS2812, получают данные по отдельной линии, но схема подключения зависит от конкретной ленты и контроллера.',
           },
           {
             title: 'Что ломается и типичные ошибки',
             text:
-              'Бузер пищит тихо или молчит, если пробит транзистор, плохой контакт или модель рассчитана на другое напряжение. Светодиоды не горят, когда цепочка подключена не с той стороны или нет общей земли. Бузер, подключённый напрямую к слабому пину, может сжечь порт контроллера.',
+              'Бузер может не работать из-за повреждения, плохого контакта, неверного питания или настройки. Светодиоды могут не загораться при перепутанной полярности, ошибке линии данных или отсутствии общей земли. Неподходящая нагрузка способна повредить выход контроллера.',
           },
           {
             title: 'Практика: выбор и обслуживание',
             text:
-              'Берите бузер и светодиоды под напряжение своей платы и ставьте первый светодиод ближе к контроллеру. Если на плате нет ключевого транзистора, впаяйте его. Включите звуковой маяк при низком заряде и проверяйте писк перед каждым вылетом.',
+              'Подбирайте бузер и светодиоды по напряжению, току и схеме выхода своей платы. Установку драйвера выполняйте только если он требуется по документации. Проверьте звуковую и световую индикацию в настройках перед использованием.',
           },
         ],
       },
-      es: {
-        name: 'Zumbador y LED',
-        nameFull: 'Zumbador y señalización LED',
-        short: 'Sonido y luz: encontrar el dron y ver su estado',
+      en: {
+        name: 'Buzzer and LED',
+        nameFull: 'Buzzer and LED indicator',
+        short: 'Sound and light: finding the drone and seeing its state',
         overview:
-          'El zumbador piezoeléctrico y la tira LED son elementos sencillos pero importantes de realimentación. El zumbador suena por orden de la controladora, y los LED muestran el estado del dron y ayudan a verlo entre la hierba.',
+          'The piezoelectric buzzer and the LED strip are simple but important feedback elements. The buzzer sounds on command from the flight controller, and the LEDs show the drone state and help to spot it in the grass.',
         role:
-          'El sonido permite localizar el dron tras una caída, y el pitido avisa de batería baja. Los LED hacen el aparato más visible al anochecer y en grabaciones desde tierra. Se alimentan de una línea de baja tensión de la controladora.',
+          'Sound makes it possible to locate the drone after a crash, and the beep warns of a low battery. LEDs make the craft more visible at dusk and in ground recordings. They are powered from a low-voltage line on the flight controller.',
         connections:
-          'Se controlan desde la controladora: el zumbador mediante un transistor o un driver integrado, y los LED por un pin dedicado.',
+          'They are controlled from the flight controller: the buzzer through a transistor or an integrated driver, and the LEDs from a dedicated pin.',
         specs: [
-          { label: 'Componentes', value: 'zumbador y LED' },
-          { label: 'Alimentación', value: 'línea de baja tensión' },
-          { label: 'Control', value: 'pin de la controladora' },
-          { label: 'Función', value: 'búsqueda e indicación' },
+          { label: 'Components', value: 'buzzer and LED' },
+          { label: 'Power', value: 'low-voltage line' },
+          { label: 'Control', value: 'flight controller pin' },
+          { label: 'Function', value: 'locating and indication' },
         ],
         note:
-          'El zumbador consume bastante corriente: no lo conectes directo a un pin débil sin transistor. Activa el faro sonoro en el firmware para encontrar el dron por sonido.',
+          'The buzzer draws quite a lot of current: do not connect it directly to a weak pin without a transistor. Enable the beeper in firmware so you can find the drone by sound.',
         guide: [
           {
-            title: 'Para qué sirve',
+            title: 'Why it matters',
             text:
-              'El zumbador y los LED son el seguro del dron. Tras una caída en hierba alta, el pitido es lo que permite encontrarlo; de noche, los LED muestran dónde está. También avisan de batería baja sin necesidad de mirar el OSD.',
+              'The buzzer and LEDs are the safety net of the drone. After a crash in tall grass, the beep is what lets you find it; at night, the LEDs show where it is. They also warn of a low battery without having to look at the OSD.',
           },
           {
-            title: 'Cómo funciona',
+            title: 'How it works',
             text:
-              'La controladora activa el zumbador con un pin, normalmente a través de un transistor, porque el piezo necesita más corriente de la que el pin puede dar. Los LED direccionables como el WS2812 van en cadena y la controladora manda color y brillo por un solo cable. En Betaflight se configuran como beeper y LED strip.',
+              'The flight controller drives the buzzer from a pin, usually through a transistor, because the piezo needs more current than the pin can supply. Addressable LEDs such as WS2812 run in a chain and the flight controller sends colour and brightness over a single wire. In Betaflight they are configured as beeper and LED strip.',
           },
           {
-            title: 'Qué falla y errores típicos',
+            title: 'What fails and typical mistakes',
             text:
-              'El zumbador suena flojo o no suena si el transistor está quemado, hay mal contacto o el modelo es para otra tensión. Los LED no encienden si la cadena está al revés o falta masa común. Un zumbador conectado directo a un pin débil puede dañar el puerto de la controladora.',
+              'The buzzer sounds weak or silent if the transistor is burnt out, there is a bad contact or the model is meant for another voltage. LEDs stay dark if the chain is reversed or common ground is missing. A buzzer wired directly to a weak pin can damage the flight controller port.',
           },
           {
-            title: 'Práctica: elección y mantenimiento',
+            title: 'Practice: choosing and maintenance',
             text:
-              'Elige zumbador y LED adecuados a la tensión de tu placa y coloca el primer LED cerca de la controladora. Si la placa no trae transistor, suéldalo. Activa el faro sonoro con batería baja y prueba el pitido antes de cada vuelo.',
+              'Choose a buzzer and LEDs that match your board voltage and place the first LED close to the flight controller. If the board has no transistor, solder one. Enable the low-battery beeper and test the beep before every flight.',
           },
         ],
       },

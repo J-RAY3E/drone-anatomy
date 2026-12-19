@@ -10,29 +10,28 @@
   border-color: var(--teal);
 }
 
-/* --- HUD card (top-left) ------------------------------------------------ */
+/* --- Compact HUD (top-left) --------------------------------------------- */
 .route-hud {
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 12px;
+  left: 12px;
   z-index: 30;
-  width: min(292px, calc(100% - 28px));
-  padding: 12px 14px 11px;
-  border-radius: 14px;
-  border: 1px solid rgba(43, 210, 208, 0.42);
-  background:
-    linear-gradient(180deg, rgba(19, 38, 37, 0.94), rgba(13, 27, 26, 0.95));
-  box-shadow:
-    0 1px 0 rgba(255, 238, 199, 0.08) inset,
-    0 20px 40px -22px rgba(0, 0, 0, 0.85);
+  width: max-content;
+  max-width: min(330px, calc(100% - 24px));
+  padding: 6px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(43, 210, 208, 0.28);
+  background: rgba(12, 26, 25, 0.74);
+  box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.8);
   color: var(--ink);
+  backdrop-filter: blur(5px);
   animation: routeHudIn 0.22s ease-out;
 }
 
 @keyframes routeHudIn {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-4px);
   }
   to {
     opacity: 1;
@@ -40,74 +39,57 @@
   }
 }
 
-.route-hud-kicker {
+.route-hud-row {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--mono);
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--teal);
-}
-
-.route-hud-kicker::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--teal);
-  box-shadow: 0 0 8px rgba(43, 210, 208, 0.8);
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .route-hud-title {
-  margin: 5px 0 0;
   font-family: var(--cond);
-  font-size: 21px;
+  font-size: 11px;
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: 0.02em;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #f2e5c6;
+  color: #e8d9b7;
+  white-space: nowrap;
 }
 
 .route-hud-hint {
-  margin: 5px 0 0;
-  font-size: 12px;
-  line-height: 1.4;
-  color: #bcae8d;
+  margin: 3px 0 0;
+  max-width: 310px;
+  font-size: 9.5px;
+  line-height: 1.3;
+  color: #a9baa4;
 }
 
 .route-hud-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 
 .route-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
   min-width: 0;
-  padding: 6px 8px 7px;
-  border-radius: 9px;
-  border: 1px solid rgba(43, 210, 208, 0.2);
-  background: rgba(7, 18, 18, 0.55);
 }
 
 .route-stat-label {
-  display: block;
   font-family: var(--mono);
-  font-size: 8.5px;
-  letter-spacing: 0.09em;
+  font-size: 7.5px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #8ba19b;
 }
 
 .route-stat-val {
-  display: block;
-  margin-top: 2px;
   font-family: var(--mono);
-  font-size: 15px;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1.1;
   color: #f2e5c6;
@@ -115,18 +97,9 @@
 }
 
 .route-stat-val small {
-  font-size: 10px;
+  font-size: 8.5px;
   font-weight: 500;
   color: #a9bcb3;
-}
-
-.route-hud-note {
-  margin: 8px 0 0;
-  font-family: var(--mono);
-  font-size: 9px;
-  line-height: 1.45;
-  letter-spacing: 0.02em;
-  color: #879a92;
 }
 
 /* --- Bottom action bar (replaces the viewbar in route mode) ------------- */
@@ -231,21 +204,27 @@
   width: 34px;
 }
 
-/* Compact "flight in progress" chip in the HUD */
+/* Tiny "flight in progress" pill that replaces the HUD while playing */
 .route-live {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 31;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-left: auto;
-  padding: 2px 7px;
+  padding: 4px 9px;
   border-radius: 99px;
-  border: 1px solid rgba(224, 167, 68, 0.45);
-  background: rgba(90, 61, 18, 0.45);
+  border: 1px solid rgba(224, 167, 68, 0.42);
+  background: rgba(20, 22, 13, 0.76);
+  box-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
   font-family: var(--mono);
   font-size: 8.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #f0c676;
+  pointer-events: none;
 }
 
 .route-live::before {
@@ -279,16 +258,29 @@
   .route-hud {
     top: 8px;
     left: 8px;
-    width: min(250px, calc(100% - 16px));
-    padding: 9px 11px;
+    max-width: calc(100% - 16px);
+    padding: 5px 8px;
+  }
+
+  .route-hud-row {
+    gap: 7px;
   }
 
   .route-hud-title {
-    font-size: 17px;
+    font-size: 10px;
   }
 
   .route-hud-hint {
-    font-size: 11px;
+    font-size: 9px;
+  }
+
+  .route-stat-label {
+    display: none;
+  }
+
+  .route-live {
+    top: 8px;
+    left: 8px;
   }
 
   .route-bar {

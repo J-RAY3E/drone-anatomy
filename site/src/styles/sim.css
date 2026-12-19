@@ -132,15 +132,17 @@
 /* --- parameters ---------------------------------------------------------- */
 .sim-card .sim-params {
   position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: calc(100% + 6px);
+  left: 6px;
+  right: 6px;
+  top: 38px;
   z-index: 35;
+  max-height: calc(100% - 44px);
+  overflow-y: auto;
   margin: 0;
   padding: 9px 11px 11px;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: var(--card);
+  background: #30220d;
   box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 238, 199, 0.08) inset;
   animation: paramsIn 0.16s ease-out;
 }
@@ -148,14 +150,14 @@
 .sim-card .sim-params::after {
   content: '';
   position: absolute;
-  left: 50%;
-  bottom: -6px;
+  right: 38px;
+  top: -6px;
   width: 10px;
   height: 10px;
-  transform: translateX(-50%) rotate(45deg);
-  background: var(--card);
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  transform: rotate(45deg);
+  background: #30220d;
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
 }
 
 .sp-head {

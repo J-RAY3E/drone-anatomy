@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import { CHAPTERS } from '../data/chapters';
 import type { Chapter, Lang, PartId } from '../data/types';
 import { UI } from '../data/ui';
@@ -14,7 +15,7 @@ interface Props {
 
 const STATUS: Record<Lang, { chapter: string; done: string; visited: string }> = {
   ru: { chapter: 'Раздел', done: 'Пройден', visited: 'Просмотрен' },
-  es: { chapter: 'Sección', done: 'Completado', visited: 'Visitado' },
+  en: { chapter: 'Chapter', done: 'Done', visited: 'Visited' },
 };
 
 function chapterDone(ch: Chapter, explored: PartId[]) {
@@ -25,24 +26,9 @@ export function Lessons({ lang, activeId, visited, explored, onSelect }: Props) 
   const t = UI[lang];
   const st = STATUS[lang];
   const stripRef = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ prev: false, next: false });
-
-  const syncEdges = useCallback(() => {
-    const strip = stripRef.current;
-    if (!strip) return;
-    const prev = strip.scrollLeft > 4;
-    const next = strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4;
-    setEdges((cur) => (cur.prev === prev && cur.next === next ? cur : { prev, next }));
-  }, []);
-
-  useEffect(() => {
-    const strip = stripRef.current;
-    if (!strip) return;
-    syncEdges();
-    const ro = new ResizeObserver(syncEdges);
-    ro.observe(strip);
-    return () => ro.disconnect();
-  }, [syncEdges]);
+  const hoverDir = useRef(0);
+  const rafRef = useRef(0);
+  const lastTs = useRef(0);
 
   useEffect(() => {
     const strip = stripRef.current;
@@ -54,42 +40,63 @@ export function Lessons({ lang, activeId, visited, explored, onSelect }: Props) 
     }
   }, [activeId]);
 
-  const scrollBy = (dir: number) => {
+  // Hover-scroll: rest the pointer near the right edge to advance, near the
+  // left edge to go back. Touch devices keep native swipe scrolling.
+  useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
+
+  const step = (ts: number) => {
+    const strip = stripRef.current;
+    const dir = hoverDir.current;
+    if (!strip || !dir) return;
+    const dt = Math.min(ts - lastTs.current, 40);
+    lastTs.current = ts;
+    const max = strip.scrollWidth - strip.clientWidth;
+    const next = Math.min(max, Math.max(0, strip.scrollLeft + dir * dt * 0.85));
+    strip.scrollLeft = next;
+    if ((dir > 0 && next < max - 0.5) || (dir < 0 && next > 0.5)) {
+      rafRef.current = requestAnimationFrame(step);
+    } else {
+      hoverDir.current = 0;
+    }
+  };
+
+  const setDir = (dir: number) => {
+    if (dir === hoverDir.current) return;
+    hoverDir.current = dir;
+    cancelAnimationFrame(rafRef.current);
+    if (dir !== 0) {
+      lastTs.current = performance.now();
+      rafRef.current = requestAnimationFrame(step);
+    }
+  };
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
     const strip = stripRef.current;
     if (!strip) return;
-    strip.scrollBy({ left: dir * Math.max(260, strip.clientWidth * 0.7), behavior: 'smooth' });
+    const max = strip.scrollWidth - strip.clientWidth;
+    if (max <= 2) {
+      setDir(0);
+      return;
+    }
+    const r = strip.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const zone = Math.min(110, r.width * 0.16);
+    if (x >= r.width - zone && strip.scrollLeft < max - 0.5) setDir(1);
+    else if (x <= zone && strip.scrollLeft > 0.5) setDir(-1);
+    else setDir(0);
   };
 
   return (
     <section className="lessons" aria-label={t.lessonsTitle}>
-      <div className="lessons-head">
-        <div>
-          <h2 className="section-title">{t.lessonsTitle}</h2>
-          <p className="section-sub">{t.lessonsSub}</p>
-        </div>
-        <div className="lessons-arrows">
-          <button
-            className="icon-btn"
-            onClick={() => scrollBy(-1)}
-            disabled={!edges.prev}
-            aria-label={t.scrollPrev}
-            title={t.scrollPrev}
-          >
-            <Icon name="arrowLeft" size={16} />
-          </button>
-          <button
-            className="icon-btn"
-            onClick={() => scrollBy(1)}
-            disabled={!edges.next}
-            aria-label={t.scrollNext}
-            title={t.scrollNext}
-          >
-            <Icon name="arrowRight" size={16} />
-          </button>
-        </div>
-      </div>
-
-      <div className="lessons-strip" ref={stripRef} onScroll={syncEdges}>
+      <div
+        className="lessons-strip"
+        ref={stripRef}
+        onPointerMove={onPointerMove}
+        onPointerLeave={() => setDir(0)}
+        onPointerCancel={() => setDir(0)}
+        onPointerDown={() => setDir(0)}
+      >
         {CHAPTERS.map((ch) => {
           const ct = ch.text[lang];
           const active = ch.id === activeId;

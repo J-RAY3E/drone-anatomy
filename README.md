@@ -1,104 +1,111 @@
-# Анатомия дрона · Anatomía del dron
+# Анатомия дрона
 
-**Sitio 3D interactivo para aprender la anatomía de un dron FPV de 5″** — trabajo creativo del curso «Защита и действия человека в условиях чрезвычайных ситуаций» (ИТМО, 2026–2027), Track 02 «Анатомия беспилотной системы». Formato: **3D / Web / motion**.
+Интерактивный учебный сайт о том, как устроен FPV-квадрокоптер 5″. Творческое задание по курсу «Защита и действия человека в условиях чрезвычайных ситуаций», ИТМО, 2026/27. Трек 02 «Беспилотники и БПЛА», тема «Анатомия беспилотной системы», формат 3D / Web / motion.
 
-> Despiece interactivo de un cuadricóptero FPV 5″ en X: 12 componentes, 8 capítulos, ficha de 5 pestañas (con guía «de cero a la práctica»), simulador de configuración con diagnóstico y modo de ruta por waypoints. Todo en ruso (principal) con conmutador a español.
+- **Сайт:** <https://j-ray3e.github.io/drone-anatomy/>
+- **Репозиторий:** <https://github.com/J-RAY3E/drone-anatomy>
+- **Автор:** Жан Карло Кантунья Саласар, группа P3320, ИТМО
+- **Презентация:** [`docs/presentacion.html`](docs/presentacion.html) и [`docs/presentacion.pdf`](docs/presentacion.pdf), 13 слайдов
+
+> Один FPV-квадрокоптер 5″ в X-компоновке: 12 кликабельных деталей, 8 глав, exploded view, путеводитель из 4 уровней, симулятор с диагностикой и опрокидыванием, режим маршрута до 10 точек. Русский основной, английский переключается. Открывается в браузере без установки.
 
 ---
 
-## Arranque rápido
+## Что есть на сайте
 
-Requisitos: Node.js 20+ (probado con Vite 8 / React 19 / three.js 0.187).
+- **12 деталей:** рама, мотор, винт, аккумулятор, ESC, полётный контроллер, FPV-камера, VTX и антенна, приёмник, GNSS-модуль, полезная нагрузка, звуковой маяк и светодиоды.
+- **8 глав:** знакомство с дроном, рама и компоновка, силовая установка, полётный контроллер, как дрон видит мир, радиоканал, полезная нагрузка, безопасность и предполётная проверка.
+- **Три вкладки у детали:** «Роль», «В системе», «Данные и практика». В третьей открывается путеводитель из 4 уровней: смысл, механизм, риски, практика.
+- **Три вкладки у главы:** «Контекст», «Принципы», «Факты». У каждой главы своя 3D-сцена.
+- **Exploded view и потоки:** детали расходятся, подписи остаются у своих узлов, выбранная деталь подсвечивается; анимированы пути энергии и сигнала.
+- **Симулятор:** 6 параметров и 6 пресетов, телеметрия, диагностика с причиной и действием. При опасной центровке дрон в 3D клюёт носом или хвостом и опрокидывается. После перезагрузки моторы всегда выключены.
+- **Режим маршрута:** сетка с шагом 5 м, до 10 точек, дистанция и время по учебной скорости 12 м/с, полёт по маршруту. Вход по `M`, выход по `M`, `Escape` или кнопке.
+- **Языки и темы:** основной русский, переключатель EN; тёмная тема ИТМО по умолчанию и тема «Кофе» в настройках.
+- **Доступность:** клавиатурный фокус, ARIA-роли, текстовое описание сцены, поддержка `prefers-reduced-motion`, адаптив под ноутбук и телефон.
+- **13 источников:** открываются в окне «Источники и методология» из подвала, настроек и карточек. Список синхронизирован с [`docs/FUENTES.md`](docs/FUENTES.md).
+- **Автор в подвале:** плашка `Jean Carlo` ведёт на репозиторий проекта.
+
+### О данных и границах
+
+Карточки деталей и главы используют словесные ориентиры без точных размеров и характеристик: они зависят от конкретной сборки. В симуляторе числа учебные, физика упрощена, он объясняет принцип, а не считает реальный полёт. В России гражданские БВС массой от 0,15 до 30 кг ставят на государственный учёт, а не на регистрацию; порядок и правила полётов нужно сверять с актуальными документами. Ссылки проверены 19.12.2026: 12 из 13 адресов ответили кодом 200, портал `actions.itmo.ru` из среды разработки не ответил, текст задания сверен с локальным `tb_dz_2026-2027.pdf`.
+
+---
+
+## Запуск
+
+Нужен Node.js 20+.
 
 ```bash
-npm --prefix site install     # dependencias
-npm --prefix site run dev     # servidor de desarrollo (http://localhost:5173)
-npm --prefix site run build   # build estático en site/dist/
-npm --prefix site run preview # sirve site/dist/ localmente
-npm --prefix site run typecheck
+npm --prefix site install          # зависимости
+npm --prefix site run dev          # разработка, http://localhost:5173
+npm --prefix site run build        # статическая сборка в site/dist/
+npm --prefix site run preview      # локальный просмотр сборки
+npm --prefix site run typecheck    # проверка TypeScript
 ```
 
-El sitio es estático tras el build: `site/dist/` puede publicarse en Vercel, Netlify, GitHub Pages o cualquier hosting estático. No hay backend.
+Для GitHub Pages сборка делается с базовым путём:
+
+```bash
+npm --prefix site run build -- --base=/drone-anatomy/
+```
+
+Содержимое `site/dist/` и пустой файл `.nojekyll` публикуются в ветку `gh-pages`. Сайт статический, бэкенда нет.
 
 ---
 
-## Qué incluye
-
-- **12 piezas clicables** (raycast en 3D + lista «Детали»): рама, мотор, винт, аккумулятор, ESC, полётный контроллер, FPV-камера, VTX, приёмник, GNSS, полезная нагрузка (экшн-камера), бузер и светодиоды.
-- **8 capítulos** con cámara, grado de despiece y piezas destacadas automáticas.
-- **Exploded view** animado, flujos de energía y señal, micromanimaciones con propósito (hover, pop de selección) y respeto a `prefers-reduced-motion`.
-- **Ficha por componente**: 5 pestañas — Обзор · Функция · Связи · Ключевое · Путь (ES: Resumen · Función · Conexiones · Claves · Ruta); «Ключевое» son claves cualitativas sin medidas ni cifras de especificación, y la pestaña «Путь» es una guía de 4 niveles por pieza (para qué sirve → cómo funciona → qué falla → práctica).
-- **Sistema «Проверь в действии»**: simulador didáctico con 6 parámetros, 6 presets, telemetría, diagnóstico con acción sugerida y vuelco visible en 3D. Al recargar nunca queda armado.
-- **Modo ruta** (`Маршрут`/«Ruta» o tecla `M`): vista cenital, rejilla (1 celda = 5 м), hasta 10 waypoints numerados, distancia y tiempo estimado a 12 м/с didácticos, vuelo simulado por la ruta; `Escape` sale y restaura cámara, callouts y barra.
-- **Callouts** con líneas guía y resolución de colisiones (0 solapamientos / 0 fuera del escenario en 1512×900, 1280×800 y 1024×768).
-- **RU / ES**, teclado (`WASD`/`QE`/`RXFL`, `M`, `Escape`), modal de **13 fuentes** enlazadas y nota metodológica.
-- **Rendimiento medido**: 285 draw calls y 99 110 triángulos renderizados (presupuesto <600 / <350 000); sin errores de consola.
-
-### Nota sobre los datos
-
-Las explicaciones de piezas y capítulos son **cualitativas**: no incluyen medidas ni cifras de especificación, solo identificadores generales de clase (5″, 6S, 4-в-1, bandas de 2,4/5,8 ГГц). Los intervalos de referencia de la clase 5″ y las fórmulas del simulador están documentados en `docs/FUENTES.md` (§3); el simulador y el vuelo por ruta son **modelos didácticos simplificados**. En Rusia, las БВС civiles de 0,15–30 кг están sujetas a **государственный учёт** (no «registro»); el procedimiento y las reglas de vuelo deben verificarse según la normativa vigente.
-
----
-
-## Estructura del repositorio
+## Структура
 
 ```text
 proyect-drones/
-├── README.md                 ← este archivo
-├── tb_dz_2026-2027.pdf       ← ТЗ del curso
+├── README.md
+├── tb_dz_2026-2027.pdf
 ├── docs/
-│   ├── INFORME.md            ← informe del proyecto (ES)
-│   ├── FUENTES.md            ← fuentes, método de verificación y modelo del simulador
-│   ├── MODELO.md             ← análisis del referente, modelo 3D, QA y rendimiento
-│   ├── PRESENTACION.md       ← guion de 13 diapositivas (RU) con notas para el autor
-│   ├── presentacion.html     ← presentación autocontenida 16:9
-│   └── presentacion.pdf      ← exportación PDF (13 páginas)
+│   ├── INFORME.md
+│   ├── MODELO.md
+│   ├── FUENTES.md
+│   ├── PRESENTACION.md
+│   ├── presentacion.html
+│   └── presentacion.pdf
 └── site/
     ├── index.html
     ├── package.json
     ├── vite.config.ts
     └── src/
-        ├── App.tsx · main.tsx
-        ├── components/       ← Stage, InfoCard, PartGuide, SimCard, Lessons, SourcesModal, Sidebar, Drawer, Icon…
-        ├── data/             ← parts.ts, chapters.ts, sources.ts, ui.ts, types.ts
-        ├── sim/              ← model.ts (física didáctica compartida) · strings.ts
-        ├── three/            ← DroneScene, buildDrone, modelKit, routeLayer, textures
-        └── styles/           ← app.css, reference-ui.css, sim.css, part-guide.css, route.css
+        ├── App.tsx, main.tsx
+        ├── components/     Stage, InfoCard, PartGuide, SimCard, Lessons, Sidebar, Drawer, SourcesModal, CourseModal, PowerPath, Icon...
+        ├── data/           parts.ts, chapters.ts, sources.ts, ui.ts, types.ts
+        ├── sim/            model.ts, strings.ts
+        ├── three/          buildDrone.ts, modelKit.ts, DroneScene.ts, routeLayer.ts, textures.ts
+        └── styles/         app.css, reference-ui.css, theme-itmo.css, sim.css, part-guide.css, route.css
 ```
 
 ---
 
-## Documentación
+## Документация
 
-| Documento | Contenido |
+| Документ | Содержание |
 |---|---|
-| [`docs/INFORME.md`](docs/INFORME.md) | Informe completo: lectura del ТЗ, concepto, arquitectura, funcionalidades, equipo y roles, QA, riesgos, límites y entrega |
-| [`docs/FUENTES.md`](docs/FUENTES.md) | 13 fuentes con URL y qué respalda cada una, notas de lectura, fórmulas del simulador didáctico y matiz sobre учёт БВС |
-| [`docs/MODELO.md`](docs/MODELO.md) | Referente, brechas, modelo 3D implementado, presupuesto de rendimiento y especificación del modo ruta |
-| [`docs/PRESENTACION.md`](docs/PRESENTACION.md) | Guion y contenido de las 13 diapositivas (notas «Визуал:»/«ES:» solo para el autor, fuera del PDF) |
-| [`docs/presentacion.html`](docs/presentacion.html) · [`docs/presentacion.pdf`](docs/presentacion.pdf) | Deck autocontenido y su PDF (13 páginas, 16:9) |
+| [`docs/INFORME.md`](docs/INFORME.md) | Отчёт: задание, аудитория, концепция, содержание, архитектура, вклад автора, источники, презентация, QA, ограничения, отправка |
+| [`docs/MODELO.md`](docs/MODELO.md) | Референс, устройство 3D-модели, материалы, анимации, выноски, симулятор, режим маршрута, производительность |
+| [`docs/FUENTES.md`](docs/FUENTES.md) | 13 источников, метод проверки, формулы и пороги симулятора, примечание про учёт БВС, контроль ссылок |
+| [`docs/PRESENTACION.md`](docs/PRESENTACION.md) | Текстовая версия 13 слайдов для проверяющего |
+| [`docs/presentacion.html`](docs/presentacion.html) · [`docs/presentacion.pdf`](docs/presentacion.pdf) | Автономная презентация 16:9 и PDF на 13 страниц |
 
 ---
 
-## Equipo y aportes
+## Проверка
 
-Los nombres e ISU quedan como marcadores `[ФИО, ИСУ]` en la presentación; la tabla completa de roles y evidencia verificable está en el **slidedeck, diapositiva 11**, y en `docs/INFORME.md` §6. En resumen:
-
-| Rol | Zona de responsabilidad | Evidencia principal |
-|---|---|---|
-| Capitán / 3D-lead | Modelo, materiales, despiece, cámara, animaciones, modo ruta, rendimiento | `site/src/three/*`, `Stage.tsx` |
-| Desarrollo web | React, interacción, simulador, estado, build y despliegue | `App.tsx`, `site/src/sim/*`, `SimCard.tsx` |
-| Contenido / investigación | Textos RU/ES, claves cualitativas, fuentes, capítulos y guía | `site/src/data/*`, `docs/FUENTES.md`, `docs/INFORME.md` |
-| Diseño / motion / presentación | Sistema visual, callouts, iconos, tarjetas, deck HTML/PDF | `site/src/styles/*`, `InfoCard.tsx`, `PartGuide.tsx`, `docs/presentacion.*` |
-
-> Si la entrega es de 3 personas, redistribuir la zona de «Diseño / motion / presentación».
+- `npm --prefix site run typecheck` и production build проходят без ошибок.
+- Playwright на 1512×900, 1366×768, 1280×720 и 390×844: 0 ошибок в консоли, 0 пересечений выносок, 0 карточек за границей сцены, горизонтальной прокрутки нет.
+- Ссылка `Jean Carlo` в подвале ведёт на репозиторий, открывается в новой вкладке, со значком GitHub.
+- 3D-сцена: 285 draw calls, 99 110 отрисованных треугольников, 171 сетка, 19 текстур, 10 шейдерных программ. Бюджет был до 600 draw calls и 350 000 треугольников.
+- Презентация: 13 слайдов, PDF 13 страниц 960×540 pt, без выхода блоков за границы, без внешних запросов и ошибок консоли, без длинных тире, скобок, стрелок и заглушек.
 
 ---
 
-## Antes de entregar
+## Перед отправкой
 
-1. Completar `[ФИО, ИСУ]`, `[URL]` y `[коммиты]` en `docs/PRESENTACION.md` y regenerar el deck/PDF si se edita el guion.
-2. Publicar `site/dist/` y probar el enlace en una ventana de incógnito.
-3. Revisión nativa de los textos en ruso y español.
-4. Enviar a **actions@itmo.ru** con asunto **`Онлайн задание_ИСУКапитана`**, adjuntando la presentación y el enlace o archivo del proyecto.
-5. Confirmar la fecha límite en el LMS: en el ТЗ figura como «???».
+- Канал: `actions@itmo.ru`, тема письма `Онлайн задание_ИСУКапитана`, вложение: итоговая презентация и ссылка на проект.
+- Срок в PDF задания указан как «???», его нужно уточнить в LMS.
+- В исходных материалах нет номера ИСУ автора. Если курс требует ИСУ в титуле и форме, его нужно добавить, не выдумывая.
+- По ТЗ максимальный состав команды 6 человек, индивидуальное выполнение допускается после согласования; проект выполнен одним автором, все четыре направления закрыты им.

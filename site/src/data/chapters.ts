@@ -1,8 +1,8 @@
 import type { Chapter, ChapterText } from './types';
 
-const kicker = (n: string, ru: string, es: string) => ({
+const kicker = (n: string, ru: string, en: string) => ({
   ru: `Раздел ${n} · ${ru}`,
-  es: `Sección ${n} · ${es}`,
+  en: `Section ${n} · ${en}`,
 });
 
 function chapter(
@@ -13,7 +13,7 @@ function chapter(
   parts: Chapter['parts'],
   preset: Chapter['preset'],
   kick: [string, string],
-  text: Record<'ru' | 'es', Omit<ChapterText, 'kicker'>>,
+  text: Record<'ru' | 'en', Omit<ChapterText, 'kicker'>>,
 ): Chapter {
   return {
     id,
@@ -24,7 +24,7 @@ function chapter(
     preset,
     text: {
       ru: { ...text.ru, kicker: kicker(num, kick[0], kick[1]).ru },
-      es: { ...text.es, kicker: kicker(num, kick[0], kick[1]).es },
+      en: { ...text.en, kicker: kicker(num, kick[0], kick[1]).en },
     },
   };
 }
@@ -37,16 +37,16 @@ export const CHAPTERS: Chapter[] = [
     '#157f7d',
     [],
     { explode: 0, flow: 'off', camera: { pos: [4.6, 3.6, 5.2], target: [0, 0.35, 0] } },
-    ['Обзор', 'Visión general'],
+    ['Обзор', 'Overview'],
     {
       ru: {
         title: 'Знакомство с дроном',
         lead:
-          'Квадрокоптер это не просто «летающая камера», а система из четырёх моторов, электроники и антенн. Разберитесь, из чего она собрана, прежде чем говорить о полёте.',
+          'За восемь разделов вы поймёте, откуда берётся тяга и как дрон получает команды. Сначала познакомимся с рамой и моторами. Затем разберём датчики и связь. В конце соберём знания в предполётную проверку.',
         body: [
-          'Перед вами FPV-квадрокоптер класса 5″ в конфигурации X: четыре луча, моторы в углах, электроника в центре. Это компактная машина для съёмки и скоростных полётов.',
-          'Каждая пара «мотор и винт» создаёт вертикальную тягу. Вместе четыре винта дают запас тяги в несколько раз больше веса аппарата, поэтому дрон не только висит в воздухе, но и резко маневрирует. Наклоняя корпус, контроллер превращает часть тяги в горизонтальную скорость.',
-          'Дрон живёт за счёт двух цепочек: энергия идёт от аккумулятора через ESC к моторам, а управление проходит от пульта через приёмник и полётный контроллер к тем же ESC. Нажимая на детали, вы увидите их роль в обеих цепочках.',
+          'Перед вами FPV квадрокоптер. Пилот видит изображение с бортовой камеры. Обозначение 5 дюймов указывает примерный размер винтов. Лучи X образуют крест. На концах лучей находятся моторы, а электроника размещена в центре.',
+          'Каждая пара мотора и винта создаёт силу, которая поднимает дрон. Все четыре винта вместе дают запас тяги для манёвров. Когда корпус наклоняется, часть этой силы перемещает дрон вперёд или в сторону.',
+          'Энергия поступает из аккумулятора к регулятору скорости, затем к моторам и винтам. Команда проходит от пульта к бортовому приёмнику и контроллеру полёта. В следующих разделах вы разберёте эти связи по очереди и увидите их на модели.',
         ],
         points: [
           'Четыре мотора и четыре винта в конфигурации X',
@@ -60,25 +60,25 @@ export const CHAPTERS: Chapter[] = [
           { label: 'Питание', value: 'LiPo 6S' },
         ],
       },
-      es: {
-        title: 'Conoce el dron',
+      en: {
+        title: 'Getting to know the drone',
         lead:
-          'Un cuadricóptero no es solo una «cámara voladora», sino un sistema de cuatro motores, electrónica y antenas. Entiende de qué está hecho antes de hablar de vuelo.',
+          'Across eight chapters, you will learn where a quadcopter gets lift and how it receives commands. We begin with the frame and motors, then explore sensors and radio links. At the end, we will bring everything together in a pre-flight check.',
         body: [
-          'Tienes delante un cuadricóptero FPV de clase 5″ en configuración X: cuatro brazos, motores en las esquinas y la electrónica en el centro. Es una máquina compacta para grabación y vuelo rápido.',
-          'Cada par de motor y hélice genera empuje vertical. Las cuatro hélices juntas dan un margen de empuje varias veces mayor que el peso del aparato, así que el dron no solo se sostiene, también maniobra con violencia. Al inclinar el cuerpo, la controladora convierte parte del empuje en velocidad horizontal.',
-          'El dron funciona gracias a dos cadenas: la energía va de la batería por el ESC hasta los motores, y el control va del mando por el receptor y la controladora hasta esos mismos ESC. Pulsa las piezas y verás su papel en ambas cadenas.',
+          'This is an FPV quadcopter. The pilot sees an image from the onboard camera. The 5 inch label gives the approximate propeller size. The X layout has four arms arranged like a cross. Motors sit at the arm ends and electronics in the centre.',
+          'Each motor and propeller pair creates an upward force. Together, the four propellers provide enough lift for manoeuvres. When the body tilts, some of that force moves the drone forward or sideways.',
+          'Power travels from the battery to the speed controller, then to the motors and propellers. Commands travel from the transmitter to the onboard receiver and flight controller. The next chapters explain each connection and show it on the model.',
         ],
         points: [
-          'Cuatro motores y cuatro hélices en configuración X',
-          'Margen de empuje varias veces mayor que el peso',
-          'Dos cadenas: energía y control',
+          'Four motors and four propellers in X configuration',
+          'Thrust margin several times greater than weight',
+          'Two chains: energy and control',
         ],
         facts: [
-          { label: 'Clase', value: '5″ FPV' },
-          { label: 'Configuración', value: 'X' },
-          { label: 'Motores', value: '4 brushless' },
-          { label: 'Alimentación', value: 'LiPo 6S' },
+          { label: 'Class', value: '5″ FPV' },
+          { label: 'Layout', value: 'X' },
+          { label: 'Motors', value: '4 brushless' },
+          { label: 'Power', value: 'LiPo 6S' },
         ],
       },
     },
@@ -91,7 +91,7 @@ export const CHAPTERS: Chapter[] = [
     '#157f7d',
     ['frame', 'battery', 'payload'],
     { explode: 0.35, flow: 'off', camera: { pos: [4.4, 2.6, 4.8], target: [0, 0.3, 0] } },
-    ['Рама', 'Chasis'],
+    ['Рама', 'Frame'],
     {
       ru: {
         title: 'Рама и компоновка',
@@ -114,25 +114,25 @@ export const CHAPTERS: Chapter[] = [
           { label: 'Баланс', value: 'центр масс по центру' },
         ],
       },
-      es: {
-        title: 'Chasis y disposición',
+      en: {
+        title: 'Frame and layout',
         lead:
-          'El chasis define la geometría del aparato: de él dependen el centro de masas, el comportamiento en una maniobra y el sitio para la electrónica y la batería.',
+          'The frame defines the geometry of the craft: centre of gravity, behaviour in a manoeuvre and room for electronics and battery all depend on it.',
         body: [
-          'Los brazos de fibra de carbono salen del centro y los motores quedan en las esquinas de un cuadrado. La configuración X es simétrica y compacta, y evita que las hélices interfieran entre sí.',
-          'Entre la placa inferior y la superior, sobre separadores, va la «torre»: ESC 4 en 1 y controladora de vuelo. Arriba, la batería sujeta con correas; delante, la cámara FPV en su caja; detrás, el mástil GNSS.',
-          'El centro de gravedad debe coincidir con el centro geométrico. Si no, la controladora compensa continuamente el desequilibrio y los motores trabajan de forma desigual. Abre la escena con el control «Despiezar» o activa la vista despiezada.',
+          'The carbon fibre arms radiate from the centre and place the motors at the corners of a square. The X layout is symmetrical and compact, and keeps the propellers from interfering with each other.',
+          'Between the bottom and top plates, on standoffs, sits the «stack»: 4-in-1 ESC and flight controller. On top, the battery held by straps; at the front, the FPV camera in its cage; at the rear, the GNSS mast.',
+          'The centre of gravity must coincide with the geometric centre. If it does not, the flight controller constantly compensates for the imbalance and the motors work unevenly. Open the scene with the «Explode» control or switch on the exploded view.',
         ],
         points: [
-          'Carbono: rigidez, poco peso, amortiguación de vibraciones',
-          'Configuración X: motores en las esquinas',
-          'Batería y carga útil desplazan el centro de masas',
+          'Carbon fibre: rigid, light, damps vibrations',
+          'X layout: motors at the corners',
+          'Battery and payload shift the centre of mass',
         ],
         facts: [
-          { label: 'Configuración', value: 'chasis en X' },
-          { label: 'Material', value: 'fibra de carbono' },
-          { label: 'Base', value: 'rigidez y ligereza' },
-          { label: 'Equilibrio', value: 'centro de masas centrado' },
+          { label: 'Layout', value: 'X frame' },
+          { label: 'Material', value: 'carbon fibre' },
+          { label: 'Basis', value: 'rigidity and low weight' },
+          { label: 'Balance', value: 'centred centre of mass' },
         ],
       },
     },
@@ -145,46 +145,46 @@ export const CHAPTERS: Chapter[] = [
     '#d98b20',
     ['battery', 'esc', 'motor', 'prop'],
     { explode: 0.5, flow: 'power', camera: { pos: [4.9, 3.2, 5.4], target: [0, 0.4, 0] } },
-    ['Силовая установка', 'Planta motriz'],
+    ['Силовая установка', 'Power system'],
     {
       ru: {
         title: 'Силовая установка',
-        lead: 'Электричество превращается в тягу в четыре шага: аккумулятор, ESC, мотор и винт.',
+        lead: 'Аккумулятор даёт энергию, а моторы и винты создают тягу. Посмотрите, как энергия проходит через четыре основных узла.',
         body: [
-          'Аккумулятор 6S питает ESC 4-в-1. Регулятор поочерёдно подаёт ток на обмотки каждого мотора, и тот вращается. Чем выше напряжение и KV, тем быстрее крутится мотор, а винт превращает вращение в поток воздуха вниз, и дрон отталкивается вверх.',
-          'Запас тяги у FPV-дрона большой: суммарная тяга винтов в несколько раз превышает вес аппарата. Поэтому дрон виснет уже на среднем газе, а остальная мощность остаётся резервом для резких манёвров.',
-          'Диагональные моторы вращаются в одну сторону. Пары винтов прямого и обратного вращения компенсируют реактивный момент, иначе корпус раскручивался бы в сторону, противоположную винтам.',
+          'Аккумулятор передаёт энергию регулятору скорости. Контроллер полёта сообщает ему, насколько быстро нужно вращать мотор. Регулятор управляет током, который поступает в мотор. В этой модели четыре регулятора скорости размещены на одной плате.',
+          'Маркировка KV показывает примерное число оборотов мотора на один вольт, когда винт не установлен. С винтом мотор вращается медленнее. Винт отбрасывает воздух вниз. Воздух толкает дрон вверх, и так возникает тяга.',
+          'Если смотреть сверху, часть винтов вращается по часовой стрелке, а остальные в обратную сторону. Такое чередование помогает уравновесить силы от вращения и не даёт корпусу раскручиваться.',
         ],
         points: [
-          'Цепочка: аккумулятор, ESC, мотор, винт',
-          'KV показывает обороты на вольт',
-          'Пары CW и CCW гасят реактивный момент',
+          'Аккумулятор передаёт энергию регулятору, а тот управляет мотором',
+          'Маркировка KV помогает сравнивать скорость моторов без установленного винта',
+          'Винты вращаются в разные стороны, чтобы корпус не раскручивался',
         ],
         facts: [
-          { label: 'Цепочка', value: 'аккумулятор → ESC → мотор → винт' },
+          { label: 'Путь энергии', value: 'от аккумулятора через регулятор и мотор к винту' },
           { label: 'Питание', value: 'LiPo 6S' },
-          { label: 'Регулятор', value: '4-в-1' },
-          { label: 'Баланс', value: 'пары CW и CCW' },
+          { label: 'Регулятор', value: 'управляет скоростью мотора' },
+          { label: 'Направление винтов', value: 'чередуется по часовой стрелке и против неё' },
         ],
       },
-      es: {
-        title: 'Planta motriz',
-        lead: 'La electricidad se convierte en empuje en cuatro pasos: batería, ESC, motor y hélice.',
+      en: {
+        title: 'Power system',
+        lead: 'The battery supplies energy, and the motors and propellers create lift. See how power passes through four main components.',
         body: [
-          'Una batería 6S alimenta el ESC 4 en 1. El regulador conmuta la corriente por los devanados de cada motor y lo hace girar. Cuanta más tensión y KV, más rápido gira el motor; la hélice transforma ese giro en una corriente de aire hacia abajo y el dron se impulsa hacia arriba.',
-          'El margen de empuje de un dron FPV es grande: la suma de las hélices supera varias veces el peso del aparato. Por eso el dron flota ya con gas medio y el resto de la potencia queda como reserva para maniobras bruscas.',
-          'Los motores en diagonal giran en el mismo sentido. Las parejas de hélices CW y CCW compensan el par reactivo; si no, el cuerpo giraría en sentido contrario a las hélices.',
+          'The battery sends power to the speed controller. The flight controller tells it how fast the motor should spin. The speed controller manages the current that reaches the motor. In this model, four speed controllers share one board.',
+          'The KV rating gives the approximate number of motor revolutions per volt when no propeller is attached. With a propeller, the motor spins more slowly. The propeller pushes air down. The air pushes the drone up and creates lift.',
+          'Viewed from above, some propellers spin clockwise and the others spin in the opposite direction. Alternating the directions balances the turning forces and keeps the body from spinning.',
         ],
         points: [
-          'Cadena: batería, ESC, motor, hélice',
-          'El KV indica las vueltas por voltio',
-          'Las parejas CW y CCW anulan el par reactivo',
+          'The battery supplies power to the speed controller, which manages the motor',
+          'The KV rating compares motor speed without a propeller attached',
+          'Propellers spin in different directions to keep the body from turning',
         ],
         facts: [
-          { label: 'Cadena', value: 'batería → ESC → motor → hélice' },
-          { label: 'Alimentación', value: 'LiPo 6S' },
-          { label: 'Regulador', value: '4 en 1' },
-          { label: 'Equilibrio', value: 'parejas CW y CCW' },
+          { label: 'Power path', value: 'from the battery through the controller and motor to the propeller' },
+          { label: 'Power', value: 'LiPo 6S' },
+          { label: 'Controller', value: 'manages motor speed' },
+          { label: 'Propeller direction', value: 'alternates clockwise and counter-clockwise' },
         ],
       },
     },
@@ -197,7 +197,7 @@ export const CHAPTERS: Chapter[] = [
     '#157f7d',
     ['fc', 'receiver', 'esc'],
     { explode: 0.55, flow: 'signal', camera: { pos: [3.4, 3.0, 3.9], target: [0, 0.38, 0] } },
-    ['Полётный контроллер', 'Controladora de vuelo'],
+    ['Полётный контроллер', 'Flight controller'],
     {
       ru: {
         title: 'Мозг: полётный контроллер',
@@ -219,24 +219,24 @@ export const CHAPTERS: Chapter[] = [
           { label: 'Задачи', value: 'стабилизация, failsafe, телеметрия' },
         ],
       },
-      es: {
-        title: 'El cerebro: controladora de vuelo',
-        lead: 'La controladora convierte una plataforma con cuatro hélices en un dron gobernable: mantiene el equilibrio muchas veces por segundo.',
+      en: {
+        title: 'The brain: flight controller',
+        lead: 'The flight controller turns a platform with four propellers into a controllable drone: it keeps balance many times per second.',
         body: [
-          'El giróscopo de la IMU mide la velocidad de giro y el acelerómetro mide las aceleraciones. La controladora compara la actitud real con la deseada, aplica un PID y, mediante la mezcla de motores, sube el gas de unos y lo baja de otros.',
-          'Para ascender, añade gas a los cuatro motores a la vez. Para inclinarse hacia delante, frena los delanteros y acelera los traseros: el aparato se inclina y parte del empuje se convierte en avance.',
-          'Firmwares como Betaflight, INAV, ArduPilot y PX4 traducen la señal del receptor a órdenes, calculan el lazo de estabilización a gran frecuencia y gestionan failsafe y telemetría.',
+          'The gyroscope in the IMU measures angular rate and the accelerometer measures acceleration. The flight controller compares actual attitude with the desired one, applies a PID loop and, through motor mixing, raises some motors and lowers others.',
+          'To climb, it adds throttle to all four motors at once. To tilt forward, it slows the front motors and speeds up the rear ones: the craft tilts and part of the thrust becomes forward motion.',
+          'Firmware such as Betaflight, INAV, ArduPilot and PX4 translates the receiver signal into commands, runs the stabilisation loop at high frequency and handles failsafe and telemetry.',
         ],
         points: [
-          'IMU: giróscopo y acelerómetro',
-          'PID y mezcla reparten el empuje entre motores',
-          'El firmware fija el lazo y los modos de vuelo',
+          'IMU: gyroscope and accelerometer',
+          'PID and mixing share thrust among the motors',
+          'Firmware sets the loop and the flight modes',
         ],
         facts: [
-          { label: 'Base', value: 'microcontrolador e IMU' },
-          { label: 'Lazo', value: 'PID y mezcla de motores' },
+          { label: 'Core', value: 'microcontroller and IMU' },
+          { label: 'Loop', value: 'PID and motor mixing' },
           { label: 'Firmware', value: 'Betaflight, INAV, ArduPilot, PX4' },
-          { label: 'Funciones', value: 'estabilización, failsafe, telemetría' },
+          { label: 'Functions', value: 'stabilisation, failsafe, telemetry' },
         ],
       },
     },
@@ -249,15 +249,15 @@ export const CHAPTERS: Chapter[] = [
     '#157f7d',
     ['gps', 'camera', 'fc', 'receiver'],
     { explode: 0.4, flow: 'off', camera: { pos: [4.6, 4.0, 5.8], target: [0, 0.45, 0] } },
-    ['Датчики', 'Sensores'],
+    ['Датчики', 'Sensors'],
     {
       ru: {
         title: 'Как дрон видит мир',
-        lead: 'У дрона несколько «чувств»: одни держат равновесие, другие подсказывают, где он и куда летит, третьи показывают мир пилоту.',
+        lead: 'Одни датчики помогают дрону держать равновесие, другие сообщают его положение, а камера показывает окружающий мир пилоту.',
         body: [
-          'К внутренним датчикам относятся гироскоп и акселерометр (IMU) в полётном контроллере, барометр, определяющий высоту по давлению, и иногда компас. Они работают быстро и не зависят от внешних сигналов.',
-          'Снаружи приходят данные GNSS-модуля (координаты и курс) и FPV-камеры, которая даёт картинку пилоту. Важно: камера не входит в контур стабилизации, дрон держит равновесие и без неё.',
-          'На корпусе расположены антенны: VTX передаёт видео на 5,8 ГГц, приёмник ловит управление на 2,4 ГГц. Потеря сигнала считается штатной ситуацией, к которой готовятся заранее с помощью failsafe.',
+          'В полётном контроллере находятся гироскоп и акселерометр. Они измеряют вращение и ускорение. Барометр оценивает высоту по давлению воздуха, а компас помогает определить направление. Эти датчики работают даже без внешней связи.',
+          'Спутниковый модуль сообщает дрону координаты и направление движения. Камера передаёт изображение пилоту, но не отвечает за равновесие. Дрон может стабильно лететь и без камеры.',
+          'Антенна видеопередатчика отправляет изображение пилоту. Приёмная антенна принимает команды с пульта. Если связь пропадёт, заранее настроенная система аварийного поведения поможет безопасно остановить полёт.',
         ],
         points: [
           'IMU и барометр отвечают за равновесие и высоту',
@@ -271,24 +271,24 @@ export const CHAPTERS: Chapter[] = [
           { label: 'Видео', value: '5,8 ГГц' },
         ],
       },
-      es: {
-        title: 'Cómo percibe el dron',
-        lead: 'El dron tiene varios «sentidos»: unos mantienen el equilibrio, otros indican dónde está y hacia dónde va, y otros muestran el mundo al piloto.',
+      en: {
+        title: 'How the drone senses',
+        lead: 'Some sensors help the drone stay balanced, others report its position, and the camera shows the pilot the world around it.',
         body: [
-          'Entre los sensores internos están el giróscopo y el acelerómetro (IMU) de la controladora, el barómetro, que estima la altitud por presión, y a veces la brújula. Funcionan rápido y no dependen de señales externas.',
-          'Desde fuera llegan los datos del módulo GNSS (posición y rumbo) y de la cámara FPV, que ofrece imagen al piloto. La cámara no forma parte del lazo de estabilización: el dron se mantiene estable sin ella.',
-          'En el cuerpo van las antenas: el VTX envía vídeo en 5,8 GHz y el receptor capta el control en 2,4 GHz. Perder la señal es una situación prevista, y para eso existe el failsafe.',
+          'The flight controller contains a gyroscope and accelerometer. They measure rotation and acceleration. A barometer estimates height from air pressure, while a compass can help determine direction. These sensors work without an external connection.',
+          'A satellite navigation module reports the drone’s position and direction of travel. The camera sends an image to the pilot, but it does not keep the drone balanced. The drone can fly steadily without a camera.',
+          'The video antenna sends the camera image to the pilot. The receiver antenna picks up commands from the transmitter. If the link is lost, a preconfigured failsafe response helps end the flight safely.',
         ],
         points: [
-          'IMU y barómetro: equilibrio y altitud',
-          'GNSS: posición, rumbo y regreso a casa',
-          'La cámara es para el piloto y la grabación, no para el equilibrio',
+          'IMU and barometer: balance and altitude',
+          'GNSS: position, heading and return to home',
+          'The camera is for the pilot and recording, not for balance',
         ],
         facts: [
-          { label: 'Equilibrio', value: 'IMU' },
-          { label: 'Altitud', value: 'barómetro' },
-          { label: 'Navegación', value: 'GNSS y brújula' },
-          { label: 'Vídeo', value: '5,8 GHz' },
+          { label: 'Balance', value: 'IMU' },
+          { label: 'Altitude', value: 'barometer' },
+          { label: 'Navigation', value: 'GNSS and compass' },
+          { label: 'Video', value: '5.8 GHz' },
         ],
       },
     },
@@ -301,15 +301,15 @@ export const CHAPTERS: Chapter[] = [
     '#157f7d',
     ['receiver', 'vtx', 'camera', 'fc'],
     { explode: 0.45, flow: 'signal', camera: { pos: [-4.6, 3.4, 4.8], target: [0, 0.45, -0.1] } },
-    ['Радиоканал', 'Enlace de radio'],
+    ['Радиоканал', 'Radio link'],
     {
       ru: {
         title: 'Радиоканал: управление и видео',
-        lead: 'Дрон связан с землёй двумя независимыми радиоканалами: команды идут вверх, видео вниз. У них разные частоты, антенны и требования.',
+        lead: 'Дрон связывается с пилотом по двум независимым радиоканалам. Один передаёт команды на борт, другой отправляет видео с камеры пилоту.',
         body: [
-          'Управление: стики пульта, передатчик на 2,4 ГГц (например, ExpressLRS), приёмник на борту и UART полётного контроллера. Цифровой канал передаёт не только команды, но и телеметрию обратно на пульт.',
-          'Видео: FPV-камера, VTX на 5,8 ГГц, антенна и очки пилота. Аналоговое видео даёт минимальную задержку, цифровое более чёткую картинку; в обоих случаях важна круговая поляризация антенн.',
-          'Если управление пропало, приёмник перестаёт слать команды, и полётный контроллер выполняет failsafe: сбрасывает газ или запускает возврат домой. Настроенный и проверенный failsafe обязателен перед полётом.',
+          'Пилот задаёт направление стиками пульта. Передатчик отправляет команды на бортовой приёмник, а тот передаёт их полётному контроллеру. ExpressLRS служит одним из примеров цифровой радиосвязи. Она также может возвращать телеметрию на пульт.',
+          'Камера передаёт изображение видеопередатчику, а тот отправляет его через антенну на очки пилота. Аналоговое видео обычно приходит с меньшей задержкой. Цифровое видео часто даёт более чёткое изображение.',
+          'Если связь пропадёт, приёмник перестанет отправлять команды. Полётный контроллер выполнит заранее заданное действие. Например, он может остановить моторы или начать возврат домой. Перед полётом эту функцию нужно настроить и проверить.',
         ],
         points: [
           '2,4 ГГц: управление и телеметрия',
@@ -323,24 +323,24 @@ export const CHAPTERS: Chapter[] = [
           { label: 'Защита', value: 'настроенный failsafe' },
         ],
       },
-      es: {
-        title: 'Radioenlace: control y vídeo',
-        lead: 'El dron se comunica con tierra por dos canales independientes: las órdenes suben y el vídeo baja. Tienen frecuencias, antenas y requisitos distintos.',
+      en: {
+        title: 'Radio link: control and video',
+        lead: 'The drone connects to the pilot over two independent radio channels. One sends commands to the craft, and the other sends camera video to the pilot.',
         body: [
-          'Control: sticks del mando, emisora de 2,4 GHz (por ejemplo ExpressLRS), receptor a bordo y UART de la controladora. El canal digital transporta órdenes y también telemetría de vuelta al mando.',
-          'Vídeo: cámara FPV, VTX de 5,8 GHz, antena y gafas del piloto. El vídeo analógico ofrece la menor latencia y el digital una imagen más nítida; en ambos casos importa la polarización circular de las antenas.',
-          'Si se pierde el control, el receptor deja de enviar órdenes y la controladora ejecuta el failsafe: corte de gas o regreso a casa. Un failsafe configurado y probado es obligatorio antes de volar.',
+          'The pilot sets a direction with the transmitter sticks. The transmitter sends commands to the onboard receiver, which passes them to the flight controller. ExpressLRS is one example of a digital radio system. It can also send telemetry back to the transmitter.',
+          'The camera sends video to the transmitter on the craft, which forwards it through an antenna to the pilot’s goggles. Analogue video usually has lower latency. Digital video often gives a sharper image.',
+          'If the link is lost, the receiver stops sending commands. The flight controller performs its configured response. For example, it may stop the motors or begin a return home. This function must be configured and checked before flying.',
         ],
         points: [
-          '2,4 GHz: control y telemetría',
-          '5,8 GHz: canal de vídeo',
-          'Failsafe: qué hace el dron al perder la señal',
+          '2.4 GHz: control and telemetry',
+          '5.8 GHz: video channel',
+          'Failsafe: what the drone does when the signal is lost',
         ],
         facts: [
-          { label: 'Control', value: '2,4 GHz, ExpressLRS' },
-          { label: 'Vídeo', value: '5,8 GHz' },
-          { label: 'Antenas', value: 'polarización circular' },
-          { label: 'Protección', value: 'failsafe probado' },
+          { label: 'Control', value: '2.4 GHz, ExpressLRS' },
+          { label: 'Video', value: '5.8 GHz' },
+          { label: 'Antennas', value: 'circular polarisation' },
+          { label: 'Protection', value: 'tested failsafe' },
         ],
       },
     },
@@ -353,14 +353,14 @@ export const CHAPTERS: Chapter[] = [
     '#d98b20',
     ['payload', 'battery', 'frame'],
     { explode: 0.42, flow: 'off', camera: { pos: [3.2, 3.6, 5.6], target: [0, 0.72, 0.35] } },
-    ['Полезная нагрузка', 'Carga útil'],
+    ['Полезная нагрузка', 'Payload'],
     {
       ru: {
         title: 'Полезная нагрузка',
         lead: 'Зачем дрон летит: камера, датчик или груз. Полезная нагрузка меняет массу, баланс и время полёта.',
         body: [
           'На FPV-дроне полезная нагрузка обычно представляет собой экшн-камеру на верхней пластине. Она добавляет массу и требует немного больше газа для висения.',
-          'Для плавной картинки камеру ставят на стабилизированный подвес (гимбал). Масса и энергопотребление растут, зато изображение остаётся ровным независимо от наклона корпуса.',
+          'Для плавной картинки камеру ставят на стабилизированный подвес, который называют гимбалом. Он удерживает камеру ровно, даже если корпус наклоняется. При этом дрон становится тяжелее и расходует больше энергии.',
           'Любая нагрузка означает компромисс: масса против времени полёта, разрешение против задержки, дальность против мощности. Перед установкой проверяют, что она не задевает винты и не экранирует антенны.',
         ],
         points: [
@@ -375,24 +375,24 @@ export const CHAPTERS: Chapter[] = [
           { label: 'Влияние', value: 'масса и баланс' },
         ],
       },
-      es: {
-        title: 'Carga útil',
-        lead: 'Para qué vuela el dron: cámara, sensor o carga. La carga útil cambia la masa, el equilibrio y la autonomía.',
+      en: {
+        title: 'Payload',
+        lead: 'What the drone flies for: camera, sensor or cargo. Payload changes mass, balance and flight time.',
         body: [
-          'En un dron FPV la carga útil suele ser una cámara de acción sobre la placa superior. Añade masa y exige algo más de gas para mantener el vuelo estacionario.',
-          'Para una imagen suave se monta sobre un gimbal estabilizado. Aumentan el peso y el consumo, pero la imagen permanece estable aunque el cuerpo se incline.',
-          'Toda carga es un compromiso: masa frente a autonomía, resolución frente a latencia, alcance frente a potencia. Antes de montarla hay que comprobar que no toque las hélices ni apantalle las antenas.',
+          'On an FPV drone the payload is usually an action camera on the top plate. It adds mass and demands slightly more throttle to hold a hover.',
+          'For smooth footage it is mounted on a stabilised gimbal. Weight and current draw increase, but the image stays steady even when the body tilts.',
+          'A payload creates a choice between competing needs. More weight reduces flight time, higher image quality can increase delay, and longer range needs more power. Before mounting a payload, check that it cannot touch the propellers or block the antennas.',
         ],
         points: [
-          'La carga desplaza el centro de masas',
-          'El gimbal estabiliza la cámara, no el dron',
-          'Más carga, menos autonomía',
+          'Payload shifts the centre of mass',
+          'The gimbal stabilises the camera, not the drone',
+          'More payload, less flight time',
         ],
         facts: [
-          { label: 'Tipo', value: 'cámara de acción o sensor' },
-          { label: 'Fijación', value: 'TPU o tornillos' },
-          { label: 'Alimentación', value: 'autónoma' },
-          { label: 'Efecto', value: 'masa y equilibrio' },
+          { label: 'Type', value: 'action camera or sensor' },
+          { label: 'Mount', value: 'TPU or screws' },
+          { label: 'Power', value: 'self-contained' },
+          { label: 'Effect', value: 'mass and balance' },
         ],
       },
     },
@@ -405,46 +405,50 @@ export const CHAPTERS: Chapter[] = [
     '#d98b20',
     ['battery', 'prop'],
     { explode: 0.15, flow: 'off', camera: { pos: [4.6, 3.6, 5.2], target: [0, 0.35, 0] } },
-    ['Безопасность', 'Seguridad'],
+    ['Безопасность', 'Safety'],
     {
       ru: {
         title: 'Безопасность и предполётная проверка',
-        lead: 'Знание устройства нужно не только чтобы собрать дрон, но и чтобы не пострадать. Винты, аккумулятор и радиопомехи создают реальные риски.',
+        lead: 'В последнем разделе вы примените знания и решите, готов ли дрон к безопасному запуску. Проверьте основные узлы и объясните, как они помогают аппарату лететь.',
         body: [
           'LiPo требует дисциплины: заряжайте батарею только под присмотром и в огнестойком мешке, храните при напряжении хранения, не разряжайте ниже безопасного порога и утилизируйте вздутые или повреждённые банки. Если батарея нагрелась или появился запах, зарядку сразу прекращают.',
           'Винты: перед включением моторов убедитесь, что они установлены правильно и рядом нет людей. При настройке на столе винты снимают.',
-          'Предполётный чек-лист включает заряд батареи и пульта, прочность рамы и винтов, привязку и failsafe, свободный канал, погоду и место полёта. Гражданские БВС в России, начиная с лёгких аппаратов, подлежат государственному учёту, поэтому перед полётом проверяйте актуальные правила и разрешения.',
+          'Перед вылетом проверьте заряд батареи и пульта, прочность рамы, крепление винтов и связь. Убедитесь, что настроена система аварийной реакции на потерю сигнала. Также проверьте погоду, место полёта и местные правила.',
+          'Попробуйте объяснить две вещи. Как энергия доходит от аккумулятора до винтов? Как команда проходит от пульта к моторам? Ответ поможет понять, как основные части работают вместе.',
         ],
         points: [
-          'LiPo: хранить при напряжении хранения, не перегревать',
-          'Винты снимают при настройке на столе',
-          'Failsafe и место полёта проверяют до взлёта',
+          'Заряжать аккумулятор под присмотром и не допускать перегрева',
+          'Снимать винты, когда настраиваете дрон на столе',
+          'Перед полётом проверить дрон, связь с пультом и место запуска',
+          'Объяснить, как энергия и команды проходят через детали',
         ],
         facts: [
-          { label: 'LiPo', value: 'заряд и хранение по правилам' },
+          { label: 'Аккумулятор', value: 'заряжать и хранить по инструкции' },
           { label: 'Винты', value: 'снимать при настройке' },
-          { label: 'Учёт БВС', value: 'государственный учёт в РФ' },
-          { label: 'Перед стартом', value: 'чек-лист и правила' },
+          { label: 'Проверка', value: 'аппарат, связь, место полёта и правила' },
+          { label: 'Цель курса', value: 'объяснить две цепочки системы' },
         ],
       },
-      es: {
-        title: 'Seguridad y comprobación previa',
-        lead: 'Conocer el dron sirve para montarlo, pero también para no salir herido. Las hélices, la batería y la radiofrecuencia son fuentes reales de riesgo.',
+      en: {
+        title: 'Safety and pre-flight checks',
+        lead: 'In the final chapter, you will apply what you learned and decide whether the drone is ready for a safe start. Check the main components and explain how they help the craft fly.',
         body: [
-          'La LiPo exige disciplina: carga siempre vigilada y en bolsa ignífuga, guarda la batería a tensión de almacenaje, no la descargues por debajo del límite seguro y recicla las celdas hinchadas o dañadas. Si se calienta o huele raro, corta la carga de inmediato.',
-          'Hélices: antes de dar corriente comprueba que están bien montadas y que no hay nadie cerca. Para configurar en la mesa, quita las hélices.',
-          'La lista previa al vuelo incluye carga de batería y mando, integridad del chasis y las hélices, enlace y failsafe, canal libre, meteorología y lugar. En Rusia los UAS civiles están sujetos a registro estatal a partir de cierto peso, así que consulta las normas y permisos vigentes antes de volar.',
+          'LiPo needs discipline: always charge under supervision and in a fireproof bag, store the battery at storage voltage, do not discharge below the safe limit, and recycle swollen or damaged cells. If it gets hot or smells odd, stop charging at once.',
+          'Propellers: before applying power, check that they are properly fitted and that nobody is nearby. When configuring on the bench, remove the propellers.',
+          'Before takeoff, check the battery and transmitter charge, frame strength, propeller mounts and radio link. Make sure a response to signal loss is configured. Also check the weather, flying area and local rules.',
+          'Try explaining two things. How does power get from the battery to the propellers? How does a command get from the transmitter to the motors? Your answers show how well you understand the system.',
         ],
         points: [
-          'LiPo: guardar a tensión de almacenaje, sin sobrecalentar',
-          'Sin hélices al configurar sobre la mesa',
-          'Failsafe y lugar de vuelo se comprueban antes de despegar',
+          'Charge the battery under supervision and keep it cool',
+          'Remove the propellers when setting up the drone on a bench',
+          'Before takeoff, check the craft, radio link and flying area',
+          'Explain how power and commands travel through the components',
         ],
         facts: [
-          { label: 'LiPo', value: 'carga y almacenaje seguros' },
-          { label: 'Hélices', value: 'quitar al configurar' },
-          { label: 'Registro en Rusia', value: 'registro estatal' },
-          { label: 'Antes de volar', value: 'checklist y normativa' },
+          { label: 'Battery', value: 'charge and store as instructed' },
+          { label: 'Propellers', value: 'remove when configuring' },
+          { label: 'Pre-flight', value: 'craft, link, flying area and local rules' },
+          { label: 'Course goal', value: 'explain both system paths' },
         ],
       },
     },

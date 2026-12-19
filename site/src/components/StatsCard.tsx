@@ -11,14 +11,14 @@ interface Props {
 function stamp(d: Date, lang: Lang) {
   const dd = String(d.getDate()).padStart(2, '0');
   const mm = String(d.getMonth() + 1).padStart(2, '0');
-  const time = d.toLocaleTimeString(lang === 'ru' ? 'ru-RU' : 'es-ES', {
+  const time = d.toLocaleTimeString(lang === 'ru' ? 'ru-RU' : 'en-US', {
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
     hour12: false,
   });
   if (lang === 'ru') return { date: `${dd}.${mm}.${d.getFullYear()}`, time };
-  const months = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+  const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   return { date: `${months[d.getMonth()]} ${dd}, ${d.getFullYear()}`, time };
 }
 

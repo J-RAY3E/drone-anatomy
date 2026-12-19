@@ -1,4 +1,5 @@
-export type Lang = 'ru' | 'es';
+export type Lang = 'ru' | 'en';
+export type Theme = 'itmo' | 'coffee';
 export type PartId =
   | 'frame'
   | 'motor'
@@ -46,7 +47,7 @@ export interface Part {
   id: PartId;
   icon: string;
   color: string;
-  tag: string;
+  tag: Bi;
   anchor: [number, number, number];
   /** Callout card position in percent of stage, and which edge the leader leaves from */
   callout: { x: number; y: number; w: number; from: 'left' | 'right' | 'bottom' | 'top' };

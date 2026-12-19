@@ -1,0 +1,690 @@
+/* ITMO night palette, adapted to the drone anatomy interface. */
+.app[data-theme='itmo'] {
+  color-scheme: dark;
+  --paper: #111827;
+  --paper-deep: #0b1120;
+  --card: #151e2f;
+  --card-2: #1c2739;
+  --inset: #101827;
+  --ink: #f6f7f8;
+  --ink-2: #d7deea;
+  --muted: #aab6c9;
+  --faint: #8290a6;
+  --teal: #973ef1;
+  --teal-bright: #b67af8;
+  --teal-soft: #30184f;
+  --amber: #ffba33;
+  --amber-deep: #d99a22;
+  --amber-soft: #3e2d13;
+  --red: #ffba33;
+  --line: #3b485c;
+  --line-soft: #283448;
+  --shadow: 0 1px 0 rgba(230, 239, 255, 0.06) inset, 0 16px 34px -20px rgba(0, 0, 0, 0.82);
+  --brand-blue: #79a8ff;
+  --brand-blue-deep: #14254b;
+  --brand-purple: #973ef1;
+  --brand-yellow: #ffba33;
+}
+
+.app[data-theme='itmo'] {
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(32, 114, 248, 0.14), transparent 62%),
+    linear-gradient(180deg, #121a2a 0%, #0c1220 100%);
+}
+
+.app[data-theme='itmo']::before {
+  background-image:
+    repeating-linear-gradient(30deg, transparent 0 58px, rgba(87, 143, 242, 0.2) 58px 59px),
+    repeating-linear-gradient(150deg, transparent 0 58px, rgba(87, 143, 242, 0.2) 58px 59px);
+  -webkit-mask-image: radial-gradient(88% 90% at 50% 48%, #000 22%, rgba(0, 0, 0, 0.72) 70%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: radial-gradient(88% 90% at 50% 48%, #000 22%, rgba(0, 0, 0, 0.72) 70%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+.app[data-theme='itmo'] .sidebar {
+  background: linear-gradient(180deg, rgba(12, 18, 31, 0.97), rgba(17, 26, 43, 0.98));
+  border-right-color: rgba(159, 181, 218, 0.2);
+}
+
+.app[data-theme='itmo'] .side-btn {
+  color: #aab7cc;
+}
+
+.app[data-theme='itmo'] .side-btn:hover,
+.app[data-theme='itmo'] .side-btn[aria-pressed='true'] {
+  color: #f6f7f8;
+  background: rgba(151, 62, 241, 0.16);
+  border-color: rgba(182, 122, 248, 0.38);
+}
+
+.app[data-theme='itmo'] .side-collapse {
+  background: #261b39;
+  border-color: rgba(159, 181, 218, 0.24);
+}
+
+.app[data-theme='itmo'] .side-sep {
+  background: rgba(159, 181, 218, 0.24);
+}
+
+.app[data-theme='itmo'] .side-mini {
+  color: #1a1d24;
+}
+
+.app[data-theme='itmo'] .side-vertical,
+.app[data-theme='itmo'] .brand-sub,
+.app[data-theme='itmo'] .stats-clock,
+.app[data-theme='itmo'] .tele-label,
+.app[data-theme='itmo'] .tele-val small,
+.app[data-theme='itmo'] .tele-sub,
+.app[data-theme='itmo'] .foot,
+.app[data-theme='itmo'] .foot-credit {
+  color: #9ba8bd;
+}
+
+.app[data-theme='itmo'] .brand-title,
+.app[data-theme='itmo'] .section-title,
+.app[data-theme='itmo'] .lesson-title,
+.app[data-theme='itmo'] .drawer-title,
+.app[data-theme='itmo'] .drawer-item-title,
+.app[data-theme='itmo'] .modal-title,
+.app[data-theme='itmo'] .info-title,
+.app[data-theme='itmo'] .mini-label,
+.app[data-theme='itmo'] .spec-row dd {
+  color: #f6f7f8;
+}
+
+.app[data-theme='itmo'] .brand-dot {
+  background: var(--teal);
+  box-shadow: 0 0 12px rgba(151, 62, 241, 0.5);
+}
+
+.app[data-theme='itmo'] .brand-mark {
+  filter: drop-shadow(0 5px 12px rgba(151, 62, 241, 0.25));
+}
+
+.app[data-theme='itmo'] .card,
+.app[data-theme='itmo'] .stats-card,
+.app[data-theme='itmo'] .drawer,
+.app[data-theme='itmo'] .modal,
+.app[data-theme='itmo'] .callout {
+  background: rgba(21, 30, 47, 0.96);
+  border-color: rgba(154, 177, 216, 0.22);
+  box-shadow: var(--shadow);
+}
+
+.app[data-theme='itmo'] .stats-icon,
+.app[data-theme='itmo'] .btn-ghost,
+.app[data-theme='itmo'] .icon-btn,
+.app[data-theme='itmo'] .sim-cfg-btn,
+.app[data-theme='itmo'] .sim-preset {
+  color: #d7deea;
+  background: rgba(29, 41, 62, 0.92);
+  border-color: rgba(154, 177, 216, 0.24);
+}
+
+.app[data-theme='itmo'] .btn-primary,
+.app[data-theme='itmo'] .seg button.is-active,
+.app[data-theme='itmo'] .sim-cfg-btn.is-open,
+.app[data-theme='itmo'] .sim-preset.is-on {
+  color: #fff;
+  background: #973ef1;
+  border-color: #973ef1;
+}
+
+.app[data-theme='itmo'] .btn-ghost:hover:not(:disabled),
+.app[data-theme='itmo'] .icon-btn:hover:not(:disabled),
+.app[data-theme='itmo'] .drawer-item:hover,
+.app[data-theme='itmo'] .drawer-item.is-active {
+  background: rgba(83, 37, 132, 0.42);
+  border-color: rgba(182, 122, 248, 0.5);
+}
+
+.app[data-theme='itmo'] .vb-btn.is-on {
+  color: #f6f7f8;
+  background: #28334a;
+}
+
+.app[data-theme='itmo'] .vb-btn.is-on.is-signal {
+  color: #fff;
+  background: #973ef1;
+}
+
+.app[data-theme='itmo'] .vb-btn.is-on.is-power {
+  color: #211600;
+  background: #ffba33;
+}
+
+.app[data-theme='itmo'] .stats-kicker,
+.app[data-theme='itmo'] .stats-count,
+.app[data-theme='itmo'] .info-body p.lead,
+.app[data-theme='itmo'] .sim-title,
+.app[data-theme='itmo'] .tele-val,
+.app[data-theme='itmo'] .throttle-val,
+.app[data-theme='itmo'] .drawer-item-title,
+.app[data-theme='itmo'] .set-text b {
+  color: #e8edf5;
+}
+
+.app[data-theme='itmo'] .stage-chip,
+.app[data-theme='itmo'] .hover-chip,
+.app[data-theme='itmo'] .stage-hint,
+.app[data-theme='itmo'] .viewbar,
+.app[data-theme='itmo'] .seg,
+.app[data-theme='itmo'] .sim-params,
+.app[data-theme='itmo'] .source-item {
+  color: #e2e8f2;
+  background: rgba(17, 26, 43, 0.96);
+  border-color: rgba(154, 177, 216, 0.23);
+}
+
+.app[data-theme='itmo'] .stage-chip.flow-signal {
+  color: #d7bcff;
+  background: rgba(83, 37, 132, 0.3);
+  border-color: rgba(182, 122, 248, 0.44);
+}
+
+.app[data-theme='itmo'] .callout-text,
+.app[data-theme='itmo'] .info-body p,
+.app[data-theme='itmo'] .points-list li,
+.app[data-theme='itmo'] .section-sub,
+.app[data-theme='itmo'] .lesson-go,
+.app[data-theme='itmo'] .drawer-item-sub,
+.app[data-theme='itmo'] .set-text small,
+.app[data-theme='itmo'] .modal-lead {
+  color: #b7c1d2;
+}
+
+.app[data-theme='itmo'] .leader {
+  stroke: #b67af8;
+}
+
+.app[data-theme='itmo'] .leader.is-selected {
+  stroke: #ffba33;
+}
+
+.app[data-theme='itmo'] .anchor-dot {
+  background: #e8f1ff;
+  box-shadow: 0 0 0 3px rgba(151, 62, 241, 0.24), 0 0 18px rgba(151, 62, 241, 0.78);
+}
+
+.app[data-theme='itmo'] .note-box {
+  color: #d7deea;
+  background: rgba(70, 38, 110, 0.38);
+  border-color: rgba(182, 122, 248, 0.35);
+}
+
+.app[data-theme='itmo'] .note-box b,
+.app[data-theme='itmo'] .lesson-kicker,
+.app[data-theme='itmo'] .foot-credit {
+  color: #ffca60;
+}
+
+.app[data-theme='itmo'] .tag-pill,
+.app[data-theme='itmo'] .chip,
+.app[data-theme='itmo'] .chip-static,
+.app[data-theme='itmo'] .badge-mono,
+.app[data-theme='itmo'] .tele {
+  color: #d7deea;
+  background: rgba(31, 43, 64, 0.88) !important;
+  border-color: rgba(154, 177, 216, 0.22);
+}
+
+.app[data-theme='itmo'] .tag-pill {
+  color: #c99cff !important;
+  border-color: rgba(151, 62, 241, 0.52) !important;
+}
+
+.app[data-theme='itmo'] .chip .dot {
+  background: #973ef1 !important;
+}
+
+.app[data-theme='itmo'] .drawer-icon {
+  color: #c99cff !important;
+  background: rgba(151, 62, 241, 0.14) !important;
+}
+
+.app[data-theme='itmo'] .lesson {
+  --ch: #973ef1 !important;
+}
+
+.app[data-theme='itmo'] .callout {
+  --part: #973ef1 !important;
+}
+
+.app[data-theme='itmo'] .anchor-dot {
+  --dot: #973ef1 !important;
+}
+
+.app[data-theme='itmo'] .progress {
+  background: rgba(190, 204, 226, 0.16);
+}
+
+.app[data-theme='itmo'] .progress-fill {
+  box-shadow: 0 0 12px rgba(151, 62, 241, 0.5);
+}
+
+.app[data-theme='itmo'] .arm-btn {
+  color: #c69bff;
+  background: rgba(83, 37, 132, 0.28);
+  border-color: rgba(182, 122, 248, 0.5);
+}
+
+.app[data-theme='itmo'] .arm-btn.is-armed,
+.app[data-theme='itmo'] .tele.is-warn,
+.app[data-theme='itmo'] .sim-diag.is-danger {
+  color: #ffca60;
+  background: rgba(104, 73, 20, 0.32);
+  border-color: rgba(255, 186, 51, 0.48);
+}
+
+.app[data-theme='itmo'] .lesson {
+  color: #e8edf5;
+  background: rgba(21, 30, 47, 0.95);
+  border-color: rgba(154, 177, 216, 0.22);
+}
+
+.app[data-theme='itmo'] .lesson:hover {
+  background: rgba(41, 30, 59, 0.98);
+  border-color: rgba(182, 122, 248, 0.44);
+}
+
+.app[data-theme='itmo'] .lesson.is-active {
+  background: linear-gradient(145deg, rgba(64, 34, 96, 0.98), rgba(21, 30, 47, 0.98));
+  border-color: #a45af0;
+  box-shadow: 0 0 0 1px rgba(164, 90, 240, 0.58), 0 0 24px -12px rgba(151, 62, 241, 0.5);
+}
+
+.app[data-theme='itmo'] .foot-link,
+.app[data-theme='itmo'] .foot-author {
+  color: #c69bff;
+}
+
+.app[data-theme='itmo'] .foot-author:hover {
+  color: #ffba33;
+}
+
+.app[data-theme='itmo'] .info-foot,
+.app[data-theme='itmo'] .set-row {
+  background: rgba(13, 20, 33, 0.72);
+  border-color: rgba(154, 177, 216, 0.18);
+}
+
+.app[data-theme='itmo'] .scrim {
+  background: rgba(2, 5, 12, 0.72);
+}
+
+.app[data-theme='itmo'] .switch-knob {
+  background: #e6edf8;
+}
+
+.app[data-theme='itmo'] .sp-seg button.is-on {
+  color: #eaf1ff;
+  background: #3a2854;
+}
+
+.app[data-theme='itmo'] .sp-range::-webkit-slider-thumb,
+.app[data-theme='itmo'] .sp-track.is-cg .sp-range::-webkit-slider-thumb {
+  border-color: #1c2739;
+}
+
+.app[data-theme='itmo'] .tag-mini {
+  color: #afbdd3;
+  background: rgba(35, 50, 74, 0.72);
+}
+
+.app[data-theme='itmo'] .stage-fail {
+  color: #d7deea;
+  background: rgba(21, 30, 47, 0.96);
+}
+
+.app[data-theme='itmo'] .guide-route-node.is-active .guide-route-dot {
+  box-shadow: 0 0 0 3px rgba(151, 62, 241, 0.22);
+}
+
+.app[data-theme='itmo'] .route-hud,
+.app[data-theme='itmo'] .route-bar {
+  border-color: rgba(151, 62, 241, 0.42);
+}
+
+.app[data-theme='itmo'] .route-hud {
+  color: var(--ink);
+  background: rgba(21, 30, 47, 0.92);
+}
+
+.app[data-theme='itmo'] .route-btn {
+  color: #d7deea;
+  background: rgba(43, 35, 57, 0.88);
+  border-color: rgba(151, 62, 241, 0.32);
+}
+
+.app[data-theme='itmo'] .route-btn.is-primary {
+  color: #fff;
+  border-color: #973ef1;
+  background: #973ef1;
+}
+
+.app[data-theme='itmo'] .route-btn.is-primary.is-stop {
+  color: #211600;
+  border-color: #ffba33;
+  background: #ffba33;
+}
+
+.app[data-theme='itmo'] .route-btn.is-exit {
+  color: #ffca60;
+  border-color: rgba(255, 186, 51, 0.42);
+  background: rgba(83, 61, 26, 0.46);
+}
+
+.app[data-theme='itmo'] .route-btn:hover:not(:disabled) {
+  border-color: rgba(182, 122, 248, 0.62);
+  background: rgba(83, 37, 132, 0.44);
+}
+
+.app[data-theme='itmo'] .route-btn.is-primary:hover:not(:disabled) {
+  background: #ad65f4;
+}
+
+.app[data-theme='itmo'] .sidebar-itmo-logo {
+  width: 48px;
+  height: 19px;
+  opacity: 0.94;
+}
+
+/* Keep simulator and route states inside the blue, purple, and yellow palette. */
+.app[data-theme='itmo'] .sim-diag.is-ok,
+.app[data-theme='itmo'] .sim-diag.is-info {
+  background: rgba(26, 43, 68, 0.92);
+  border-color: rgba(112, 145, 195, 0.3);
+}
+
+.app[data-theme='itmo'] .sim-diag.is-danger {
+  color: #ffca60;
+  background: rgba(104, 73, 20, 0.3);
+  border-color: rgba(255, 186, 51, 0.48);
+}
+
+.app[data-theme='itmo'] .sim-diag.is-danger .sim-diag-icon,
+.app[data-theme='itmo'] .sim-diag.is-danger .sim-diag-body b,
+.app[data-theme='itmo'] .sp-val.is-warn,
+.app[data-theme='itmo'] .sp-sum-item b.is-warn {
+  color: #ffca60;
+}
+
+.app[data-theme='itmo'] .sp-track.is-cg::before {
+  background: linear-gradient(
+    90deg,
+    rgba(151, 62, 241, 0.48) 0%,
+    rgba(151, 62, 241, 0.48) 22.5%,
+    rgba(255, 186, 51, 0.58) 22.5%,
+    rgba(255, 186, 51, 0.58) 35%,
+    rgba(72, 112, 184, 0.58) 35%,
+    rgba(72, 112, 184, 0.58) 65%,
+    rgba(255, 186, 51, 0.58) 65%,
+    rgba(255, 186, 51, 0.58) 77.5%,
+    rgba(151, 62, 241, 0.48) 77.5%,
+    rgba(151, 62, 241, 0.48) 100%
+  );
+}
+
+/* Keep the existing drone mark and tune its palette to ITMO blue, purple, yellow. */
+.app[data-theme='itmo'] .brand-mark {
+  filter: drop-shadow(0 5px 13px rgba(45, 98, 199, 0.28));
+}
+
+.app[data-theme='itmo'] .brand-sub .brand-phrase-1 {
+  color: #9dc0ff;
+}
+
+.app[data-theme='itmo'] .brand-sub .brand-phrase-2 {
+  color: #c99cff;
+}
+
+.app[data-theme='itmo'] .brand-sub .brand-phrase-3 {
+  color: #ffca60;
+}
+
+.app[data-theme='itmo'] .brand-dot {
+  background: #ffba33;
+  box-shadow: 0 0 8px rgba(255, 186, 51, 0.38);
+}
+
+/* The chapter rail had teal status and arrow colors from its earlier theme. */
+.app[data-theme='itmo'] .lessons .lesson-kicker,
+.app[data-theme='itmo'] .lessons .lesson-kicker.is-visited {
+  color: #ffca60;
+}
+
+.app[data-theme='itmo'] .lessons .lesson-kicker.is-done,
+.app[data-theme='itmo'] .lessons .lesson-kicker svg {
+  color: #c99cff;
+}
+
+.app[data-theme='itmo'] .lessons .lesson.is-active .lesson-kicker {
+  color: #c99cff;
+}
+
+.app[data-theme='itmo'] .lessons .lesson-go {
+  color: #9dc0ff;
+}
+
+.app[data-theme='itmo'] .lessons .lesson.is-active .lesson-go {
+  color: #fff;
+  background: #973ef1;
+  box-shadow: 0 0 12px -2px rgba(151, 62, 241, 0.62);
+}
+
+.app[data-theme='itmo'] .lessons .lesson-thumb-icon {
+  color: #9dc0ff;
+}
+
+.app[data-theme='itmo'] .lessons .lesson.is-active .lesson-thumb-icon {
+  color: #d7bcff;
+}
+
+.app[data-theme='itmo'] .lessons .lesson.is-done {
+  border-color: rgba(151, 62, 241, 0.42);
+}
+
+.app[data-theme='itmo'] .lessons .lesson.is-active,
+.app[data-theme='itmo'] .lessons .lesson.is-active:hover {
+  border-color: #973ef1;
+}
+
+.app[data-theme='itmo'] .finish-path-btn {
+  border-color: rgba(151, 62, 241, 0.48);
+  color: #e8d4ff;
+}
+
+.app[data-theme='itmo'] .finish-path-btn:hover {
+  border-color: #b67af8;
+  background: rgba(83, 37, 132, 0.44);
+}
+
+/* Make chapter key points readable and remove the old teal numbered tiles. */
+.app[data-theme='itmo'] .info-card .points-list li {
+  border-color: rgba(123, 158, 219, 0.3);
+  background: linear-gradient(110deg, #1a2a46, #172338 70%);
+  color: #eef3ff;
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: 0 1px 0 rgba(230, 239, 255, 0.06) inset;
+}
+
+.app[data-theme='itmo'] .info-card .points-list .pt-num {
+  border-color: #79a8ff !important;
+  background: #294d89 !important;
+  color: #fff !important;
+  box-shadow: 0 0 13px rgba(80, 140, 255, 0.18), 0 1px 0 rgba(255, 255, 255, 0.16) inset;
+}
+
+.app[data-theme='itmo'] .info-card .points-list li:nth-child(3n + 2) .pt-num {
+  border-color: #bd82ff !important;
+  background: #55238d !important;
+  color: #fff !important;
+  box-shadow: 0 0 13px rgba(166, 76, 255, 0.2), 0 1px 0 rgba(255, 255, 255, 0.16) inset;
+}
+
+.app[data-theme='itmo'] .info-card .points-list li:nth-child(3n) .pt-num {
+  border-color: #ffca60 !important;
+  background: #765314 !important;
+  color: #fff4d6 !important;
+  box-shadow: 0 0 13px rgba(255, 186, 51, 0.17), 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+}
+
+/* Brighter brand lockup, with the three course ideas highlighted separately. */
+.app[data-theme='itmo'] .brand-title {
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(104, 151, 255, 0.3);
+  letter-spacing: 0.035em;
+}
+
+.app[data-theme='itmo'] .brand-sub {
+  gap: 10px;
+  font-family: var(--cond);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.app[data-theme='itmo'] .brand-sub .brand-phrase-1 {
+  color: #a9c7ff;
+}
+
+.app[data-theme='itmo'] .brand-sub .brand-phrase-2 {
+  color: #d3a9ff;
+}
+
+.app[data-theme='itmo'] .brand-sub .brand-phrase-3 {
+  color: #ffd166;
+}
+
+/* Power path infographic: arrows live in the diagram, while the lesson copy stays conversational. */
+.app[data-theme='itmo'] .power-path {
+  margin: 11px 0 14px;
+  padding: 12px 10px 10px;
+  border: 1px solid rgba(121, 168, 255, 0.38);
+  border-radius: 14px;
+  background: linear-gradient(150deg, #1b2c4b, #121c30);
+  box-shadow: 0 10px 25px -18px rgba(89, 143, 255, 0.6), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+.app[data-theme='itmo'] .power-path-title {
+  margin-bottom: 10px;
+  color: #eaf1ff;
+  font-family: var(--cond);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+
+.app[data-theme='itmo'] .power-path-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app[data-theme='itmo'] .power-path-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 7px;
+  border: 1px solid #79a8ff;
+  border-radius: 10px;
+  background: #243d69;
+  color: #fff;
+  text-align: center;
+}
+
+.app[data-theme='itmo'] .power-path-stage:nth-child(3n + 2) {
+  border-color: #bd82ff;
+  background: #482068;
+}
+
+.app[data-theme='itmo'] .power-path-stage:nth-child(3n) {
+  border-color: #ffca60;
+  background: #5b4519;
+}
+
+.app[data-theme='itmo'] .power-path-stage:not(:last-child)::after {
+  content: '›';
+  position: absolute;
+  top: 50%;
+  right: -11px;
+  z-index: 1;
+  color: #ffd166;
+  font-family: var(--sans);
+  font-size: 20px;
+  font-weight: 700;
+  transform: translate(50%, -53%);
+}
+
+.app[data-theme='itmo'] .power-path-index {
+  color: #d3a9ff;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.app[data-theme='itmo'] .power-path-stage b {
+  color: #fff;
+  font-family: var(--cond);
+  font-size: 11.5px;
+  line-height: 1.08;
+}
+
+.app[data-theme='itmo'] .power-path-stage small {
+  color: #e2eaff;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.app[data-theme='itmo'] .power-path-result {
+  margin: 9px 0 0;
+  color: #ffda84;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+@media (max-width: 470px) {
+  .app[data-theme='itmo'] .brand-sub {
+    gap: 5px;
+    font-size: 10px;
+    letter-spacing: 0.075em;
+  }
+
+  .app[data-theme='itmo'] .brand-sub span {
+    gap: 5px;
+  }
+
+  .app[data-theme='itmo'] .power-path-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .app[data-theme='itmo'] .power-path-stage:not(:last-child)::after {
+    display: none;
+  }
+}
+
+.app[data-theme='itmo'] .route-hud-hint,
+.app[data-theme='itmo'] .route-stat-label,
+.app[data-theme='itmo'] .route-stat-val small {
+  color: #9ba8bd;
+}
+
+@media (max-width: 1080px) {
+  .app[data-theme='itmo'] .sidebar {
+    background: rgba(12, 18, 31, 0.98);
+  }
+
+  .app[data-theme='itmo'] .main {
+    background: linear-gradient(180deg, rgba(17, 26, 43, 0.16), rgba(10, 15, 25, 0.32));
+  }
+}

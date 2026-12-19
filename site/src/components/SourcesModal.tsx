@@ -50,15 +50,15 @@ export function SourcesModal({ open, lang, onClose }: Props) {
               <div className="source-body">
                 <div className="source-top">
                   <span className="source-kind">{SOURCE_KINDS[s.kind][lang]}</span>
-                  <span className="source-org mono">{s.org}</span>
+                  <span className="source-org mono">{s.org[lang]}</span>
                 </div>
                 <a className="source-link" href={s.url} target="_blank" rel="noopener noreferrer">
-                  {s.title}
+                  {s.title[lang]}
                   <Icon name="external" size={13} />
                 </a>
                 <p className="source-note">{s.note[lang]}</p>
                 <div className="chip-row source-tags">
-                  {s.tags.map((tag) => (
+                  {s.tags[lang].map((tag) => (
                     <span key={tag} className="tag-mini">
                       {tag}
                     </span>

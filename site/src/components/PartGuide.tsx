@@ -15,17 +15,17 @@ const LABELS: Record<
 > = {
   ru: {
     routeTitle: 'Путь: от нуля до практики',
-    routeBadge: 'Уровень 0 → 3',
+    routeBadge: 'Уровни 0-3',
     routeNodes: ['Смысл', 'Механизм', 'Риски', 'Практика'],
     level: 'Уровень',
     openHint: 'Нажмите на уровень, чтобы раскрыть',
   },
-  es: {
-    routeTitle: 'Ruta: de cero a la práctica',
-    routeBadge: 'Nivel 0 → 3',
-    routeNodes: ['Uso', 'Mecanismo', 'Fallos', 'Práctica'],
-    level: 'Nivel',
-    openHint: 'Pulsa un nivel para abrirlo',
+  en: {
+    routeTitle: 'Path: from basics to practice',
+    routeBadge: 'Levels 0-3',
+    routeNodes: ['Purpose', 'Mechanism', 'Risks', 'Practice'],
+    level: 'Level',
+    openHint: 'Select a level to expand it',
   },
 };
 
