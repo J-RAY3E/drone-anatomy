@@ -2508,7 +2508,7 @@ button.chip:hover {
 
 .course-dialog {
   position: relative;
-  width: min(640px, 100%);
+  width: min(680px, 100%);
   max-height: min(94vh, 820px);
   overflow: auto;
   padding: 28px 28px 24px;
@@ -2539,13 +2539,17 @@ button.chip:hover {
 .course-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 220px;
+  grid-template-areas:
+    'title orbit'
+    'steps orbit';
   align-items: center;
-  gap: 18px;
+  column-gap: 24px;
+  row-gap: 18px;
 }
 
 .course-title {
+  grid-area: title;
   margin: 0;
-  padding-right: 34px;
   color: var(--ink);
   font-family: var(--cond);
   font-size: clamp(25px, 3vw, 30px);
@@ -2558,9 +2562,11 @@ button.chip:hover {
 /* Orbit: compact map of the four topics, drawn with hairlines. */
 
 .course-orbit {
+  grid-area: orbit;
   position: relative;
   width: 220px;
   height: 220px;
+  align-self: center;
   justify-self: end;
   color: var(--ink-2);
 }
@@ -2674,9 +2680,10 @@ button.chip:hover {
 }
 
 .course-steps {
+  grid-area: steps;
   display: grid;
   grid-template-columns: 1fr;
-  margin: 22px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--line-soft);
@@ -3148,9 +3155,14 @@ button.chip:hover {
   }
   .course-hero {
     grid-template-columns: 1fr;
-    gap: 14px;
+    grid-template-areas:
+      'title'
+      'orbit'
+      'steps';
+    row-gap: 14px;
   }
   .course-title {
+    padding-right: 34px;
     font-size: 24px;
   }
   .course-orbit {
@@ -3165,7 +3177,7 @@ button.chip:hover {
     font-size: 8px;
   }
   .course-steps {
-    margin-top: 18px;
+    margin-top: 4px;
   }
   .course-steps li {
     padding: 11px 0;

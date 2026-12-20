@@ -179,19 +179,19 @@ export function CourseModal({ mode, lang, onAction, onClose }: Props) {
               </span>
             ))}
           </div>
-        </div>
 
-        <ol
-          className={`course-steps ${copy.steps.length === 3 ? 'is-three' : 'is-four'}`}
-          aria-label={copy.stepsLabel}
-        >
-          {copy.steps.map((step, index) => (
-            <li key={step}>
-              <span className="course-step-index mono">{String(index + 1).padStart(2, '0')}</span>
-              <span className="course-step-text">{step}</span>
-            </li>
-          ))}
-        </ol>
+          <ol
+            className={`course-steps ${copy.steps.length === 3 ? 'is-three' : 'is-four'}`}
+            aria-label={copy.stepsLabel}
+          >
+            {copy.steps.map((step, index) => (
+              <li key={step}>
+                <span className="course-step-index mono">{String(index + 1).padStart(2, '0')}</span>
+                <span className="course-step-text">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
 
         <div className="course-actions">
           <button type="button" className="btn btn-primary course-action" onClick={onAction}>
