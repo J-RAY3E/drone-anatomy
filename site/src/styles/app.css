@@ -2508,12 +2508,12 @@ button.chip:hover {
 
 .course-dialog {
   position: relative;
-  width: min(700px, 100%);
+  width: min(430px, 100%);
   max-height: min(94vh, 820px);
   overflow: auto;
-  padding: 0;
+  padding: 30px 28px 24px;
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 18px;
   background: var(--card);
   box-shadow: 0 30px 80px -36px color-mix(in srgb, var(--ink) 60%, transparent);
   animation: popIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -2523,8 +2523,8 @@ button.chip:hover {
 
 .course-close {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 14px;
+  right: 14px;
   z-index: 4;
   width: 32px;
   height: 32px;
@@ -2536,214 +2536,43 @@ button.chip:hover {
   background: var(--inset);
 }
 
-.course-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 228px;
-  align-items: center;
-  gap: 24px;
-  padding: 36px 28px 24px;
-}
-
-.course-hero-copy {
-  min-width: 0;
-}
-
-.course-eyebrow {
-  display: block;
-  padding-right: 34px;
-  color: var(--muted);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
 .course-title {
-  margin: 10px 0 0;
-  max-width: 390px;
+  margin: 0;
+  padding-right: 34px;
   color: var(--ink);
   font-family: var(--cond);
-  font-size: clamp(26px, 3.2vw, 34px);
+  font-size: clamp(25px, 3vw, 30px);
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.05;
-  text-transform: none;
   text-wrap: balance;
-}
-
-.course-lead {
-  margin: 12px 0 0;
-  max-width: 380px;
-  color: var(--ink-2);
-  font-size: 13px;
-  line-height: 1.55;
-}
-
-/* Orbit: functional map of the four steps, drawn with hairlines. */
-
-.course-orbit {
-  position: relative;
-  width: 228px;
-  height: 228px;
-  justify-self: end;
-  color: var(--ink-2);
-}
-
-.course-orbit-rings {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.orbit-ring {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 1;
-}
-
-.orbit-ring-muted {
-  stroke: var(--line-soft);
-  stroke-dasharray: 1.5 5;
-  stroke-linecap: round;
-}
-
-.orbit-arc {
-  fill: none;
-  stroke: var(--teal);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-dasharray: 70 558;
-  transform-origin: 114px 114px;
-  animation: orbitSpin 20s linear infinite;
-  opacity: 0.75;
-}
-
-.course-dialog.is-complete .orbit-arc {
-  stroke: var(--amber-deep);
-}
-
-@keyframes orbitSpin {
-  to { transform: rotate(360deg); }
-}
-
-.course-orbit-core {
-  position: absolute;
-  inset: 33.33%;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 4px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--card);
-  box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--ink) 70%, transparent);
-}
-
-.course-dialog.is-complete .course-orbit-core {
-  background: var(--teal);
-}
-
-.course-orbit-core b {
-  font-family: var(--mono);
-  font-size: 7px;
-  font-weight: 600;
-  letter-spacing: 0.11em;
-}
-
-.course-orbit-node {
-  position: absolute;
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  transform: translate(-50%, -16px);
-}
-
-.orbit-node-1 { left: 50%; top: 6.14%; }
-.orbit-node-2 { left: 93.86%; top: 50%; }
-.orbit-node-3 { left: 50%; top: 93.86%; }
-.orbit-node-4 { left: 6.14%; top: 50%; }
-
-.course-orbit-node-icon {
-  display: grid;
-  width: 32px;
-  height: 32px;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--card);
-  color: var(--ink-2);
-  box-shadow: 0 4px 10px -8px var(--ink);
-}
-
-.course-orbit-node-label {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
-  color: var(--muted);
-  font-size: 8.5px;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.course-orbit-node-label i {
-  font-style: normal;
-  font-weight: 700;
-  color: var(--teal-ink);
-}
-
-.course-dialog.is-complete .course-orbit-node-label i {
-  color: var(--amber-ink);
-}
-
-.course-steps-block {
-  padding: 4px 28px 0;
-}
-
-.course-steps-title {
-  margin: 0 0 8px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.11em;
-  line-height: 1.4;
-  text-transform: uppercase;
 }
 
 .course-steps {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 28px;
-  row-gap: 0;
-  margin: 0;
+  grid-template-columns: 1fr;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
-}
-
-.course-steps.is-three {
-  grid-template-columns: 1fr;
+  border-top: 1px solid var(--line-soft);
 }
 
 .course-steps li {
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
+  grid-template-columns: 24px minmax(0, 1fr);
   gap: 8px;
-  align-items: start;
-  padding: 10px 0;
-  border-top: 1px solid var(--line-soft);
-  color: var(--ink-2);
-  font-size: 12.4px;
-  line-height: 1.45;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.35;
 }
 
 .course-step-index {
-  padding-top: 2px;
   color: var(--teal-ink);
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
 }
 
@@ -2755,39 +2584,10 @@ button.chip:hover {
   min-width: 0;
 }
 
-.course-outcome {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 10px 28px 0;
-  padding: 0 0 0 12px;
-  border-left: 2px solid var(--amber);
-  color: var(--ink-2);
-  font-size: 12.2px;
-  line-height: 1.5;
-}
-
-.course-outcome svg {
-  flex: 0 0 auto;
-  margin-top: 2px;
-  color: var(--amber-ink);
-}
-
 .course-actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-top: 18px;
-  padding: 14px 28px 18px;
-  border-top: 1px solid var(--line-soft);
-}
-
-.course-meta {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  justify-content: center;
+  margin-top: 22px;
 }
 
 .app .course-dialog .course-action.btn-primary {
@@ -2795,7 +2595,8 @@ button.chip:hover {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 16px;
+  min-width: 156px;
+  padding: 11px 22px;
   border: 0;
   border-radius: 9px;
   color: #ffffff;
@@ -3213,63 +3014,29 @@ button.chip:hover {
     padding: 10px;
   }
   .course-dialog {
+    padding: 26px 20px 20px;
     border-radius: 16px;
   }
   .course-close {
     top: 12px;
     right: 12px;
   }
-  .course-hero {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 28px 20px 18px;
-  }
-  .course-eyebrow {
-    padding-right: 32px;
-    font-size: 8.5px;
-    letter-spacing: 0.1em;
-  }
-  .course-orbit {
-    width: 172px;
-    height: 172px;
-    justify-self: center;
-  }
-  .course-orbit-node {
-    gap: 3px;
-    transform: translate(-50%, -16px);
-  }
-  .course-orbit-node-label {
-    font-size: 8px;
-  }
   .course-title {
-    font-size: clamp(24px, 7vw, 30px);
-  }
-  .course-lead {
-    font-size: 12.6px;
-  }
-  .course-steps-block {
-    padding: 0 20px;
+    font-size: 24px;
   }
   .course-steps {
-    grid-template-columns: 1fr;
+    margin-top: 18px;
   }
-  .course-outcome {
-    margin: 10px 20px 0;
-    font-size: 12px;
+  .course-steps li {
+    padding: 11px 0;
+    font-size: 13.2px;
   }
   .course-actions {
-    margin-top: 14px;
-    padding: 12px 20px 16px;
-    flex-direction: column-reverse;
-    align-items: stretch;
-    gap: 10px;
-  }
-  .course-meta {
-    text-align: center;
+    margin-top: 18px;
   }
   .app .course-dialog .course-action.btn-primary {
-    width: 100%;
-    padding: 11px 14px;
+    min-width: 168px;
+    padding: 12px 20px;
   }
 }
 
