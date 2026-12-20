@@ -14,19 +14,19 @@ interface Props {
 const COPY = {
   ru: {
     welcome: {
-      eyebrow: 'ИНТЕРАКТИВНЫЙ УЧЕБНЫЙ МАРШРУТ · 8 РАЗДЕЛОВ',
-      title: 'Как устроен дрон от питания до полёта',
-      lead: 'К концу маршрута вы сможете простыми словами объяснить, откуда берётся тяга, как дрон удерживает равновесие и что проверить перед запуском.',
-      stepsTitle: 'Что вы пройдёте',
+      eyebrow: 'СИСТЕМА FPV / СТАРТ',
+      title: 'От рамы до полёта',
+      lead: 'Соберём понятную картину дрона: что держит конструкцию, куда идёт энергия, кто управляет моторами и что проверить перед запуском.',
+      stepsTitle: 'Маршрут разбора',
       steps: [
-        'Сначала посмотрим, как рама и детали образуют одну систему.',
-        'Проследим, как аккумулятор питает регулятор скорости, мотор и винт.',
-        'Узнаем, как датчики и контроллер помогают дрону держать курс.',
-        'В конце проверим, готов ли аппарат к полёту.',
+        'Что держит детали вместе и задаёт геометрию?',
+        'Как энергия аккумулятора превращается в тягу?',
+        'Как контроллер понимает движение и меняет команды?',
+        'Что проверить до подключения аккумулятора?',
       ],
-      outcome: 'После курса вы сможете объяснить, как питание и управление помогают дрону подняться в воздух.',
-      meta: '4 шага · 8 разделов · 12 деталей',
-      action: 'Начать с обзора',
+      outcome: 'Вы будете видеть не набор деталей, а одну работающую систему.',
+      meta: '8 разделов · 12 деталей · FPV 5″',
+      action: 'Начать разбор',
       close: 'Закрыть',
     },
     complete: {
@@ -47,19 +47,19 @@ const COPY = {
   },
   en: {
     welcome: {
-      eyebrow: 'INTERACTIVE LEARNING PATH · 8 CHAPTERS',
-      title: 'How a drone works, from power to flight',
-      lead: 'By the end, you will be able to explain where thrust comes from, how the drone stays balanced, and what to check before takeoff.',
-      stepsTitle: 'What you will cover',
+      eyebrow: 'FPV SYSTEM / START',
+      title: 'From frame to flight',
+      lead: 'Build a clear picture of the drone: what holds the frame, where power goes, who controls the motors and what to check before takeoff.',
+      stepsTitle: 'Your route through the system',
       steps: [
-        'See how the frame and components form one system.',
-        'Follow how the battery powers the speed controller, motor and propeller.',
-        'Learn how the sensors and controller help the drone stay on course.',
-        'Finish by checking whether the craft is ready to fly.',
+        'What holds the components together and sets the geometry?',
+        'How does battery energy become thrust?',
+        'How does the controller read motion and change commands?',
+        'What should be checked before connecting the battery?',
       ],
-      outcome: 'By the end, you will be able to explain how power and control help the drone lift off.',
-      meta: '4 steps · 8 chapters · 12 parts',
-      action: 'Start with the overview',
+      outcome: 'You will see one working system, not a pile of separate parts.',
+      meta: '8 chapters · 12 parts · FPV 5″',
+      action: 'Start the breakdown',
       close: 'Close',
     },
     complete: {
@@ -147,7 +147,7 @@ export function CourseModal({ mode, lang, onAction, onClose }: Props) {
   }, []);
 
   return (
-    <div className="course-modal-layer">
+      <div className="course-modal-layer">
       <section
         ref={dialogRef}
         className={`course-dialog is-${mode}`}
@@ -177,15 +177,24 @@ export function CourseModal({ mode, lang, onAction, onClose }: Props) {
               <h2 className="course-title" id={titleId}>{copy.title}</h2>
               <p className="course-lead" id={leadId}>{copy.lead}</p>
             </div>
-            <div className="course-orbit" aria-hidden="true">
-              <span className="course-orbit-ring" />
+            <div className="course-orbit" aria-label={lang === 'ru' ? 'Четыре шага разбора дрона' : 'Four steps to understand the drone'}>
+              <span className="course-orbit-track" aria-hidden="true" />
               <span className="course-orbit-core">
-                <Icon name={welcome ? 'drone' : 'check'} size={27} />
+                <Icon name={welcome ? 'drone' : 'check'} size={24} />
+                <b>{lang === 'ru' ? 'АНАТОМИЯ' : 'ANATOMY'}</b>
+                <small>{lang === 'ru' ? 'дрона' : 'of a drone'}</small>
               </span>
-              <span className="course-orbit-dot d1" />
-              <span className="course-orbit-dot d2" />
-              <span className="course-orbit-dot d3" />
-              <span className="course-orbit-dot d4" />
+              {[
+                ['frame', lang === 'ru' ? 'Рама' : 'Frame'],
+                ['bolt', lang === 'ru' ? 'Питание' : 'Power'],
+                ['fc', lang === 'ru' ? 'Управление' : 'Control'],
+                ['checklist', lang === 'ru' ? 'Проверка' : 'Check'],
+              ].map(([icon, label], index) => (
+                <span key={label} className={`course-orbit-node orbit-node-${index + 1}`}>
+                  <span className="course-orbit-node-icon"><Icon name={icon} size={17} /></span>
+                  <small><b>0{index + 1}</b>{label}</small>
+                </span>
+              ))}
             </div>
           </div>
         </div>
@@ -201,6 +210,7 @@ export function CourseModal({ mode, lang, onAction, onClose }: Props) {
             {copy.steps.map((step, index) => (
               <li key={step}>
                 <span className="course-step-number mono">{String(index + 1).padStart(2, '0')}</span>
+                <Icon name={['frame', 'bolt', 'fc', 'checklist'][index] ?? 'info'} size={17} />
                 <span className="course-step-text">{step}</span>
               </li>
             ))}

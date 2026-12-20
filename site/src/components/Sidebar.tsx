@@ -8,6 +8,7 @@ interface Props {
   lang: Lang;
   onOpenChapters: () => void;
   onOpenParts: () => void;
+  onHome: () => void;
   onFocusSim: () => void;
   simOpen: boolean;
   modelView: boolean;
@@ -22,6 +23,7 @@ export function Sidebar({
   lang,
   onOpenChapters,
   onOpenParts,
+  onHome,
   onFocusSim,
   simOpen,
   modelView,
@@ -46,6 +48,9 @@ export function Sidebar({
           <Icon name="github" size={20} />
         </a>
         <span className="side-sep" aria-hidden="true" />
+        <button className="side-btn side-home" aria-label={t.navHome} title={t.navHome} onClick={onHome} aria-pressed={activeDrawer === null}>
+          <Icon name="home" size={21} />
+        </button>
         <button className="side-btn" aria-label={t.navChapters} title={t.navChapters} onClick={onOpenChapters} aria-pressed={activeDrawer === 'chapters'}>
           <Icon name="book" size={22} />
         </button>

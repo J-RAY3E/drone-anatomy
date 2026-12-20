@@ -35,7 +35,7 @@ export function Brand({ lang }: { lang: Lang }) {
       <div className="brand-text">
         <span className="brand-kicker">
           <span className="brand-kicker-rule" aria-hidden="true" />
-          ITMO · TRACK 02
+          {t.brandKicker}
         </span>
         <h1 className="brand-title">
           {lead}

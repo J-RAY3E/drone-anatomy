@@ -104,7 +104,8 @@
 }
 
 .workspace .stage .viewbar {
-  bottom: -10px !important;
+  /* Keep the controls visually inside the scene instead of touching Lessons. */
+  bottom: 8px !important;
 }
 
 /* -------------------------------------------------- mobile layout restore */

@@ -3,6 +3,7 @@ import type { Chapter, Lang, Part, PartId, Theme } from '../data/types';
 import { UI } from '../data/ui';
 import type { DrawerKind } from './Sidebar';
 import { Icon } from './Icon';
+import { RichText } from './RichText';
 
 interface Props {
   kind: DrawerKind;
@@ -24,6 +25,7 @@ interface Props {
   onTheme: (theme: Theme) => void;
   onResetProgress: () => void;
   onOpenSources: () => void;
+  onOpenGlossary: (termId?: string) => void;
 }
 
 function Toggle({
@@ -81,7 +83,12 @@ export function Drawer(props: Props) {
   if (kind === 'chapters') {
     title = t.drawerChapters;
     content = (
-      <ol className="drawer-list">
+      <>
+        <div className="drawer-intro drawer-intro-chapters">
+          <Icon name="route" size={18} />
+          <span>{lang === 'ru' ? 'Выберите точку маршрута: от общего устройства к предполётной проверке.' : 'Choose a stop: from the overall system to the pre-flight check.'}</span>
+        </div>
+        <ol className="drawer-list drawer-chapter-grid">
         {chapters.map((ch, i) => {
           const ct = ch.text[lang];
           const active = ch.id === activeChapter;
@@ -102,7 +109,7 @@ export function Drawer(props: Props) {
                 </span>
                 <span className="drawer-item-text">
                   <span className="drawer-item-title">{ct.title}</span>
-                  <span className="drawer-item-sub">{ct.lead}</span>
+                  <span className="drawer-item-sub"><RichText text={ct.lead} lang={lang} onGlossary={props.onOpenGlossary} /></span>
                 </span>
                 {done ? (
                   <span className="drawer-check" title={t.studied}>
@@ -115,13 +122,25 @@ export function Drawer(props: Props) {
             </li>
           );
         })}
-      </ol>
+        </ol>
+      </>
     );
   } else if (kind === 'parts') {
     title = t.drawerParts;
+    const groups: { title: string; icon: string; ids: PartId[] }[] = [
+      { title: t.partsGroupFrame, icon: 'frame', ids: ['frame', 'motor', 'prop', 'battery', 'esc'] },
+      { title: t.partsGroupControl, icon: 'fc', ids: ['fc', 'receiver', 'gps', 'buzzer'] },
+      { title: t.partsGroupPayload, icon: 'camera', ids: ['camera', 'vtx', 'payload'] },
+    ];
     content = (
-      <ul className="drawer-list">
-        {parts.map((p) => {
+      <div className="parts-groups">
+        {groups.map((group) => (
+          <section className="parts-group" key={group.title}>
+            <h3 className="parts-group-title"><Icon name={group.icon} size={15} />{group.title}</h3>
+            <ul className="drawer-list">
+        {group.ids.map((id) => {
+          const p = parts.find((item) => item.id === id);
+          if (!p) return null;
           const pt = p.text[lang];
           const seen = explored.includes(p.id);
           const active = selectedPart === p.id;
@@ -155,7 +174,10 @@ export function Drawer(props: Props) {
             </li>
           );
         })}
-      </ul>
+            </ul>
+          </section>
+        ))}
+      </div>
     );
   } else if (kind === 'settings') {
     title = t.drawerSettings;

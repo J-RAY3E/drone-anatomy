@@ -93,9 +93,9 @@ export function InfoCard(props: Props) {
         { id: 'details', label: t.tabPartPractice, icon: 'book' },
       ]
     : [
-        { id: 'overview', label: t.tabOverview, icon: 'compass' },
-        { id: 'points', label: t.tabPoints, icon: 'flow' },
-        { id: 'facts', label: t.tabFacts, icon: 'info' },
+        { id: 'overview', label: t.tabOverview, icon: 'target' },
+        { id: 'points', label: t.tabPoints, icon: 'idea' },
+        { id: 'facts', label: t.tabFacts, icon: 'checklist' },
       ];
 
   const activeTab = tabs.some((x) => x.id === tab) ? tab : 'overview';
@@ -106,9 +106,9 @@ export function InfoCard(props: Props) {
         details: { step: '03', title: t.tabPartPractice, hint: t.partPracticeHint },
       } as Record<string, { step: string; title: string; hint: string }>)[activeTab]
     : ({
-        overview: { step: '01', title: t.tabOverview, hint: t.chapterContextHint },
-        points: { step: '02', title: t.tabPoints, hint: t.chapterPrinciplesHint },
-        facts: { step: '03', title: t.tabFacts, hint: t.chapterFactsHint },
+        overview: { step: '01', title: t.chapterContextTitle, hint: t.chapterContextHint },
+        points: { step: '02', title: t.chapterPrinciplesTitle, hint: t.chapterPrinciplesHint },
+        facts: { step: '03', title: t.chapterFactsTitle, hint: t.chapterFactsHint },
       } as Record<string, { step: string; title: string; hint: string }>)[activeTab];
 
   // Hover-scroll (same idea as the lessons strip): rest the pointer near the

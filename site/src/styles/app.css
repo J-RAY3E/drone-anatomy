@@ -2062,6 +2062,78 @@ button.chip:hover {
   scrollbar-width: thin;
 }
 
+.drawer-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 2px 14px;
+  padding: 11px 12px;
+  border-left: 3px solid var(--teal);
+  border-radius: 8px 14px 14px 8px;
+  color: var(--ink-2);
+  background: var(--teal-soft);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.drawer-intro svg {
+  flex: 0 0 auto;
+  color: var(--teal-ink);
+}
+
+.drawer-list.drawer-chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.drawer-chapter-grid .drawer-item {
+  min-height: 116px;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 7px;
+  padding: 11px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--inset) 50%, transparent);
+}
+
+.drawer-chapter-grid .drawer-item-text {
+  flex-basis: calc(100% - 32px);
+}
+
+.drawer-chapter-grid .drawer-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.drawer-chapter-grid .drawer-item-sub {
+  -webkit-line-clamp: 3;
+}
+
+.parts-groups {
+  display: grid;
+  gap: 18px;
+}
+
+.parts-group-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 4px 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.parts-group-title svg {
+  color: var(--teal-ink);
+}
+
 .drawer-list {
   list-style: none;
   margin: 0;
@@ -2512,11 +2584,11 @@ button.chip:hover {
   overflow: auto;
   padding: 0;
   border: 0;
-  border-radius: 28px;
+  border: 1px solid color-mix(in srgb, var(--teal) 18%, var(--line-soft));
+  border-radius: 24px;
   background:
-    radial-gradient(90% 60% at 100% 0%, color-mix(in srgb, var(--teal-soft) 88%, transparent), transparent 62%),
-    radial-gradient(75% 50% at 0% 100%, color-mix(in srgb, var(--amber-soft) 72%, transparent), transparent 60%),
-    var(--card);
+    linear-gradient(90deg, color-mix(in srgb, var(--teal) 5%, var(--card)) 0 7px, transparent 7px),
+    linear-gradient(135deg, color-mix(in srgb, var(--teal-soft) 58%, var(--card)), var(--card) 48%, color-mix(in srgb, var(--amber-soft) 30%, var(--card)));
   box-shadow: 0 34px 90px -32px color-mix(in srgb, var(--ink) 55%, transparent);
   animation: popIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
   scrollbar-width: thin;
@@ -2524,7 +2596,22 @@ button.chip:hover {
 }
 
 .course-hero {
+  position: relative;
+  overflow: hidden;
   padding: 25px 28px 0;
+}
+
+.course-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 43%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image: linear-gradient(color-mix(in srgb, var(--teal) 17%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--teal) 17%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(90deg, transparent, #000 32%);
 }
 
 .course-hero-top {
@@ -2568,6 +2655,8 @@ button.chip:hover {
 }
 
 .course-hero-body {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -2603,97 +2692,164 @@ button.chip:hover {
 .course-orbit {
   position: relative;
   flex: 0 0 auto;
-  width: 122px;
-  height: 122px;
-  display: grid;
-  place-items: center;
-}
-
-.course-orbit::before {
-  content: '';
-  position: absolute;
-  inset: 0;
+  width: 218px;
+  height: 218px;
+  border: 1px solid color-mix(in srgb, var(--teal) 25%, var(--line));
   border-radius: 50%;
-  border: 1px dashed color-mix(in srgb, var(--amber-deep) 48%, transparent);
+  background: color-mix(in srgb, var(--paper) 76%, var(--teal-soft));
+  box-shadow: 8px 8px 0 color-mix(in srgb, var(--amber) 38%, transparent);
 }
 
+.course-orbit::before,
 .course-orbit::after {
   content: '';
   position: absolute;
-  inset: 19px;
   border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--teal) 24%, transparent);
-  background: var(--teal-soft);
+  pointer-events: none;
 }
 
-.course-orbit-ring {
+.course-orbit::before {
+  inset: 18px;
+  border: 1px dashed color-mix(in srgb, var(--teal) 42%, transparent);
+  animation: orbitSpin 18s linear infinite;
+}
+
+.course-orbit::after {
+  inset: 48px;
+  border: 1px solid color-mix(in srgb, var(--amber) 48%, transparent);
+}
+
+.course-orbit-track {
   position: absolute;
-  inset: 9px;
+  inset: 35px;
   border-radius: 50%;
-  border: 2px solid transparent;
-  border-top-color: var(--amber-deep);
-  border-right-color: var(--teal);
-  transform: rotate(-28deg);
-  opacity: 0.9;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  transform: rotate(22deg) scaleY(0.72);
 }
 
 .course-orbit-core {
-  position: relative;
-  z-index: 1;
-  width: 54px;
-  height: 54px;
+  position: absolute;
+  z-index: 2;
+  inset: 67px;
   display: grid;
-  place-items: center;
-  border-radius: 17px;
-  color: #ffffff;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  border-radius: 50%;
+  color: #fff;
   background: var(--teal);
-  box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--teal) 60%, transparent);
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--teal) 70%, transparent);
+  text-align: center;
 }
 
 .course-dialog.is-complete .course-orbit-core {
-  color: var(--ink);
-  background: var(--amber);
-  box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--amber) 55%, transparent);
-}
-
-.course-orbit-dot {
-  position: absolute;
-  z-index: 2;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
   background: var(--amber-deep);
-  box-shadow: 0 0 0 3px var(--card);
 }
 
-.course-orbit-dot.d1 {
-  top: 4px;
-  left: 50%;
-  margin-left: -4.5px;
+.course-orbit-core b {
+  font-family: var(--cond);
+  font-size: 8px;
+  letter-spacing: 0.1em;
 }
 
-.course-orbit-dot.d2 {
-  right: 4px;
-  top: 50%;
-  margin-top: -4.5px;
-  background: var(--teal);
+.course-orbit-core small {
+  font-family: var(--mono);
+  font-size: 7px;
+  opacity: 0.78;
 }
 
-.course-orbit-dot.d3 {
-  bottom: 4px;
-  left: 50%;
-  margin-left: -4.5px;
+.course-orbit-node {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  color: var(--teal-ink);
+  animation: orbitFloat 4.8s ease-in-out infinite;
 }
 
-.course-orbit-dot.d4 {
-  left: 4px;
-  top: 50%;
-  margin-top: -4.5px;
-  background: var(--teal);
+.course-orbit-node-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--teal) 25%, var(--line));
+  border-radius: 11px;
+  background: var(--card);
+  box-shadow: 0 5px 12px -8px var(--ink);
+}
+
+.course-orbit-node small {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.course-orbit-node small b {
+  color: var(--amber-ink);
+}
+
+.orbit-node-1 { top: 2px; left: 50%; transform: translateX(-50%); }
+.orbit-node-2 { right: 0; top: 50%; transform: translateY(-50%); animation-delay: -1.2s; }
+.orbit-node-3 { bottom: 1px; left: 50%; transform: translateX(-50%); animation-delay: -2.4s; }
+.orbit-node-4 { left: 0; top: 50%; transform: translateY(-50%); animation-delay: -3.6s; }
+
+.orbit-node-2,
+.orbit-node-4 { color: var(--amber-ink); }
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitFloat {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-orbit::before,
+  .course-orbit-node { animation: none; }
+}
+
+/* legacy chain class kept out of the layout if an old cached component remains */
+.course-chain {
+  display: none;
+}
+
+.course-chain-node {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  gap: 5px;
+  color: #d7f3ed;
+}
+
+.course-chain-node.is-amber {
+  color: #ffd88a;
+}
+
+.course-chain-node small {
+  max-width: 52px;
+  color: color-mix(in srgb, #ffffff 74%, transparent);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.course-chain-line {
+  height: 1px;
+  background: color-mix(in srgb, var(--amber) 80%, transparent);
 }
 
 .course-steps-block {
-  padding: 20px 28px 0;
+  padding: 24px 28px 0;
 }
 
 .course-steps-head {
@@ -2737,12 +2893,29 @@ button.chip:hover {
   align-items: flex-start;
   gap: 10px;
   padding: 11px 12px;
-  border: 0;
-  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--teal) 12%, var(--line-soft));
+  border-left: 4px solid var(--teal);
+  border-radius: 10px 16px 16px 10px;
   color: var(--ink-2);
   background: var(--inset);
   font-size: 12.6px;
   line-height: 1.45;
+}
+
+.course-steps li:nth-child(2),
+.course-steps li:nth-child(4) {
+  border-left-color: var(--amber-deep);
+}
+
+.course-steps li > svg {
+  flex: 0 0 auto;
+  margin-top: 4px;
+  color: var(--teal-ink);
+}
+
+.course-steps li:nth-child(2) > svg,
+.course-steps li:nth-child(4) > svg {
+  color: var(--amber-ink);
 }
 
 .course-step-number {
@@ -3259,6 +3432,9 @@ button.chip:hover {
 }
 
 @media (max-width: 620px) {
+  .drawer-list.drawer-chapter-grid {
+    grid-template-columns: 1fr;
+  }
   .course-modal-layer {
     padding: 10px;
   }
@@ -3282,7 +3458,18 @@ button.chip:hover {
     gap: 0;
   }
   .course-orbit {
-    display: none;
+    width: 184px;
+    height: 184px;
+    margin: 14px auto 0;
+  }
+  .course-orbit-core {
+    inset: 56px;
+  }
+  .course-orbit::after {
+    inset: 40px;
+  }
+  .course-orbit-track {
+    inset: 29px;
   }
   .course-title {
     margin-top: 14px;

@@ -149,6 +149,15 @@ export default function App() {
     setVisited((prev) => (prev.includes(id) ? prev : [...prev, id]));
   }, []);
 
+  const goHome = useCallback(() => {
+    goChapter('intro');
+    setDrawer(null);
+    setSelectedPart(null);
+    setSimOpen(false);
+    setModelView(false);
+    setHoveredPart(null);
+  }, [goChapter]);
+
   // Chapter camera moves (and initial camera once the scene is ready).
   useEffect(() => {
     if (!ready) return;
@@ -310,6 +319,7 @@ export default function App() {
         modelView={modelView}
         onOpenChapters={() => setDrawer(drawer === 'chapters' ? null : 'chapters')}
         onOpenParts={() => setDrawer(drawer === 'parts' ? null : 'parts')}
+        onHome={goHome}
         onFocusSim={toggleSim}
         onToggleModel={toggleModelView}
         onOpenSettings={() => setDrawer(drawer === 'settings' ? null : 'settings')}
@@ -439,6 +449,7 @@ export default function App() {
           onTheme={setTheme}
           onResetProgress={resetProgress}
           onOpenSources={() => setSourcesOpen(true)}
+          onOpenGlossary={openGlossary}
         />
       )}
 
