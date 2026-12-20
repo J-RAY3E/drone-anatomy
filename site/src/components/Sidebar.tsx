@@ -75,11 +75,7 @@ export function Sidebar({
       </div>
       <div className="side-bottom">
         <span className="side-vertical mono">2026/27</span>
-        <img
-          className="sidebar-itmo-logo"
-          src={`https://itmo.ru/file/pages/213/logo_osnovnoy_${lang === 'ru' ? 'russkiy' : 'angliyskiy'}_belyy.png`}
-          alt={lang === 'ru' ? 'Университет ИТМО' : 'ITMO University'}
-        />
+        <span className="sidebar-itmo-mark">{lang === 'ru' ? 'ИТМО' : 'ITMO'}</span>
       </div>
     </nav>
   );

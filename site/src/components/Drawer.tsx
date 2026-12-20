@@ -3,7 +3,13 @@ import type { Chapter, Lang, Part, PartId, Theme } from '../data/types';
 import { UI } from '../data/ui';
 import type { DrawerKind } from './Sidebar';
 import { Icon } from './Icon';
-import { RichText } from './RichText';
+
+/** Strip inline markup so chapter cards inside a button never nest interactive elements. */
+function plainText(text: string) {
+  return text
+    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_m, id: string, label?: string) => label ?? id)
+    .replace(/\*/g, '');
+}
 
 interface Props {
   kind: DrawerKind;
@@ -25,7 +31,6 @@ interface Props {
   onTheme: (theme: Theme) => void;
   onResetProgress: () => void;
   onOpenSources: () => void;
-  onOpenGlossary: (termId?: string) => void;
 }
 
 function Toggle({
@@ -109,7 +114,7 @@ export function Drawer(props: Props) {
                 </span>
                 <span className="drawer-item-text">
                   <span className="drawer-item-title">{ct.title}</span>
-                  <span className="drawer-item-sub"><RichText text={ct.lead} lang={lang} onGlossary={props.onOpenGlossary} /></span>
+                  <span className="drawer-item-sub">{plainText(ct.lead)}</span>
                 </span>
                 {done ? (
                   <span className="drawer-check" title={t.studied}>

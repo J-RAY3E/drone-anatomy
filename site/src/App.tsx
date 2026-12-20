@@ -404,26 +404,25 @@ export default function App() {
 
         {!modelView && (
         <footer className="foot">
-          <span className="foot-note">{t.footNote}</span>
-          <span className="foot-right">
+          <a
+            className="foot-author"
+            href="https://github.com/J-RAY3E/drone-anatomy"
+            target="_blank"
+            rel="noopener noreferrer"
+            title={lang === 'ru' ? 'Автор проекта на GitHub' : 'Project author on GitHub'}
+          >
+            <Icon name="git" size={13} />
+            <span>Jean Carlo</span>
+          </a>
+          <div className="foot-links">
             <button type="button" className="foot-link" onClick={() => openGlossary()}>
               {t.glossaryBtn}
             </button>
+            <span className="foot-sep" aria-hidden="true">·</span>
             <button type="button" className="foot-link" onClick={() => setSourcesOpen(true)}>
               {t.sourcesBtn}
             </button>
-            <a
-              className="foot-author"
-              href="https://github.com/J-RAY3E/drone-anatomy"
-              target="_blank"
-              rel="noopener noreferrer"
-              title={lang === 'ru' ? 'Автор проекта на GitHub' : 'Project author on GitHub'}
-            >
-              <Icon name="git" size={13} />
-              <span>Jean Carlo</span>
-            </a>
-            <span className="mono foot-credit">{t.footCredit}</span>
-          </span>
+          </div>
         </footer>
         )}
       </div>
@@ -449,7 +448,6 @@ export default function App() {
           onTheme={setTheme}
           onResetProgress={resetProgress}
           onOpenSources={() => setSourcesOpen(true)}
-          onOpenGlossary={openGlossary}
         />
       )}
 

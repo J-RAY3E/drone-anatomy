@@ -14,7 +14,7 @@ interface Props {
 const COPY = {
   ru: {
     welcome: {
-      eyebrow: 'СИСТЕМА FPV / СТАРТ',
+      eyebrow: 'СИСТЕМА FPV · СТАРТ',
       title: 'От рамы до полёта',
       lead: 'Соберём понятную картину дрона: что держит конструкцию, куда идёт энергия, кто управляет моторами и что проверить перед запуском.',
       stepsTitle: 'Маршрут разбора',
@@ -47,7 +47,7 @@ const COPY = {
   },
   en: {
     welcome: {
-      eyebrow: 'FPV SYSTEM / START',
+      eyebrow: 'FPV SYSTEM · START',
       title: 'From frame to flight',
       lead: 'Build a clear picture of the drone: what holds the frame, where power goes, who controls the motors and what to check before takeoff.',
       stepsTitle: 'Your route through the system',
@@ -137,7 +137,7 @@ export function CourseModal({ mode, lang, onAction, onClose }: Props) {
       }
     };
 
-    const primary = dialog?.querySelector<HTMLElement>('.course-actions .btn-primary');
+    const primary = dialog?.querySelector<HTMLElement>('.course-actions .btn-primary') || dialog?.querySelector<HTMLElement>('.course-action');
     primary?.focus({ preventScroll: true });
     window.addEventListener('keydown', onKey, true);
     return () => {
@@ -146,8 +146,15 @@ export function CourseModal({ mode, lang, onAction, onClose }: Props) {
     };
   }, []);
 
+  const nodes = [
+    { icon: 'frame', label: lang === 'ru' ? 'Рама' : 'Frame' },
+    { icon: 'bolt', label: lang === 'ru' ? 'Питание' : 'Power' },
+    { icon: 'fc', label: lang === 'ru' ? 'Управление' : 'Control' },
+    { icon: 'checklist', label: lang === 'ru' ? 'Проверка' : 'Check' },
+  ];
+
   return (
-      <div className="course-modal-layer">
+    <div className="course-modal-layer">
       <section
         ref={dialogRef}
         className={`course-dialog is-${mode}`}
@@ -156,61 +163,56 @@ export function CourseModal({ mode, lang, onAction, onClose }: Props) {
         aria-labelledby={titleId}
         aria-describedby={leadId}
       >
+        <button
+          type="button"
+          className="icon-btn course-close"
+          aria-label={copy.close}
+          title={copy.close}
+          onClick={onClose}
+        >
+          <Icon name="close" size={16} />
+        </button>
+
         <div className="course-hero">
-          <div className="course-hero-top">
-            <div className="course-mark" aria-hidden="true">
-              <Icon name={welcome ? 'drone' : 'check'} size={24} />
-            </div>
+          <div className="course-hero-copy">
             <span className="course-eyebrow mono">{copy.eyebrow}</span>
-            <button
-              type="button"
-              className="icon-btn course-close"
-              aria-label={copy.close}
-              title={copy.close}
-              onClick={onClose}
-            >
-              <Icon name="close" size={16} />
-            </button>
+            <h2 className="course-title" id={titleId}>{copy.title}</h2>
+            <p className="course-lead" id={leadId}>{copy.lead}</p>
           </div>
-          <div className="course-hero-body">
-            <div className="course-hero-copy">
-              <h2 className="course-title" id={titleId}>{copy.title}</h2>
-              <p className="course-lead" id={leadId}>{copy.lead}</p>
-            </div>
-            <div className="course-orbit" aria-label={lang === 'ru' ? 'Четыре шага разбора дрона' : 'Four steps to understand the drone'}>
-              <span className="course-orbit-track" aria-hidden="true" />
-              <span className="course-orbit-core">
-                <Icon name={welcome ? 'drone' : 'check'} size={24} />
-                <b>{lang === 'ru' ? 'АНАТОМИЯ' : 'ANATOMY'}</b>
-                <small>{lang === 'ru' ? 'дрона' : 'of a drone'}</small>
-              </span>
-              {[
-                ['frame', lang === 'ru' ? 'Рама' : 'Frame'],
-                ['bolt', lang === 'ru' ? 'Питание' : 'Power'],
-                ['fc', lang === 'ru' ? 'Управление' : 'Control'],
-                ['checklist', lang === 'ru' ? 'Проверка' : 'Check'],
-              ].map(([icon, label], index) => (
-                <span key={label} className={`course-orbit-node orbit-node-${index + 1}`}>
-                  <span className="course-orbit-node-icon"><Icon name={icon} size={17} /></span>
-                  <small><b>0{index + 1}</b>{label}</small>
+
+          <div
+            className="course-orbit"
+            role="group"
+            aria-label={lang === 'ru' ? 'Четыре шага разбора дрона' : 'Four steps to understand the drone'}
+          >
+            <svg className="course-orbit-rings" viewBox="0 0 228 228" aria-hidden="true" focusable="false">
+              <circle cx="114" cy="114" r="100" className="orbit-ring" />
+              <circle cx="114" cy="114" r="76" className="orbit-ring orbit-ring-muted" />
+              <circle cx="114" cy="114" r="100" className="orbit-arc" />
+            </svg>
+            <span className="course-orbit-core" aria-hidden="true">
+              <Icon name={welcome ? 'drone' : 'check'} size={20} />
+              <b>{lang === 'ru' ? 'АНАТОМИЯ' : 'ANATOMY'}</b>
+            </span>
+            {nodes.map((node, index) => (
+              <span key={node.label} className={`course-orbit-node orbit-node-${index + 1}`}>
+                <span className="course-orbit-node-icon" aria-hidden="true">
+                  <Icon name={node.icon} size={14} />
                 </span>
-              ))}
-            </div>
+                <span className="course-orbit-node-label mono">
+                  <i>0{index + 1}</i>{node.label}
+                </span>
+              </span>
+            ))}
           </div>
         </div>
 
         <div className="course-steps-block">
-          <div className="course-steps-head">
-            <span className="course-steps-title">{copy.stepsTitle}</span>
-            <span className="course-steps-count mono" aria-hidden="true">
-              {welcome ? '01—04' : '01—03'}
-            </span>
-          </div>
+          <h3 className="course-steps-title">{copy.stepsTitle}</h3>
           <ol className={`course-steps ${copy.steps.length === 3 ? 'is-three' : 'is-four'}`}>
             {copy.steps.map((step, index) => (
               <li key={step}>
-                <span className="course-step-number mono">{String(index + 1).padStart(2, '0')}</span>
-                <Icon name={['frame', 'bolt', 'fc', 'checklist'][index] ?? 'info'} size={17} />
+                <span className="course-step-index mono">{String(index + 1).padStart(2, '0')}</span>
                 <span className="course-step-text">{step}</span>
               </li>
             ))}
@@ -218,7 +220,7 @@ export function CourseModal({ mode, lang, onAction, onClose }: Props) {
         </div>
 
         <p className="course-outcome">
-          <Icon name={welcome ? 'shield' : 'arrowRight'} size={17} />
+          <Icon name={welcome ? 'target' : 'check'} size={15} />
           <span>{copy.outcome}</span>
         </p>
 
