@@ -2508,10 +2508,10 @@ button.chip:hover {
 
 .course-dialog {
   position: relative;
-  width: min(430px, 100%);
+  width: min(640px, 100%);
   max-height: min(94vh, 820px);
   overflow: auto;
-  padding: 30px 28px 24px;
+  padding: 28px 28px 24px;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--card);
@@ -2536,6 +2536,13 @@ button.chip:hover {
   background: var(--inset);
 }
 
+.course-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  align-items: center;
+  gap: 18px;
+}
+
 .course-title {
   margin: 0;
   padding-right: 34px;
@@ -2548,10 +2555,128 @@ button.chip:hover {
   text-wrap: balance;
 }
 
+/* Orbit: compact map of the four topics, drawn with hairlines. */
+
+.course-orbit {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  justify-self: end;
+  color: var(--ink-2);
+}
+
+.course-orbit-rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.orbit-ring {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.orbit-ring-muted {
+  stroke: var(--line-soft);
+  stroke-dasharray: 1.5 5;
+  stroke-linecap: round;
+}
+
+.orbit-arc {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 70 558;
+  transform-origin: 114px 114px;
+  animation: orbitSpin 20s linear infinite;
+  opacity: 0.75;
+}
+
+.course-dialog.is-complete .orbit-arc {
+  stroke: var(--amber-deep);
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+.course-orbit-core {
+  position: absolute;
+  inset: 33.33%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--card);
+  box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+.course-dialog.is-complete .course-orbit-core {
+  background: var(--teal);
+}
+
+.course-orbit-core b {
+  font-family: var(--mono);
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+}
+
+.course-orbit-node {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  transform: translate(-50%, -16px);
+}
+
+.orbit-node-1 { left: 50%; top: 6.14%; }
+.orbit-node-2 { left: 93.86%; top: 50%; }
+.orbit-node-3 { left: 50%; top: 93.86%; }
+.orbit-node-4 { left: 6.14%; top: 50%; }
+
+.course-orbit-node-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink-2);
+  box-shadow: 0 4px 10px -8px var(--ink);
+}
+
+.course-orbit-node-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 8.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.course-orbit-node-label i {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--teal-ink);
+}
+
+.course-dialog.is-complete .course-orbit-node-label i {
+  color: var(--amber-ink);
+}
+
 .course-steps {
   display: grid;
   grid-template-columns: 1fr;
-  margin: 20px 0 0;
+  margin: 22px 0 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--line-soft);
@@ -3021,8 +3146,23 @@ button.chip:hover {
     top: 12px;
     right: 12px;
   }
+  .course-hero {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
   .course-title {
     font-size: 24px;
+  }
+  .course-orbit {
+    width: 172px;
+    height: 172px;
+    justify-self: center;
+  }
+  .course-orbit-node {
+    gap: 3px;
+  }
+  .course-orbit-node-label {
+    font-size: 8px;
   }
   .course-steps {
     margin-top: 18px;

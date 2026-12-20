@@ -125,6 +125,13 @@ export function CourseModal({ mode, lang, onAction, onClose }: Props) {
     };
   }, []);
 
+  const nodes = [
+    { icon: 'frame', label: lang === 'ru' ? 'Рама' : 'Frame' },
+    { icon: 'bolt', label: lang === 'ru' ? 'Питание' : 'Power' },
+    { icon: 'fc', label: lang === 'ru' ? 'Управление' : 'Control' },
+    { icon: 'checklist', label: lang === 'ru' ? 'Проверка' : 'Check' },
+  ];
+
   return (
     <div className="course-modal-layer">
       <section
@@ -144,7 +151,35 @@ export function CourseModal({ mode, lang, onAction, onClose }: Props) {
           <Icon name="close" size={16} />
         </button>
 
-        <h2 className="course-title" id={titleId}>{copy.title}</h2>
+        <div className="course-hero">
+          <h2 className="course-title" id={titleId}>{copy.title}</h2>
+
+          <div
+            className="course-orbit"
+            role="group"
+            aria-label={lang === 'ru' ? 'Четыре темы разбора дрона' : 'Four drone walkthrough topics'}
+          >
+            <svg className="course-orbit-rings" viewBox="0 0 228 228" aria-hidden="true" focusable="false">
+              <circle cx="114" cy="114" r="100" className="orbit-ring" />
+              <circle cx="114" cy="114" r="76" className="orbit-ring orbit-ring-muted" />
+              <circle cx="114" cy="114" r="100" className="orbit-arc" />
+            </svg>
+            <span className="course-orbit-core" aria-hidden="true">
+              <Icon name={welcome ? 'drone' : 'check'} size={20} />
+              <b>{lang === 'ru' ? 'АНАТОМИЯ' : 'ANATOMY'}</b>
+            </span>
+            {nodes.map((node, index) => (
+              <span key={node.label} className={`course-orbit-node orbit-node-${index + 1}`}>
+                <span className="course-orbit-node-icon" aria-hidden="true">
+                  <Icon name={node.icon} size={14} />
+                </span>
+                <span className="course-orbit-node-label mono">
+                  <i>0{index + 1}</i>{node.label}
+                </span>
+              </span>
+            ))}
+          </div>
+        </div>
 
         <ol
           className={`course-steps ${copy.steps.length === 3 ? 'is-three' : 'is-four'}`}
