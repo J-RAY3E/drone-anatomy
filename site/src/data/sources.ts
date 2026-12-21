@@ -18,7 +18,7 @@ export const SOURCE_KINDS: Record<SourceRef['kind'], Record<Lang, string>> = {
   legal: { ru: 'Нормативка', en: 'Regulations' },
 };
 
-/** Synced with docs/istochniki.md (link check: 19.12.2026). */
+/** Synced with docs/источники.md (link check: 19.12.2026). */
 export const SOURCES: SourceRef[] = [
   {
     id: 'betaflight',
